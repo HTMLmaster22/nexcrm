@@ -7036,6 +7036,29 @@ function showAuthSuccess(msg) {
   document.getElementById('auth-error').classList.remove('show');
 }
 
+// Forgot password: emails a one-time reset link. The link brings the person
+// back here with type=recovery, which opens the set-password screen.
+// The message is the same whether or not the email has an account.
+async function nxForgotPassword() {
+  const email = document.getElementById('auth-email').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showAuthError('Type your email above, then press "Forgot password?" again.');
+    document.getElementById('auth-email').focus();
+    return;
+  }
+  const btn = document.getElementById('auth-forgot-btn');
+  btn.disabled = true; btn.style.opacity = '.5';
+  try {
+    await fetch(SUPABASE_URL + '/auth/v1/recover?redirect_to=' + encodeURIComponent(location.origin + '/'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY },
+      body: JSON.stringify({ email })
+    });
+  } catch(e) {}
+  showAuthSuccess('If ' + email + ' has a NexCRM account, a reset link is on its way. Check your inbox and spam folder.');
+  setTimeout(() => { btn.disabled = false; btn.style.opacity = ''; }, 60000);
+}
+
 async function handleAuth() {
   const email = document.getElementById('auth-email').value.trim();
   const password = document.getElementById('auth-password').value;
@@ -7905,7 +7928,7 @@ async function checkSession() {
           // Fresh invite or password-reset link: this person has no password
           // yet. Don't silently sign them in — have them set one first, or
           // they'd be locked out the moment this one-time link expires.
-          showSetPasswordScreen(user, token);
+          showSetPasswordScreen(user, token, linkType);
           return;
         }
         loginSuccess({ user, access_token: token });
@@ -7950,10 +7973,16 @@ checkSession();
 
 let _spToken = null, _spUser = null;
 
-function showSetPasswordScreen(user, token) {
+function showSetPasswordScreen(user, token, linkType) {
   _spToken = token; _spUser = user;
   const w = document.getElementById('sp-welcome');
-  if(w) w.textContent = 'Welcome, ' + (user.user_metadata?.full_name || user.email) + '! Set a password to finish joining.';
+  if(linkType === 'recovery') {
+    const t = document.querySelector('#set-password-overlay .auth-title');
+    if(t) t.textContent = 'Reset your password';
+    if(w) w.textContent = 'Choose a new password for ' + user.email + '.';
+    const b = document.getElementById('sp-submit-btn');
+    if(b) b.textContent = 'Save & Sign In';
+  } else if(w) w.textContent = 'Welcome, ' + (user.user_metadata?.full_name || user.email) + '! Set a password to finish joining.';
   document.getElementById('auth-overlay').style.display = 'none';
   document.getElementById('set-password-overlay').style.display = 'flex';
 }
@@ -10529,7 +10558,10 @@ function renderDonut(data) {
       <input class="auth-input" id="auth-name" type="text" placeholder="Full name" style="display:none" />
       <button class="auth-btn auth-btn-primary" id="auth-submit-btn" onclick="handleAuth()">Sign In</button>
     </div>
-    <div style="text-align:center;margin-top:16px;font-size:12px;color:var(--text2)">
+    <div style="text-align:center;margin-top:12px">
+      <button id="auth-forgot-btn" onclick="nxForgotPassword()" style="background:none;border:none;color:var(--text2);cursor:pointer;font-size:12px;text-decoration:underline;font-family:inherit">Forgot password?</button>
+    </div>
+    <div style="text-align:center;margin-top:10px;font-size:12px;color:var(--text2)">
       Want to try NexCRM? <button onclick="openSignupModal()" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:12px;font-weight:600;text-decoration:underline;font-family:inherit">Start Free Trial →</button>
     </div>
   </div>
