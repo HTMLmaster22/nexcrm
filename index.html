@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" /><link rel="icon" type="image/svg+xml" href="favicon.svg" /><text y='54' font-size='60' font-family='Arial' font-weight='900' fill='white' x='50' text-anchor='middle' dominant-baseline='middle'>N</text></svg>" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" /><link rel="icon" type="image/svg+xml" href="favicon.svg" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
 <meta name="theme-color" content="#0a0f1e" />
@@ -1514,10 +1514,10 @@
   body[dir="rtl"] .form-input, body[dir="rtl"] .form-select { text-align:right; }
   body[dir="rtl"] .modal { direction:rtl; }
   body[dir="rtl"] .toast { right:auto; left:20px; }
-  body[dir="rtl"] .mobile-nav-btn { font-family:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif; }
+  body[dir="rtl"] .mobile-nav-btn { font-family:'IBM Plex Sans Arabic','Tajawal',sans-serif; }
   body[dir="rtl"] .leads-table td, body[dir="rtl"] .leads-table th { text-align:right; }
   body[dir="rtl"] .msg-bubble { direction:rtl; text-align:right; }
-  body[dir="rtl"] .nav-label { font-family:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif; font-size:13px; }
+  body[dir="rtl"] .nav-label { font-family:'IBM Plex Sans Arabic','Tajawal',sans-serif; font-size:13px; }
   @media(max-width:900px) {
     body[dir="rtl"] .main { margin-right:0; }
     body[dir="rtl"] .mobile-fab-btn { right:auto; left:20px; }
@@ -2285,6 +2285,15 @@ html body button[style*="linear-gradient(135deg,var(--accent)"], html body butto
 html body .logo-icon svg, #mobile-logo-icon svg { width:100%; height:100%; display:block; }
 html body .logo-icon { overflow:hidden; display:flex; align-items:center; justify-content:center; color:#fff; }
 #mobile-logo-icon { background:var(--accent) !important; overflow:hidden; }
+
+#mobile-fab-btn { border-radius:50% !important; background:var(--accent) !important; box-shadow:0 6px 18px rgba(16,24,40,0.25) !important; }
+
+.nx-chart-range { font-size:12.5px; color:var(--text2); }
+html body .nav-item #inbox-badge { background:#25d366 !important; color:#fff !important; font-size:11px; font-weight:600; padding:1px 7px; border-radius:99px; }
+
+/* pages that sit outside the padded content area (Call Logs, Settings) */
+html body #page-calls { padding:24px; }
+@media (max-width:900px) { html body #page-calls { padding:14px; } }
 </style>
 </head>
 <body>
@@ -2519,9 +2528,9 @@ html body .logo-icon { overflow:hidden; display:flex; align-items:center; justif
           <div class="card-header">
             <div>
               <div class="card-title">Monthly Performance</div>
-              <div class="card-subtitle">Leads vs Conversions</div>
+              <div class="card-subtitle"><span data-en="New leads each month" data-ar="العملاء الجدد كل شهر">New leads each month</span></div>
             </div>
-            <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px">This Year</button>
+            <span class="nx-chart-range" data-en="This year" data-ar="هذا العام">This year</span>
           </div>
           <div class="mini-chart" id="monthly-chart">
             <div class="bar" style="height:10%"></div>
@@ -2538,12 +2547,12 @@ html body .logo-icon { overflow:hidden; display:flex; align-items:center; justif
             <div class="bar" style="height:10%"></div>
           </div>
           <div class="chart-labels">
-            <div class="chart-label">Jan</div><div class="chart-label">Feb</div>
-            <div class="chart-label">Mar</div><div class="chart-label">Apr</div>
-            <div class="chart-label">May</div><div class="chart-label">Jun</div>
-            <div class="chart-label">Jul</div><div class="chart-label">Aug</div>
-            <div class="chart-label">Sep</div><div class="chart-label">Oct</div>
-            <div class="chart-label">Nov</div><div class="chart-label">Dec</div>
+            <div class="chart-label" data-en="Jan" data-ar="يناير">Jan</div><div class="chart-label" data-en="Feb" data-ar="فبراير">Feb</div>
+            <div class="chart-label" data-en="Mar" data-ar="مارس">Mar</div><div class="chart-label" data-en="Apr" data-ar="أبريل">Apr</div>
+            <div class="chart-label" data-en="May" data-ar="مايو">May</div><div class="chart-label" data-en="Jun" data-ar="يونيو">Jun</div>
+            <div class="chart-label" data-en="Jul" data-ar="يوليو">Jul</div><div class="chart-label" data-en="Aug" data-ar="أغسطس">Aug</div>
+            <div class="chart-label" data-en="Sep" data-ar="سبتمبر">Sep</div><div class="chart-label" data-en="Oct" data-ar="أكتوبر">Oct</div>
+            <div class="chart-label" data-en="Nov" data-ar="نوفمبر">Nov</div><div class="chart-label" data-en="Dec" data-ar="ديسمبر">Dec</div>
           </div>
         </div>
 
@@ -2712,11 +2721,11 @@ html body .logo-icon { overflow:hidden; display:flex; align-items:center; justif
       <div class="card" style="margin-bottom:20px">
         <div class="card-header">
           <div>
-            <div class="card-title">Sales Pipeline</div>
-            <div class="card-subtitle">Every lead, by stage</div>
+            <div class="card-title"><span data-en="Sales pipeline" data-ar="خط المبيعات">Sales pipeline</span></div>
+            <div class="card-subtitle"><span data-en="Every lead, by stage" data-ar="كل العملاء حسب المرحلة">Every lead, by stage</span></div>
           </div>
           <div style="display:flex;gap:8px;align-items:center">
-            <span style="font-size:13px;color:var(--text2)">Total Pipeline:</span>
+            <span style="font-size:13px;color:var(--text2)" data-en="Total pipeline:" data-ar="إجمالي الصفقات:">Total pipeline:</span>
             <span style="font-size:16px;font-weight:700;color:var(--success)" id="pipeline-total">SAR 0</span>
           </div>
         </div>
@@ -10425,7 +10434,7 @@ function nxRenderStages(data) {
   const box = document.getElementById('nx-stages');
   if (!box) return;
   const rows = Array.isArray(data) ? data : [];
-  if (!rows.length) { box.hidden = true; return; }
+  if (!rows.length) { box.hidden = true; const lg = document.getElementById('donut-legend'); if (lg) lg.innerHTML = '<div style="color:var(--text2);font-size:13px" data-en="No leads yet" data-ar="لا يوجد عملاء بعد">' + ((typeof currentLang !== 'undefined' && currentLang === 'ar') ? 'لا يوجد عملاء بعد' : 'No leads yet') + '</div>'; const dn = document.getElementById('donut-chart'); if (dn) dn.style.background = 'var(--bg3)'; return; }
   const n = {}; NX_STAGES.forEach(st => n[st.id] = 0);
   rows.forEach(l => { n[NX_STAGE_OF[l.status] || 'new']++; });
   const ar = (typeof currentLang !== 'undefined' && currentLang === 'ar');
@@ -10620,11 +10629,12 @@ function renderActivityFeed() {
   const recent = [...leads].sort((a,b) => (b.id||0)-(a.id||0)).slice(0,5);
   el.innerHTML = recent.map(l => {
     const srcNorm = l.source ? normalizeSrcName(l.source) : '';
-    const src = srcNorm ? ' via <b>' + srcNorm + '</b>' : '';
+    const _fAr = (typeof currentLang !== 'undefined' && currentLang === 'ar');
+    const src = srcNorm ? (_fAr ? ' عبر <b>' : ' via <b>') + srcNorm + '</b>' : '';
     const icon = getSourceIcon(l.source);
     return `<div class="activity-item">
-      <div style="width:36px;height:36px;border-radius:10px;background:${icon.bg};display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px ${icon.bg}55">${icon.svg}</div>
-      <div><div class="activity-text">New lead: <b>${l.name||'Unknown'}</b>${src}</div><div class="activity-time">${(() => { let d=null; if(l.date&&l.date!=='Invalid Date'){const p=new Date(l.date.includes('T')?l.date:l.date+'T00:00:00');if(!isNaN(p))d=p;} if(!d&&l.created_at){const p=new Date(l.created_at);if(!isNaN(p))d=p;} return d?d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'Recently'; })()} · ${l.status||'New'}</div></div>
+      <div style="width:36px;height:36px;border-radius:50%;background:${icon.bg};display:flex;align-items:center;justify-content:center;flex-shrink:0">${icon.svg}</div>
+      <div><div class="activity-text">${_fAr ? 'عميل جديد:' : 'New lead:'} <b>${l.name||'Unknown'}</b>${src}</div><div class="activity-time">${(() => { let d=null; if(l.date&&l.date!=='Invalid Date'){const p=new Date(l.date.includes('T')?l.date:l.date+'T00:00:00');if(!isNaN(p))d=p;} if(!d&&l.created_at){const p=new Date(l.created_at);if(!isNaN(p))d=p;} return d?d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'Recently'; })()} · ${l.status||'New'}</div></div>
     </div>`;
   }).join('');
 }
@@ -13943,7 +13953,7 @@ function generateVATInvoice() {
   <div style="background:linear-gradient(135deg,#1e293b,#0f172a);padding:36px 44px;display:flex;justify-content:space-between;align-items:flex-start">
     <div>
       <div style="font-size:28px;font-weight:900;color:#fff;letter-spacing:-0.5px">${sellerEN}</div>
-      ${sellerAR ? `<div style="font-family:'IBM Plex Sans',sans-serif;font-size:18px;font-weight:700;color:rgba(255,255,255,0.7);margin-top:4px;direction:rtl">${sellerAR}</div>` : ''}
+      ${sellerAR ? `<div style="font-family:'Tajawal',sans-serif;font-size:18px;font-weight:700;color:rgba(255,255,255,0.7);margin-top:4px;direction:rtl">${sellerAR}</div>` : ''}
       <div style="margin-top:12px;font-size:12px;color:rgba(255,255,255,0.5);line-height:1.8">
         ${sellerVAT ? `VAT: ${sellerVAT}<br/>` : ''}
         ${sellerCR ? `CR: ${sellerCR}<br/>` : ''}
@@ -14232,7 +14242,7 @@ function patchHijriDates() {
     const txt = td.textContent.trim();
     if(txt && txt !== '—' && !td.querySelector('span span')) {
       const hijri = toHijriShort(txt);
-      if(hijri) td.innerHTML = `<span style="line-height:1.6;font-size:12px;color:var(--text2)">${txt}<br/><span style="font-size:10px;font-family:'IBM Plex Sans',sans-serif;direction:rtl;color:var(--accent)">${hijri}</span></span>`;
+      if(hijri) td.innerHTML = `<span style="line-height:1.6;font-size:12px;color:var(--text2)">${txt}<br/><span style="font-size:10px;font-family:'Tajawal',sans-serif;direction:rtl;color:var(--accent)">${hijri}</span></span>`;
     }
   });
 
@@ -14248,7 +14258,7 @@ function patchHijriDates() {
           if(!isNaN(d)) {
             const hijri = toHijriShort(d);
             if(hijri) {
-              dueLine.innerHTML = `Due: ${dateStr} <span style="font-size:10px;font-family:'IBM Plex Sans',sans-serif;direction:rtl;color:var(--accent)">· ${hijri}</span>`;
+              dueLine.innerHTML = `Due: ${dateStr} <span style="font-size:10px;font-family:'Tajawal',sans-serif;direction:rtl;color:var(--accent)">· ${hijri}</span>`;
               dueLine.dataset.hijriPatched = '1';
             }
           }
@@ -14267,7 +14277,7 @@ function patchHijriDates() {
           if(!isNaN(d)) {
             const hijri = toHijriShort(d);
             if(hijri) {
-              el.innerHTML = el.innerHTML + ` <span style="font-size:10px;font-family:'IBM Plex Sans',sans-serif;direction:rtl;color:var(--accent)">${hijri}</span>`;
+              el.innerHTML = el.innerHTML + ` <span style="font-size:10px;font-family:'Tajawal',sans-serif;direction:rtl;color:var(--accent)">${hijri}</span>`;
               el.dataset.hijriPatched = '1';
             }
           }
