@@ -2266,7 +2266,7 @@ html body .auth-form { gap:12px; }
 #followup-preview > div > span:first-child { font-weight:600 !important; }
 html body .progress-bar { height:6px; border-radius:99px; background:var(--bg3) !important; overflow:hidden; }
 html body .progress-fill { background:var(--accent) !important; background-image:none !important; border-radius:99px; box-shadow:none !important; }
-html body #admin-nav-item span[style*="background"], html body .nav-item .admin-badge { background:var(--bg3) !important; color:var(--text2) !important; border-radius:5px !important; font-size:10px !important; font-weight:600 !important; letter-spacing:0 !important; padding:1px 6px !important; box-shadow:none !important; }
+html body #admin-nav-item span[style*="background"], html body .nav-item .admin-badge { text-transform:none !important; margin-inline-start:6px; background:var(--bg3) !important; color:var(--text2) !important; border-radius:5px !important; font-size:10px !important; font-weight:600 !important; letter-spacing:0 !important; padding:1px 6px !important; box-shadow:none !important; }
 
 /* ── Arabic layout details ── */
 body.rtl .deal-name, body.rtl .nx-deal-co { text-align:right; }
@@ -2356,7 +2356,7 @@ html body .logo-icon { overflow:hidden; display:flex; align-items:center; justif
   <div class="nav-section" data-group="admin">
     <button type="button" class="nx-group" onclick="nxFold('admin')" aria-expanded="true"><span data-en="Admin" data-ar="الإدارة">Admin</span></button>
     <div class="nav-item" onclick="nav('admin',this)" id="admin-nav-item" style="display:none">
-      <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M19.07 19.07l-1.41-1.41M4.93 19.07l1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span><span>Admin Panel<span class="admin-badge">ADMIN</span></span>
+      <span class="icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M19.07 19.07l-1.41-1.41M4.93 19.07l1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span><span><span data-en="Admin Panel" data-ar="لوحة الإدارة">Admin Panel</span><span class="admin-badge" data-en="Admin" data-ar="مدير">Admin</span></span>
     </div>
   </div>
 
@@ -2603,22 +2603,22 @@ html body .logo-icon { overflow:hidden; display:flex; align-items:center; justif
     <div class="page" id="page-leads">
       <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
         <div class="stat-card">
-          <div class="stat-label">Total Leads</div>
+          <div class="stat-label"><span data-en="Total leads" data-ar="إجمالي العملاء">Total leads</span></div>
           <div class="stat-value" id="stat-total">—</div>
           <div class="stat-change up" id="stat-total-sub">Loading...</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">New</div>
+          <div class="stat-label"><span data-en="New" data-ar="جديد">New</span></div>
           <div class="stat-value" id="stat-new">—</div>
           <div class="stat-change up"><span data-en="Awaiting contact" data-ar="في انتظار التواصل">Awaiting contact</span></div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">Converted</div>
+          <div class="stat-label"><span data-en="Converted" data-ar="تم التحويل">Converted</span></div>
           <div class="stat-value" id="stat-won" style="color:var(--success)">—</div>
           <div class="stat-change up" id="stat-rate">Loading...</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">Unqualified</div>
+          <div class="stat-label"><span data-en="Unqualified" data-ar="غير مؤهل">Unqualified</span></div>
           <div class="stat-value" id="stat-lost" style="color:var(--danger)">—</div>
           <div class="stat-change down"><span data-en="Not a fit" data-ar="غير مناسب">Not a fit</span></div>
         </div>
@@ -2633,13 +2633,13 @@ html body .logo-icon { overflow:hidden; display:flex; align-items:center; justif
             </button>
             <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px" onclick="openImportModal()">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-              Import
+              <span data-en="Import" data-ar="استيراد">Import</span>
             </button>
             <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px" onclick="exportLeads()">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              Export
+              <span data-en="Export" data-ar="تصدير">Export</span>
             </button>
-            <button class="btn btn-primary" style="font-size:12px;padding:6px 14px" onclick="openModal()">＋ Add Lead</button>
+            <button class="btn btn-primary" style="font-size:12px;padding:6px 14px" onclick="openModal()">+ <span data-en="Add lead" data-ar="إضافة عميل">Add lead</span></button>
           </div>
         </div>
         <div class="nx-lf-search">
@@ -6068,7 +6068,7 @@ function renderLeads() {
       <td>${l.email ? `<a href="mailto:${l.email}" style="color:var(--accent);font-size:12px;text-decoration:none;display:flex;align-items:center;gap:4px" title="${l.email}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${l.email}</span></a>` : '<span style="color:var(--text2)">—</span>'}</td>
       <td>${sourceTag(l.source)}</td>
       <td><select class="status-select ${statusClass[l.status]||'pill-new'}" onchange="quickStatus(${l.id},this.value,this)" onclick="event.stopPropagation()">
-        ${LEAD_STATUSES.map(s=>`<option value="${s}" ${((l.status||'New')===s)?'selected':''}>${s}</option>`).join('')}
+        ${LEAD_STATUSES.map(s=>`<option value="${s}" data-en="${s}" data-ar="${nxStatusAr(s)}" ${((l.status||'New')===s)?'selected':''}>${(typeof currentLang !== 'undefined' && currentLang === 'ar') ? nxStatusAr(s) : s}</option>`).join('')}
       </select></td>
       <td><span style="font-weight:600;color:var(--success)">${fmtLeadValue(l.value)}</span></td>
       <td><div style="color:var(--text2);font-size:12px">${l.assigned||'—'}</div></td>
@@ -6175,7 +6175,7 @@ const titles = {
 function nxPageTitle(page) {
   if (typeof currentLang === 'undefined' || currentLang !== 'ar') return titles[page];
   const it = document.querySelector('.sidebar .nav-item[onclick*="\'' + page + '\'"]');
-  const sp = it && it.querySelector('span:not(.icon):not(.badge):not(.nx-pill)');
+  const sp = it && (it.querySelector('[data-en]') || it.querySelector('span:not(.icon):not(.badge):not(.nx-pill)'));
   return (sp && sp.textContent.trim()) || titles[page];
 }
 function nav(page, el) {
@@ -10319,7 +10319,7 @@ async function loadAllLeads() {
         <td><div style="color:var(--text2);font-size:12px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${l.title||''}">${l.title||'—'}</div></td>
         <td><span class="source-tag">${l.source||'—'}</span></td>
         <td><select class="status-select ${statusClass[l.status]||'pill-new'}" onchange="quickStatus(${l.id},this.value,this)">
-          ${LEAD_STATUSES.map(s=>`<option value="${s}" ${((l.status||'New')===s)?'selected':''}>${s}</option>`).join('')}
+          ${LEAD_STATUSES.map(s=>`<option value="${s}" data-en="${s}" data-ar="${nxStatusAr(s)}" ${((l.status||'New')===s)?'selected':''}>${(typeof currentLang !== 'undefined' && currentLang === 'ar') ? nxStatusAr(s) : s}</option>`).join('')}
         </select></td>
         <td><span style="font-weight:600;color:var(--success)">${fmtLeadValue(l.value)}</span></td>
         <td>
@@ -10417,6 +10417,7 @@ const NX_STAGES = [
   { key:'Converted',   id:'won',    cls:'nx-s-conv', ar:'تم التحويل' },
   { key:'Unqualified', id:'lost',   cls:'nx-s-unq',  ar:'غير مؤهل' }
 ];
+function nxStatusAr(k) { const st = NX_STAGES.find(x => x.key === k); return st ? st.ar : k; }
 const NX_STAGE_OF = { New:'new', 'In Progress':'active', Qualified:'warm', Unqualified:'lost', Converted:'won',
   Warm:'warm', Active:'active', Won:'won', Lost:'lost', Cold:'warm' }; // older values still land somewhere sensible
 function nxStageLabel(st) { return (typeof currentLang !== 'undefined' && currentLang === 'ar') ? st.ar : st.key; }
