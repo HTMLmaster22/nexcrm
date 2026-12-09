@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%233b82f6'/><text y='54' font-size='60' font-family='Arial' font-weight='900' fill='white' x='50' text-anchor='middle' dominant-baseline='middle'>N</text></svg>" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" /><link rel="icon" type="image/svg+xml" href="favicon.svg" /><text y='54' font-size='60' font-family='Arial' font-weight='900' fill='white' x='50' text-anchor='middle' dominant-baseline='middle'>N</text></svg>" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
 <meta name="theme-color" content="#0a0f1e" />
@@ -13,7 +13,8 @@
 <link rel="manifest" href="manifest.json" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <title>NexCRM — Sales & Marketing Platform</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&family=Alexandria:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
     --bg: #0a0f1e;
@@ -32,7 +33,7 @@
     --glow: 0 0 30px rgba(59,130,246,0.15);
   }
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; min-height:100dvh; overflow-x:hidden; transition:background 0.3s,color 0.3s; }
+  body { font-family:'IBM Plex Sans',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; min-height:100dvh; overflow-x:hidden; transition:background 0.3s,color 0.3s; }
 
   /* ─── LIGHT MODE ─────────────────────────────────────────── */
   body.light-mode {
@@ -118,7 +119,7 @@
   }
   .logo {
     padding: 0 24px 28px;
-    font-family:'Syne',sans-serif; font-weight:800; font-size:22px;
+    font-family:'IBM Plex Sans',sans-serif; font-weight:800; font-size:22px;
     letter-spacing:-0.5px; color:var(--text);
     display:flex; align-items:center; gap:10px;
   }
@@ -177,7 +178,7 @@
     height:64px; background:var(--bg2); border-bottom:1px solid var(--border);
     display:flex; align-items:center; padding:0 28px; gap:16px; position:sticky; top:0; z-index:50;
   }
-  .topbar-title { font-family:'Syne',sans-serif; font-weight:700; font-size:18px; flex:1; }
+  .topbar-title { font-family:'IBM Plex Sans',sans-serif; font-weight:700; font-size:18px; flex:1; }
   .search-bar {
     display:flex; align-items:center; gap:8px;
     background:var(--bg3); border:1px solid var(--border);
@@ -185,13 +186,13 @@
   }
   .search-bar input {
     background:none; border:none; outline:none; color:var(--text);
-    font-family:'DM Sans',sans-serif; font-size:14px; width:100%;
+    font-family:'IBM Plex Sans',sans-serif; font-size:14px; width:100%;
   }
   .search-bar input::placeholder { color:var(--text2); }
   .btn {
     display:flex; align-items:center; gap:8px;
     padding:9px 18px; border-radius:10px; border:none; cursor:pointer;
-    font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600;
+    font-family:'IBM Plex Sans',sans-serif; font-size:13px; font-weight:600;
     transition:all 0.2s;
   }
   .btn-primary {
@@ -236,7 +237,7 @@
     background:radial-gradient(circle,rgba(59,130,246,0.12),transparent 70%);
   }
   .stat-label { font-size:12px; color:var(--text2); font-weight:500; margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px; }
-  .stat-value { font-family:'Syne',sans-serif; font-size:28px; font-weight:800; color:var(--text); }
+  .stat-value { font-family:'IBM Plex Sans',sans-serif; font-size:28px; font-weight:800; color:var(--text); }
   .stat-change {
     font-size:12px; font-weight:600; margin-top:6px;
     display:flex; align-items:center; gap:4px;
@@ -292,7 +293,7 @@
   .card-header {
     display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;
   }
-  .card-title { font-family:'Syne',sans-serif; font-weight:700; font-size:16px; }
+  .card-title { font-family:'IBM Plex Sans',sans-serif; font-weight:700; font-size:16px; }
   .card-subtitle { font-size:12px; color:var(--text2); margin-top:2px; }
 
   /* PIPELINE */
@@ -367,7 +368,7 @@
     display:inline-flex; align-items:center; gap:5px;
     padding:5px 12px; border-radius:8px; border:1px solid var(--border);
     background:var(--bg3); color:var(--text2); font-size:12px; font-weight:600;
-    cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s;
+    cursor:pointer; font-family:'IBM Plex Sans',sans-serif; transition:all 0.2s;
   }
   .source-filter-btn:hover { border-color:var(--accent); color:var(--text); }
   .source-filter-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
@@ -469,7 +470,7 @@
     background:var(--card); display:flex; flex-direction:column;
     align-items:center; justify-content:center;
   }
-  .donut-inner span { font-size:16px; font-weight:800; font-family:'Syne',sans-serif; color:#ffffff; }
+  .donut-inner span { font-size:16px; font-weight:800; font-family:'IBM Plex Sans',sans-serif; color:#ffffff; }
   .donut-inner small { font-size:9px; color:var(--text2); }
   .donut-legend { flex:1; }
   .legend-item { display:flex; align-items:center; gap:8px; margin-bottom:8px; font-size:12px; color:var(--text); }
@@ -486,7 +487,7 @@
   .campaign-type { font-size:11px; color:var(--text2); margin-top:2px; }
   .campaign-stats { display:flex; gap:16px; }
   .c-stat { text-align:center; }
-  .c-stat-val { font-size:16px; font-weight:700; font-family:'Syne',sans-serif; color:var(--text); }
+  .c-stat-val { font-size:16px; font-weight:700; font-family:'IBM Plex Sans',sans-serif; color:var(--text); }
   .c-stat-lbl { font-size:10px; color:var(--text2); text-transform:uppercase; letter-spacing:0.5px; }
 
   /* MODAL */
@@ -502,7 +503,7 @@
   }
   @keyframes slideUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
   .modal-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; }
-  .modal-title { font-family:'Syne',sans-serif; font-weight:700; font-size:18px; }
+  .modal-title { font-family:'IBM Plex Sans',sans-serif; font-weight:700; font-size:18px; }
   .modal-close {
     width:32px; height:32px; border-radius:8px; background:var(--bg3);
     border:1px solid var(--border); cursor:pointer; color:var(--text2);
@@ -513,7 +514,7 @@
   .form-input {
     width:100%; background:var(--bg3); border:1px solid var(--border);
     border-radius:10px; padding:10px 14px; color:var(--text);
-    font-family:'DM Sans',sans-serif; font-size:14px; outline:none; transition:border-color 0.2s;
+    font-family:'IBM Plex Sans',sans-serif; font-size:14px; outline:none; transition:border-color 0.2s;
   }
   .form-input:focus { border-color:var(--accent); }
   .form-input option { background:var(--bg3); }
@@ -887,12 +888,12 @@
   .admin-tab {
     padding:8px 18px; border-radius:10px; border:1px solid var(--border);
     background:none; color:var(--text2); cursor:pointer; font-size:13px;
-    font-family:'DM Sans',sans-serif; font-weight:600; transition:all 0.2s;
+    font-family:'IBM Plex Sans',sans-serif; font-weight:600; transition:all 0.2s;
   }
   .admin-tab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
   .select-input {
     background:var(--bg3); border:1px solid var(--border); border-radius:8px;
-    padding:5px 10px; color:var(--text); font-family:'DM Sans',sans-serif;
+    padding:5px 10px; color:var(--text); font-family:'IBM Plex Sans',sans-serif;
     font-size:12px; outline:none; cursor:pointer;
   }
 
@@ -913,14 +914,14 @@
   .notes-box {
     background:var(--bg3); border:1px solid var(--border); border-radius:8px;
     padding:10px 12px; font-size:12px; color:var(--text2); width:100%;
-    font-family:'DM Sans',sans-serif; resize:vertical; outline:none;
+    font-family:'IBM Plex Sans',sans-serif; resize:vertical; outline:none;
     transition:border-color 0.2s; min-height:60px;
   }
   .notes-box:focus { border-color:var(--accent); color:var(--text); }
   .notes-save-btn {
     margin-top:6px; padding:5px 14px; border-radius:7px; border:none;
     background:var(--accent); color:#fff; font-size:12px; font-weight:600;
-    cursor:pointer; font-family:'DM Sans',sans-serif;
+    cursor:pointer; font-family:'IBM Plex Sans',sans-serif;
   }
 
 
@@ -949,9 +950,9 @@
     animation:slideUp 0.3s ease;
   }
   .ai-modal-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; }
-  .ai-modal-title { font-family:'Syne',sans-serif; font-weight:700; font-size:18px; display:flex; align-items:center; gap:10px; }
+  .ai-modal-title { font-family:'IBM Plex Sans',sans-serif; font-weight:700; font-size:18px; display:flex; align-items:center; gap:10px; }
   .ai-score-big {
-    font-family:'Syne',sans-serif; font-size:72px; font-weight:800;
+    font-family:'IBM Plex Sans',sans-serif; font-size:72px; font-weight:800;
     text-align:center; margin:10px 0; line-height:1;
   }
   .ai-score-label { text-align:center; font-size:14px; color:var(--text2); margin-bottom:20px; }
@@ -1025,7 +1026,7 @@
     padding: 7px 14px; border-radius: 10px;
     background: var(--bg3); border: 1px solid var(--border);
     color: var(--text2); cursor: pointer; font-size: 13px;
-    font-family: 'DM Sans', sans-serif; font-weight: 600;
+    font-family: 'IBM Plex Sans', sans-serif; font-weight: 600;
     transition: all 0.2s;
   }
   .lang-btn:hover { border-color: var(--accent); color: var(--text); }
@@ -1043,27 +1044,27 @@
   }
   .auth-logo {
     display:flex; align-items:center; gap:10px; margin-bottom:28px; justify-content:center;
-    font-family:'Syne',sans-serif; font-weight:800; font-size:24px; color:var(--text);
+    font-family:'IBM Plex Sans',sans-serif; font-weight:800; font-size:24px; color:var(--text);
   }
-  .auth-title { font-family:'Syne',sans-serif; font-weight:700; font-size:22px; text-align:center; margin-bottom:6px; }
+  .auth-title { font-family:'IBM Plex Sans',sans-serif; font-weight:700; font-size:22px; text-align:center; margin-bottom:6px; }
   .auth-sub { font-size:14px; color:var(--text2); text-align:center; margin-bottom:28px; }
   .auth-tabs { display:flex; gap:8px; margin-bottom:24px; background:var(--bg3); border-radius:10px; padding:4px; }
   .auth-tab {
     flex:1; padding:8px; border-radius:8px; border:none; cursor:pointer;
-    font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600;
+    font-family:'IBM Plex Sans',sans-serif; font-size:13px; font-weight:600;
     background:none; color:var(--text2); transition:all 0.2s;
   }
   .auth-tab.active { background:var(--accent); color:#fff; }
   .auth-form { display:flex; flex-direction:column; gap:14px; }
   .auth-input {
     background:var(--bg3); border:1px solid var(--border); border-radius:10px;
-    padding:12px 16px; color:var(--text); font-family:'DM Sans',sans-serif;
+    padding:12px 16px; color:var(--text); font-family:'IBM Plex Sans',sans-serif;
     font-size:14px; outline:none; transition:border-color 0.2s; width:100%;
   }
   .auth-input:focus { border-color:var(--accent); }
   .auth-btn {
     padding:13px; border-radius:10px; border:none; cursor:pointer;
-    font-family:'DM Sans',sans-serif; font-size:14px; font-weight:700;
+    font-family:'IBM Plex Sans',sans-serif; font-size:14px; font-weight:700;
     transition:all 0.2s;
   }
   .auth-btn-primary {
@@ -1175,13 +1176,13 @@
     transition:border-color 0.2s;
   }
   .invoice-card:hover { border-color:rgba(59,130,246,0.3); }
-  .invoice-amount { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; }
+  .invoice-amount { font-family:'IBM Plex Sans',sans-serif; font-size:22px; font-weight:800; }
   .invoice-paid { color:var(--success); }
   .invoice-unpaid { color:var(--warning); }
   .invoice-overdue { color:var(--danger); }
   .pay-btn {
     padding:6px 14px; border-radius:8px; border:none; cursor:pointer;
-    font-size:12px; font-weight:600; font-family:'DM Sans',sans-serif;
+    font-size:12px; font-weight:600; font-family:'IBM Plex Sans',sans-serif;
     background:rgba(16,185,129,0.15); color:var(--success);
     border:1px solid rgba(16,185,129,0.3); transition:all 0.2s;
   }
@@ -1204,7 +1205,7 @@
   }
   @keyframes spin { to { transform:rotate(360deg); } }
   .spinner-text {
-    font-size:13px; color:var(--text2); font-family:'DM Sans',sans-serif;
+    font-size:13px; color:var(--text2); font-family:'IBM Plex Sans',sans-serif;
     animation:fadeInOut 1.5s ease infinite;
   }
   @keyframes fadeInOut { 0%,100%{opacity:0.5} 50%{opacity:1} }
@@ -1273,7 +1274,7 @@
     display:flex; align-items:center; gap:6px; padding:7px 14px;
     border-radius:8px; border:1px solid var(--border); background:var(--bg3);
     color:var(--text2); font-size:12px; font-weight:600; cursor:pointer;
-    font-family:'DM Sans',sans-serif; transition:all 0.2s;
+    font-family:'IBM Plex Sans',sans-serif; transition:all 0.2s;
   }
   .template-btn:hover { border-color:var(--accent); color:var(--accent); }
 
@@ -1320,7 +1321,7 @@
   .rd-done:hover { background:rgba(16,185,129,0.15); color:var(--success); border-color:var(--success); }
   .rd-empty { padding:24px 16px; text-align:center; font-size:13px; color:var(--text2); }
   .rd-footer { padding:10px 16px; border-top:1px solid var(--border); text-align:center; }
-  .rd-footer-btn { font-size:12px; color:var(--accent); cursor:pointer; background:none; border:none; font-family:'DM Sans',sans-serif; }
+  .rd-footer-btn { font-size:12px; color:var(--accent); cursor:pointer; background:none; border:none; font-family:'IBM Plex Sans',sans-serif; }
 
   /* Reminder row in leads table */
   .reminder-row { display:none; }
@@ -1332,18 +1333,18 @@
   .reminder-form input[type=text] {
     flex:1; min-width:160px; background:var(--bg2); border:1px solid var(--border);
     border-radius:8px; padding:7px 12px; color:var(--text); font-size:12px;
-    font-family:'DM Sans',sans-serif; outline:none;
+    font-family:'IBM Plex Sans',sans-serif; outline:none;
   }
   .reminder-form input[type=date] {
     background:var(--bg2); border:1px solid var(--border); border-radius:8px;
     padding:7px 12px; color:var(--text); font-size:12px;
-    font-family:'DM Sans',sans-serif; outline:none; cursor:pointer;
+    font-family:'IBM Plex Sans',sans-serif; outline:none; cursor:pointer;
   }
   .reminder-form input:focus { border-color:var(--accent); }
   .set-reminder-btn {
     padding:7px 14px; border-radius:8px; border:none;
     background:var(--accent); color:#fff; font-size:12px; font-weight:600;
-    cursor:pointer; font-family:'DM Sans',sans-serif; white-space:nowrap;
+    cursor:pointer; font-family:'IBM Plex Sans',sans-serif; white-space:nowrap;
     transition:all 0.2s;
   }
   .set-reminder-btn:hover { opacity:0.9; }
@@ -1367,7 +1368,7 @@
     display:flex; flex-direction:column; align-items:center; gap:3px;
     padding:6px 12px; border-radius:10px; cursor:pointer;
     background:none; border:none; color:var(--text2);
-    font-family:'DM Sans',sans-serif; font-size:10px; font-weight:600;
+    font-family:'IBM Plex Sans',sans-serif; font-size:10px; font-weight:600;
     transition:all 0.2s; min-width:56px;
   }
   .mobile-nav-btn .m-icon { font-size:20px; }
@@ -1395,7 +1396,7 @@
     z-index:150; align-items:center; gap:12px;
   }
   .mobile-logo {
-    font-family:'Syne',sans-serif; font-weight:800; font-size:18px;
+    font-family:'IBM Plex Sans',sans-serif; font-weight:800; font-size:18px;
     color:var(--text); display:flex; align-items:center; gap:8px; flex:1;
   }
 
@@ -1513,10 +1514,10 @@
   body[dir="rtl"] .form-input, body[dir="rtl"] .form-select { text-align:right; }
   body[dir="rtl"] .modal { direction:rtl; }
   body[dir="rtl"] .toast { right:auto; left:20px; }
-  body[dir="rtl"] .mobile-nav-btn { font-family:'IBM Plex Sans Arabic','Tajawal',sans-serif; }
+  body[dir="rtl"] .mobile-nav-btn { font-family:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif; }
   body[dir="rtl"] .leads-table td, body[dir="rtl"] .leads-table th { text-align:right; }
   body[dir="rtl"] .msg-bubble { direction:rtl; text-align:right; }
-  body[dir="rtl"] .nav-label { font-family:'IBM Plex Sans Arabic','Tajawal',sans-serif; font-size:13px; }
+  body[dir="rtl"] .nav-label { font-family:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif; font-size:13px; }
   @media(max-width:900px) {
     body[dir="rtl"] .main { margin-right:0; }
     body[dir="rtl"] .mobile-fab-btn { right:auto; left:20px; }
@@ -1630,11 +1631,11 @@
 /* ── 1. TYPE: one family for Arabic + Latin, Arabic as first-class ── */
 body, .btn, .form-input, .form-select, .form-textarea, .search-bar input,
 .mobile-nav-btn, input, select, textarea, button {
-  font-family:'IBM Plex Sans Arabic','DM Sans',sans-serif !important;
+  font-family:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif !important;
   letter-spacing:0;
 }
 .logo, .topbar-title, .mobile-logo, .stat-value, .page-title, .section-title, h1,h2,h3 {
-  font-family:'IBM Plex Sans Arabic','DM Sans',sans-serif !important;
+  font-family:'IBM Plex Sans Arabic','IBM Plex Sans',sans-serif !important;
   letter-spacing:-0.2px;
 }
 .stat-value { font-weight:700 !important; }
@@ -1793,7 +1794,7 @@ body.light-mode .modal-overlay { backdrop-filter:blur(4px); }
 
   /* ── Nov 14: calmer brand, grouped menu, quick actions, frosted layers ── */
   body.light-mode { --accent:#1746D1; }
-  .logo span, .mobile-logo, .card-title, .modal-title, .topbar-title { font-family:'Alexandria','IBM Plex Sans Arabic','DM Sans',sans-serif !important; letter-spacing:-0.01em !important; }
+  .logo span, .mobile-logo, .card-title, .modal-title, .topbar-title { font-family:'IBM Plex Sans','IBM Plex Sans Arabic','IBM Plex Sans',sans-serif !important; letter-spacing:-0.01em !important; }
   .logo span { font-weight:800 !important; }
   .card-title, .modal-title { font-weight:700 !important; }
   .logo-icon { background:var(--accent) !important; box-shadow:none !important; }
@@ -1976,13 +1977,321 @@ body.light-mode .modal-overlay { backdrop-filter:blur(4px); }
     #lg-plans-modal [style*="repeat(3,1fr)"], #admin-billing [style*="repeat(3,1fr)"] { grid-template-columns:1fr !important; }
   }
 </style>
+<style id="nx-v3">
+/* ═══ NexCRM v3 — same identity (navy, blue, N mark), calmer and denser ═══
+   One type family, neutral borders instead of glows, sentence-case labels,
+   tables and boards built for long lists. Layered last so it wins. */
+
+/* ── Tokens ── */
+body { --r-card:12px; --r-ctl:8px; --r-chip:6px; --nx-font:'IBM Plex Sans','IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',sans-serif; }
+body:not(.light-mode) { --bg:#0a0f1e; --bg2:#0f1629; --bg3:#151e35; --accent:#3b82f6; --text:#eef2fb; --text2:#8e9ab5; --border:rgba(148,163,184,0.16); --card:#0f1629; --nx-hover:rgba(148,163,184,0.07); --nx-accent-soft:rgba(59,130,246,0.14); --nx-accent-ink:#93c5fd; }
+body.light-mode { --bg:#f5f7fa; --bg2:#ffffff; --bg3:#f1f4f8; --accent:#1746D1; --text:#0f172a; --text2:#5b6779; --border:#e2e7ee; --card:#ffffff; --nx-hover:#f5f8fc; --nx-accent-soft:#E7EDFC; --nx-accent-ink:#0E2F96; }
+
+/* ── Type ── */
+html body, html body .btn, html body input, html body select, html body textarea, html body button,
+html body .logo, html body .logo span, html body .topbar-title, html body .mobile-logo, html body .stat-value,
+html body .card-title, html body .modal-title, html body .auth-title, html body .auth-logo,
+html body h1, html body h2, html body h3, html body .donut-inner span, html body .page-title, html body .section-title {
+  font-family:var(--nx-font) !important; letter-spacing:0 !important;
+}
+html body { font-size:14px; -webkit-font-smoothing:antialiased; font-feature-settings:'tnum' 1; }
+html body .card-title, html body .modal-title { font-size:15px; font-weight:600 !important; }
+html body .card-subtitle { font-size:12.5px; }
+html body .topbar-title { font-size:16px; font-weight:600; }
+
+/* ── Shell ── */
+html body .sidebar { width:236px; background:var(--bg2) !important; border-inline-end:1px solid var(--border) !important; box-shadow:none !important; }
+html body .main { margin-left:236px; }
+html body.rtl .main { margin-left:0; margin-right:236px; }
+html body .logo { padding:18px 18px 14px; font-size:17px; font-weight:700 !important; gap:10px; }
+html body .logo span { font-weight:700 !important; }
+html body .logo-icon, html body .auth-logo .logo-icon { width:28px; height:28px; border-radius:8px; font-size:15px; font-weight:700; background:var(--accent) !important; box-shadow:none !important; transform:none !important; animation:none !important; }
+html body .sidebar .nav-section { padding:0 10px; margin-bottom:6px; }
+html body .nx-group { font-size:11.5px; font-weight:600; padding:10px 10px 4px; color:var(--text2); opacity:.85; }
+html body .nav-item { min-height:34px; padding:6px 10px; border-radius:8px; font-size:13.5px; font-weight:500; gap:10px; color:var(--text2); border:none !important; transform:none !important; margin-bottom:1px; }
+html body .nav-item:hover { background:var(--nx-hover) !important; color:var(--text) !important; transform:none !important; }
+html body .nav-item.active, html body.light-mode .nav-item.active { background:var(--nx-accent-soft) !important; color:var(--nx-accent-ink) !important; font-weight:600; }
+html body .nav-item::before { display:none !important; }
+html body .nav-item .icon { width:18px; display:inline-flex; align-items:center; justify-content:center; opacity:.9; }
+html body .nav-item .badge { background:transparent !important; color:var(--text2) !important; font-size:12px; font-weight:500; padding:0; margin-inline-start:auto; min-width:0; box-shadow:none !important; }
+html body .nav-item.active .badge { color:inherit !important; }
+html body .nx-pill { background:var(--nx-accent-soft); color:var(--nx-accent-ink); border-radius:5px; font-size:10px; font-weight:600; padding:1px 6px; }
+html body .sidebar-bottom { border-top:1px solid var(--border); padding:10px; }
+html body .user-card { border-radius:8px; padding:8px; background:transparent !important; border:none !important; }
+html body .user-card:hover { background:var(--nx-hover) !important; }
+html body .avatar { width:30px; height:30px; border-radius:50%; background:var(--nx-accent-soft) !important; color:var(--nx-accent-ink) !important; font-size:12.5px; font-weight:600; box-shadow:none !important; }
+html body .user-name { font-size:13px; font-weight:600; }
+html body .user-role { font-size:11.5px; }
+
+/* workspace switcher: one control */
+.nx-ws { padding:0 10px 10px; }
+.nx-ws-box { position:relative; display:flex; align-items:center; gap:10px; border:1px solid var(--border); border-radius:10px; padding:8px 10px; background:var(--bg3); }
+body.light-mode .nx-ws-box { background:#fff; }
+.nx-ws-box:focus-within { border-color:var(--accent); }
+.nx-ws-av { width:26px; height:26px; flex-shrink:0; border-radius:7px; background:var(--accent); color:#fff; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+.nx-ws-tx { min-width:0; flex:1; }
+.nx-ws-tx small { display:block; font-size:11px; color:var(--text2); line-height:1.2; }
+.nx-ws-tx b { display:block; font-size:13px; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.35; }
+.nx-ws-box > svg { flex-shrink:0; color:var(--text2); }
+.nx-ws-box select { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; font-size:14px; }
+
+html body .topbar, html body.light-mode .topbar { height:56px; padding:0 24px; gap:10px; background:var(--bg) !important; -webkit-backdrop-filter:none; backdrop-filter:none; border-bottom:1px solid var(--border) !important; }
+html body.light-mode .topbar { background:#fff !important; }
+html body .nx-search { height:34px; border-radius:8px; min-width:210px; justify-content:flex-start; background:var(--bg2); }
+html body .nx-search kbd { margin-inline-start:auto; }
+html body .lang-btn, html body .theme-toggle, html body .notif-btn { height:34px; min-height:34px; min-width:34px; width:auto; border-radius:8px; background:transparent !important; border:1px solid var(--border) !important; color:var(--text2) !important; box-shadow:none !important; transform:none !important; }
+html body .theme-toggle, html body .notif-btn { width:34px; }
+html body .lang-btn:hover, html body .theme-toggle:hover, html body .notif-btn:hover { background:var(--nx-hover) !important; color:var(--text) !important; border-color:var(--border) !important; }
+html body .content { padding:24px; max-width:1560px; }
+
+/* ── Buttons ── */
+html body .btn { border-radius:var(--r-ctl) !important; min-height:34px; padding:7px 14px; font-size:13px; font-weight:600; box-shadow:none !important; transform:none !important; }
+html body .btn-primary, html body .auth-btn-primary, html body .topbar .btn.nx-add { background:var(--accent) !important; background-image:none !important; color:#fff !important; border:1px solid transparent; box-shadow:0 1px 2px rgba(16,24,40,0.12) !important; }
+html body .btn-primary::after, html body .auth-btn-primary::after { display:none !important; }
+html body .btn-primary:hover, html body .auth-btn-primary:hover { filter:brightness(1.08); transform:none !important; box-shadow:0 1px 2px rgba(16,24,40,0.12) !important; }
+html body .btn-ghost { background:var(--bg2) !important; border:1px solid var(--border) !important; color:var(--text) !important; }
+html body .btn-ghost:hover, html body.light-mode .btn-ghost:hover { background:var(--nx-hover) !important; color:var(--text) !important; border-color:var(--border) !important; }
+
+/* ── Cards ── */
+html body .card, html body .stat-card, html body.light-mode .card, html body.light-mode .stat-card { background:var(--bg2) !important; border:1px solid var(--border) !important; border-radius:var(--r-card) !important; box-shadow:none !important; transform:none !important; -webkit-backdrop-filter:none; backdrop-filter:none; }
+html body .card:hover, html body .stat-card:hover, html body.light-mode .stat-card:hover { transform:none !important; box-shadow:none !important; border-color:var(--border) !important; }
+html body .stat-card::before, html body .card::before { display:none !important; }
+html body .stat-card.nx-go:hover { border-color:var(--accent) !important; }
+html body .card { padding:20px; }
+html body .card-header { margin-bottom:16px; }
+html body .stats-grid { gap:14px; margin-bottom:14px; }
+html body .stat-card { padding:16px 18px; }
+html body .stat-label { font-size:12.5px; font-weight:500; text-transform:none; letter-spacing:0; color:var(--text2); margin-bottom:6px; }
+html body .stat-value { font-size:26px; font-weight:600 !important; line-height:1.15; background:none !important; -webkit-text-fill-color:currentColor !important; color:var(--text); text-shadow:none !important; animation:none !important; }
+html body .stat-change { font-size:12px; font-weight:500; margin-top:6px; color:var(--text2) !important; }
+html body .stat-icon { width:30px; height:30px; border-radius:8px; background:var(--bg3) !important; top:14px; }
+html body .stat-icon svg { width:15px; height:15px; stroke:var(--text2) !important; }
+html body .grid-2, html body .grid-3 { gap:14px; margin-bottom:14px; }
+
+/* ── Dashboard header ── */
+#hijri-widget { background:none !important; border:none !important; border-radius:0 !important; padding:2px 0 0 !important; margin-bottom:18px !important; display:flex; align-items:flex-end !important; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+.nx-hello { font-size:22px; font-weight:600; color:var(--text); line-height:1.25; }
+.nx-today { font-size:13px; color:var(--text2); margin-top:4px; }
+.nx-today bdi { unicode-bidi:isolate; }
+#hijri-widget #dash-customize-bar { margin:0 !important; }
+
+/* leads by stage */
+.nx-stages { padding:16px 18px !important; margin-bottom:14px; }
+.nx-stages-head { display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:12px; }
+.nx-stages-head b { font-size:13.5px; font-weight:600; color:var(--text); }
+.nx-stages-head span { font-size:12.5px; color:var(--text2); }
+.nx-stages-bar { display:flex; height:10px; border-radius:99px; overflow:hidden; background:var(--bg3); gap:2px; }
+.nx-stages-bar i { display:block; height:100%; min-width:3px; }
+.nx-stages-legend { display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:12px; }
+.nx-stages-legend button { display:inline-flex; align-items:center; gap:7px; background:none; border:none; padding:0; cursor:pointer; font-family:inherit; font-size:12.5px; color:var(--text2); }
+.nx-stages-legend button:hover { color:var(--text); }
+.nx-stages-legend i { width:8px; height:8px; border-radius:2px; }
+.nx-stages-legend b { color:var(--text); font-weight:600; }
+.nx-s-new { background:#3b82f6; } .nx-s-prog { background:#f59e0b; } .nx-s-qual { background:#14b8a6; } .nx-s-conv { background:#10b981; } .nx-s-unq { background:#94a3b8; }
+
+/* charts */
+html body .mini-chart { height:120px; gap:10px; align-items:flex-end; border-bottom:1px solid var(--border); }
+html body .mini-chart .bar { background:var(--accent) !important; background-image:none !important; border-radius:4px 4px 0 0 !important; opacity:1 !important; box-shadow:none !important; min-height:2px; }
+html body .mini-chart .bar[style*="height:10%"], html body .mini-chart .bar[style*="height: 10%"] { background:var(--border) !important; height:2px !important; }
+html body .chart-labels { gap:10px; margin-top:8px; }
+html body .chart-label { font-size:11.5px; }
+html body .donut-inner { background:var(--bg2) !important; }
+html body .donut-inner span { color:var(--text) !important; font-weight:600; }
+html body .activity-item { padding:11px 0; gap:12px; align-items:flex-start; }
+html body .activity-dot { width:30px; height:30px; border-radius:50%; box-shadow:none !important; }
+html body .activity-text { font-size:13.5px; }
+html body .activity-time { font-size:12px; }
+
+/* ── Tables ── */
+html body table th { font-size:12px; font-weight:600; text-transform:none !important; letter-spacing:0 !important; color:var(--text2) !important; padding:10px 12px !important; background:var(--bg3) !important; border-bottom:1px solid var(--border) !important; white-space:nowrap; text-align:start; }
+html body.light-mode table thead tr { background:transparent; }
+html body table td { padding:10px 12px !important; font-size:13.5px; border-bottom:1px solid var(--border) !important; vertical-align:middle; }
+html body table tbody tr:hover > td { background:var(--nx-hover); }
+html body table tbody tr:hover { background:transparent !important; }
+
+/* chips */
+html body .status-select { border-radius:var(--r-chip); font-size:12px; font-weight:600; padding:4px 22px 4px 9px; font-family:var(--nx-font) !important; }
+html body.rtl .status-select { padding:4px 9px 4px 22px; background-position:left 6px center; }
+html body .source-tag { border-radius:var(--r-chip); font-size:12px; font-weight:500; padding:3px 8px; border-color:transparent !important; }
+html body .score-badge { border-radius:var(--r-chip); font-size:12px; font-weight:500; background:transparent !important; border:1px solid var(--border) !important; color:var(--text2) !important; animation:none !important; }
+html body .score-badge[class*="score-1"], html body .score-badge.score-9, html body .score-badge.score-8, html body .score-badge.score-7 { color:var(--success) !important; }
+html body .action-btn { width:28px; height:28px; border-radius:7px; background:transparent !important; color:var(--text2) !important; border:1px solid transparent; }
+html body .action-btn:hover { background:var(--bg3) !important; color:var(--text) !important; border-color:var(--border); }
+html body .action-btn.btn-delete:hover { color:var(--danger) !important; }
+html body .source-filter-btn, html body .source-filter-btn[onclick], html body.light-mode .source-filter-btn[onclick] { border-radius:99px; font-size:12.5px; font-weight:500; padding:5px 12px; background:transparent !important; border:1px solid var(--border) !important; color:var(--text2) !important; box-shadow:none !important; }
+html body .source-filter-btn[onclick]:hover, html body.light-mode .source-filter-btn[onclick]:hover { background:var(--nx-hover) !important; color:var(--text) !important; border-color:var(--border) !important; }
+html body .source-filter-btn[onclick].active, html body.light-mode .source-filter-btn[onclick].active, html body .source-filter-btn[onclick].active:hover { background:var(--text) !important; color:var(--bg2) !important; border-color:var(--text) !important; }
+html body .source-filter-bar > span:first-child { text-transform:none !important; letter-spacing:0 !important; font-size:12.5px !important; font-weight:500 !important; }
+
+/* ── Leads list ── */
+@media (min-width:641px) {
+  #page-leads > .card { padding:0; overflow:hidden; }
+  #page-leads > .card > .card-header { padding:16px 20px 0; margin-bottom:14px; }
+  #page-leads > .card > .nx-lf-search, #page-leads > .card > .nx-lf-panel, #page-leads > .card > .nx-lf-bar, #page-leads > .card > .source-filter-bar { margin-inline:20px; }
+  #page-leads .table-wrap { border-top:1px solid var(--border); overflow-x:auto; }
+  #leads-table { min-width:1180px; }
+  #leads-table td, #leads-table th { white-space:nowrap; }
+  #leads-table th:first-child, #leads-table tr.lead-row > td:first-child { position:sticky; inset-inline-start:0; z-index:2; padding-inline-start:20px !important; min-width:190px; max-width:230px; }
+  #leads-table tr.lead-row > td:first-child { background:var(--bg2); box-shadow:1px 0 0 var(--border); }
+  body.rtl #leads-table tr.lead-row > td:first-child { box-shadow:-1px 0 0 var(--border); }
+  #leads-table tr.lead-row:hover > td:first-child, #leads-table tr.lead-row:hover > td:last-child { background:color-mix(in srgb, var(--bg2) 100%, transparent); background-image:linear-gradient(var(--nx-hover),var(--nx-hover)); }
+  #leads-table th:last-child, #leads-table tr.lead-row > td:last-child { position:sticky; inset-inline-end:0; z-index:2; padding-inline-end:16px !important; }
+  #leads-table tr.lead-row > td:last-child { background:var(--bg2); box-shadow:-1px 0 0 var(--border); }
+  body.rtl #leads-table tr.lead-row > td:last-child { box-shadow:1px 0 0 var(--border); }
+  #leads-table tr.lead-row > td:first-child > div { overflow:hidden; text-overflow:ellipsis; }
+  #leads-table tr.lead-row > td:nth-child(2) > div { max-width:170px; overflow:hidden; text-overflow:ellipsis; color:var(--text) !important; }
+  #leads-table tr.notes-row > td, #leads-table tr.reminder-row > td { padding-inline:20px !important; white-space:normal; }
+}
+.nx-sub { display:none; font-size:12px; font-weight:400; color:var(--text2); margin-top:1px; }
+@media (min-width:641px) and (max-width:1699px) {
+  /* laptop widths: title sits under the name, email becomes its icon, created date stays in the lead itself */
+  #leads-table { min-width:1080px; }
+  #leads-table th:nth-child(3), #leads-table tr.lead-row > td:nth-child(3),
+  #leads-table th:nth-child(10), #leads-table tr.lead-row > td:nth-child(10) { display:none; }
+  #leads-table .nx-sub { display:block; }
+  #leads-table tr.lead-row > td:nth-child(5) a > span { display:none; }
+  #leads-table tr.lead-row > td:nth-child(5) a { width:28px; height:28px; justify-content:center; border-radius:7px; color:var(--text2) !important; }
+  #leads-table tr.lead-row > td:nth-child(5) a:hover { background:var(--bg3); color:var(--text) !important; }
+  #leads-table td, #leads-table th { padding-inline:8px !important; }
+  #leads-table th:first-child, #leads-table tr.lead-row > td:first-child { min-width:172px; max-width:200px; }
+  #leads-table tr.lead-row > td:nth-child(2) > div { max-width:132px; }
+  #leads-table tr.lead-row > td:nth-child(9) > div { max-width:84px; overflow:hidden; text-overflow:ellipsis; }
+}
+@media (min-width:641px) {
+  #leads-table tr.lead-row > td:nth-child(8) span { color:var(--text) !important; font-weight:500 !important; }
+  #leads-table tr.lead-row > td:nth-child(4) a { color:var(--text) !important; font-size:13px !important; }
+  #leads-table tr.lead-row > td:nth-child(4) a svg { color:#25d366; }
+  #leads-table tr.lead-row > td:last-child .action-btn { margin:0 1px; width:26px; height:26px; }
+}
+#page-leads .stats-grid .stat-value { font-size:22px; }
+#page-leads .stats-grid .stat-card { padding:14px 16px; }
+
+/* ── Pipeline board ── */
+html body .pipeline { gap:12px; align-items:flex-start; }
+html body .pipeline-col { min-width:214px; flex:1; background:var(--bg3); border:1px solid var(--border); border-radius:10px; padding:8px; transform:none !important; }
+html body.light-mode .pipeline-col { background:#f3f5f9; }
+html body .pipeline-col:hover { transform:none !important; }
+html body .pipeline-col-header { background:none !important; border:none !important; color:var(--text) !important; padding:6px 6px 10px; margin:0; font-size:13px; font-weight:600; display:flex; align-items:center; gap:8px; border-radius:0; text-align:start; justify-content:flex-start; }
+html body .pipeline-col-header > i { width:8px; height:8px; border-radius:2px; flex-shrink:0; }
+html body .pipeline-col-header .count { margin-inline-start:0; background:none !important; color:var(--text2) !important; font-size:12.5px; font-weight:500; padding:0; }
+.nx-col-sum { margin-inline-start:auto; font-size:12px; font-weight:500; color:var(--text2); white-space:nowrap; }
+html body .pipeline-col-header > span[data-en] { white-space:nowrap; }
+html body .deal-card { background:var(--bg2) !important; border:1px solid var(--border) !important; border-radius:8px !important; padding:10px 12px; margin-bottom:8px; box-shadow:0 1px 1px rgba(16,24,40,0.03) !important; transform:none !important; }
+html body .deal-card:hover { border-color:var(--accent) !important; transform:none !important; box-shadow:0 1px 1px rgba(16,24,40,0.03) !important; }
+html body .deal-name { font-size:13.5px; font-weight:600; margin-bottom:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.nx-deal-co { font-size:12.5px; color:var(--text2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.nx-deal-foot { display:flex; align-items:center; gap:8px; margin-top:10px; font-size:12px; color:var(--text2); }
+.nx-deal-foot .deal-avatar { width:20px; height:20px; border-radius:50%; font-size:10px; font-weight:600; background:var(--nx-accent-soft) !important; color:var(--nx-accent-ink) !important; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+.nx-deal-foot .deal-avatar.none { background:var(--bg3) !important; color:var(--text2) !important; }
+.nx-deal-foot .who { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1; }
+html body .deal-value { color:var(--text) !important; font-size:12.5px; font-weight:600; white-space:nowrap; }
+.deal-card { position:relative; }
+.deal-card .deal-name { padding-inline-end:26px; }
+.nx-deal-move { position:absolute; top:8px; inset-inline-end:8px; width:24px; height:22px; padding:0; border:1px solid transparent; border-radius:6px; cursor:pointer; -webkit-appearance:none; appearance:none; color:transparent; font-size:13px; font-family:inherit;
+  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='%238e9ab5'%3E%3Ccircle cx='5' cy='12' r='2'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Ccircle cx='19' cy='12' r='2'/%3E%3C/svg%3E") center/16px no-repeat; }
+.nx-deal-move:hover, .nx-deal-move:focus { background-color:var(--bg3); border-color:var(--border); outline:none; }
+.nx-deal-move option { color:var(--text); background:var(--bg2); }
+.nx-col-more { width:100%; font-family:inherit; font-size:12.5px; font-weight:500; color:var(--text2); background:transparent; border:1px dashed var(--border); border-radius:8px; padding:8px; cursor:pointer; }
+.nx-col-more:hover { color:var(--text); border-color:var(--accent); }
+.nx-col-empty { text-align:center; padding:18px 8px; font-size:12.5px; color:var(--text2); }
+#page-pipeline > .card { background:none !important; border:none !important; padding:0; }
+#page-pipeline > .card > .card-header { margin-bottom:14px; }
+#pipeline-total { color:var(--text) !important; font-weight:600 !important; }
+
+/* ── Forms, modals, overlays ── */
+html body .form-input, html body .form-select, html body .form-textarea, html body .auth-input { border-radius:var(--r-ctl) !important; font-size:14px; }
+html body .modal, html body .modal-overlay .modal, html body.light-mode .modal-overlay .modal { border-radius:14px !important; background:var(--bg2) !important; -webkit-backdrop-filter:none; backdrop-filter:none; border:1px solid var(--border) !important; }
+html body .modal-overlay { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; background:rgba(6,10,22,0.55) !important; }
+html body.light-mode .modal-overlay { background:rgba(15,23,42,0.4) !important; }
+html body .reminder-dropdown, html body .user-dropdown, html body.light-mode .reminder-dropdown, html body.light-mode .user-dropdown { background:var(--bg2) !important; -webkit-backdrop-filter:none; backdrop-filter:none; border:1px solid var(--border); border-radius:10px; box-shadow:0 12px 32px rgba(6,10,22,0.28); }
+html body .toast { border-radius:10px !important; }
+
+/* ── Sign-in ── */
+html body .auth-overlay { background:var(--bg) !important; }
+html body .auth-box { width:100%; max-width:400px; border-radius:14px; padding:32px; background:var(--bg2) !important; border:1px solid var(--border) !important; box-shadow:0 1px 2px rgba(16,24,40,0.04), 0 12px 32px rgba(16,24,40,0.06) !important; }
+html body .auth-logo { font-size:18px; font-weight:700; gap:10px; margin-bottom:22px; }
+html body .auth-title { font-size:20px; font-weight:600; }
+html body .auth-sub { font-size:14px; margin-bottom:22px; }
+html body .auth-input { height:42px; padding:0 12px; background:var(--bg2) !important; border:1px solid var(--border) !important; color:var(--text); }
+html body.light-mode .auth-input { background:#fff !important; border-color:#cfd6e0 !important; }
+html body .auth-input:focus { border-color:var(--accent) !important; box-shadow:0 0 0 3px var(--nx-accent-soft) !important; }
+html body .auth-btn { height:42px; border-radius:var(--r-ctl); font-size:14px; font-weight:600; }
+html body .auth-form { gap:12px; }
+.nx-auth-foot { text-align:center; font-size:12px; color:var(--text2); margin-top:18px; }
+.nx-auth-foot a { color:var(--text2); }
+
+/* ── Mobile ── */
+@media (max-width:900px) {
+  html body .main, html body.rtl .main { margin-left:0; margin-right:0; }
+  html body .content { padding:14px; }
+  html body .card { padding:14px; }
+  html body .stat-card { padding:12px 14px; }
+  html body .stat-value { font-size:20px; }
+  html body .stat-label { font-size:12px; }
+  .nx-hello { font-size:18px; }
+  #hijri-widget { margin-bottom:12px !important; }
+  html body .pipeline { flex-direction:column; align-items:stretch; }
+  html body .pipeline-col { min-width:0; }
+  html body .btn { min-height:40px; }
+  html body .mini-chart { height:84px; gap:5px; }
+  html body .chart-labels { gap:5px; }
+  html body .chart-label { font-size:10px; }
+  html body .mobile-logo { font-weight:700; }
+  html body .mobile-fab { background:var(--accent) !important; background-image:none !important; }
+}
+@media (max-width:768px) {
+  #hijri-widget { flex-direction:column !important; align-items:stretch !important; padding:0 !important; }
+  #hijri-widget > div > div.nx-hello { display:block !important; font-size:19px !important; }
+  #hijri-widget > div > div.nx-today { font-size:12.5px !important; }
+  #hijri-widget > div:last-child { text-align:start !important; }
+}
+@media (max-width:640px) {
+  #leads-table tr.lead-row { border-radius:10px !important; box-shadow:none !important; }
+  #leads-table tr.lead-row > td:nth-child(6) { grid-column:1 / 3 !important; }
+  #leads-table tr.lead-row > td:nth-child(8) { grid-column:3 !important; justify-self:end; }
+  #leads-table tr.lead-row > td:nth-child(10) { grid-column:4 !important; }
+  #leads-table tr.lead-row > td:nth-child(3) .nx-sub { display:none; }
+}
+
+/* ── Dashboard: follow-up notice, team bars, pills ── */
+#followup-alert-card { background:var(--bg2) !important; border:1px solid var(--border) !important; border-inline-start:3px solid var(--danger) !important; border-radius:var(--r-card) !important; padding:14px 18px !important; margin-bottom:14px !important; }
+#followup-alert-card > div:first-child > div:first-child > div:first-child { background:rgba(239,68,68,0.12) !important; width:32px !important; height:32px !important; border-radius:8px !important; }
+#followup-alert-card > div:first-child > div:first-child > div:first-child svg { stroke:var(--danger); width:16px; height:16px; }
+#followup-title { color:var(--text) !important; font-size:14px !important; font-weight:600 !important; }
+#followup-subtitle { font-size:12.5px !important; }
+#followup-alert-card > div:first-child > button { background:transparent !important; color:var(--text) !important; border:1px solid var(--border) !important; border-radius:var(--r-ctl) !important; font-weight:600 !important; padding:7px 14px !important; }
+#followup-alert-card > div:first-child > button:hover { background:var(--nx-hover) !important; }
+#followup-preview > div { background:var(--bg3) !important; border:1px solid var(--border) !important; border-radius:99px !important; padding:5px 12px !important; font-size:12.5px !important; }
+#followup-preview > div > span:first-child { font-weight:600 !important; }
+html body .progress-bar { height:6px; border-radius:99px; background:var(--bg3) !important; overflow:hidden; }
+html body .progress-fill { background:var(--accent) !important; background-image:none !important; border-radius:99px; box-shadow:none !important; }
+html body #admin-nav-item span[style*="background"], html body .nav-item .admin-badge { background:var(--bg3) !important; color:var(--text2) !important; border-radius:5px !important; font-size:10px !important; font-weight:600 !important; letter-spacing:0 !important; padding:1px 6px !important; box-shadow:none !important; }
+
+/* ── Arabic layout details ── */
+body.rtl .deal-name, body.rtl .nx-deal-co { text-align:right; }
+body.rtl .deal-card .deal-name { padding-inline-end:0; padding-left:26px; }
+#leads-table tr.lead-row > td:nth-child(4) a { direction:ltr; unicode-bidi:isolate; }
+body.rtl #leads-table tr.lead-row > td:nth-child(4) a { justify-content:flex-end; }
+body.rtl #leads-table tr.lead-row > td:first-child > div { text-align:right; }
+
+/* ── Carried to every page: plain labels, one blue for primary actions ── */
+html body .form-label { text-transform:none; letter-spacing:0; font-size:12.5px; font-weight:500; }
+html body button[style*="linear-gradient(135deg,#3b82f6"], html body button[style*="linear-gradient(135deg,#8b5cf6"],
+html body button[style*="linear-gradient(135deg,var(--accent)"], html body button[style*="linear-gradient(135deg,#6366f1"] {
+  background:var(--accent) !important; background-image:none !important; box-shadow:0 1px 2px rgba(16,24,40,0.12) !important; border-radius:var(--r-ctl) !important; }
+
+/* the mark */
+html body .logo-icon svg, #mobile-logo-icon svg { width:100%; height:100%; display:block; }
+html body .logo-icon { overflow:hidden; display:flex; align-items:center; justify-content:center; color:#fff; }
+#mobile-logo-icon { background:var(--accent) !important; overflow:hidden; }
+</style>
 </head>
 <body>
 
 <!-- SIDEBAR -->
 <nav class="sidebar">
   <div class="logo">
-    <div class="logo-icon">N</div>
+    <div class="logo-icon"><svg viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(256 256) scale(1.25) translate(-256 -256)"><polyline points="170,362 170,150 342,362 342,248" fill="none" stroke="#fff" stroke-width="54" stroke-linejoin="round" stroke-linecap="round"/><circle cx="342" cy="156" r="31" fill="#fff" fill-opacity=".7"/></g></svg></div>
     <span>NexCRM</span>
   </div>
 
@@ -2130,7 +2439,7 @@ body.light-mode .modal-overlay { backdrop-filter:blur(4px); }
     <!-- DASHBOARD -->
     <div class="page active" id="page-dashboard">
       <div id="dash-customize-bar" style="display:flex;justify-content:flex-end;margin-bottom:14px;gap:8px">
-        <button class="btn btn-ghost" id="dash-customize-btn" onclick="toggleDashCustomize()" style="font-size:12px;padding:7px 14px">✏️ Customize</button>
+        <button class="btn btn-ghost" id="dash-customize-btn" onclick="toggleDashCustomize()" style="font-size:12px;padding:7px 14px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg> <span data-en="Customize" data-ar="تخصيص">Customize</span></button>
         <button class="btn btn-ghost" id="dash-addwidget-btn" onclick="openAddWidgetPanel()" style="font-size:12px;padding:7px 14px;display:none">＋ Add Widget</button>
         <button class="btn btn-primary" id="dash-done-btn" onclick="toggleDashCustomize()" style="font-size:12px;padding:7px 14px;display:none">✓ Done</button>
       </div>
@@ -2162,9 +2471,10 @@ body.light-mode .modal-overlay { backdrop-filter:blur(4px); }
           <div class="stat-icon" style="background:rgba(16,185,129,0.12)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
           <div class="stat-label"><span data-en="Won Leads" data-ar="صفقات مكتملة">Won Leads</span></div>
           <div class="stat-value" id="dash-won" style="color:var(--success)">—</div>
-          <div class="stat-change up">▲ <span data-en="Closed deals" data-ar="صفقات مغلقة">Closed deals</span></div>
+          <div class="stat-change up"><span data-en="Closed deals" data-ar="صفقات مغلقة">Closed deals</span></div>
         </div>
       </div>
+      <div class="card nx-stages" id="nx-stages" hidden></div>
       </div>
 
       <div class="dash-widget" data-widget-id="followup" id="dw-followup">
@@ -2299,7 +2609,7 @@ body.light-mode .modal-overlay { backdrop-filter:blur(4px); }
         <div class="stat-card">
           <div class="stat-label">New</div>
           <div class="stat-value" id="stat-new">—</div>
-          <div class="stat-change up">▲ <span data-en="Awaiting contact" data-ar="في انتظار التواصل">Awaiting contact</span></div>
+          <div class="stat-change up"><span data-en="Awaiting contact" data-ar="في انتظار التواصل">Awaiting contact</span></div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Converted</div>
@@ -2309,7 +2619,7 @@ body.light-mode .modal-overlay { backdrop-filter:blur(4px); }
         <div class="stat-card">
           <div class="stat-label">Unqualified</div>
           <div class="stat-value" id="stat-lost" style="color:var(--danger)">—</div>
-          <div class="stat-change down">▼ Not a fit</div>
+          <div class="stat-change down"><span data-en="Not a fit" data-ar="غير مناسب">Not a fit</span></div>
         </div>
       </div>
       <div class="card">
@@ -2363,7 +2673,7 @@ body.light-mode .modal-overlay { backdrop-filter:blur(4px); }
         </div>
         <div class="nx-lf-bar" id="nx-lf-bar" hidden><span class="nx-lf-shown" id="nx-lf-shown"></span><span class="nx-lf-chips" id="nx-lf-chips"></span></div>
         <div class="source-filter-bar" id="source-filter-bar">
-          <span style="font-size:11px;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-right:4px">Source:</span>
+          <span style="font-size:11px;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;margin-inline-end:4px" data-en="Source:" data-ar="المصدر:">Source:</span>
           <button class="source-filter-btn active" onclick="filterBySource('all',this)">All</button>
           <button class="source-filter-btn" onclick="filterBySource('Instagram',this)"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Instagram</button>
           <button class="source-filter-btn" onclick="filterBySource('TikTok',this)"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.75a4.85 4.85 0 01-1.01-.06z"/></svg> TikTok</button>
@@ -2378,15 +2688,15 @@ body.light-mode .modal-overlay { backdrop-filter:blur(4px); }
               <tr>
                 <th>Name</th>
                 <th>Company</th>
-                <th>Position</th>
-                <th>Phone</th>
-                <th>Email</th>
+                <th><span data-en="Job title" data-ar="المسمى الوظيفي">Job title</span></th>
+                <th><span data-en="Phone" data-ar="الجوال">Phone</span></th>
+                <th><span data-en="Email" data-ar="البريد">Email</span></th>
                 <th>Source</th>
                 <th>Status</th>
                 <th>Value</th>
                 <th><span data-en="Assigned To" data-ar="مسؤول المبيعات">Assigned To</span></th>
                 <th>Date</th>
-                <th>AI Score</th>
+                <th><span data-en="AI score" data-ar="تقييم AI">AI score</span></th>
                 <th>Actions</th>
               </tr>
             </thead>
@@ -2402,7 +2712,7 @@ body.light-mode .modal-overlay { backdrop-filter:blur(4px); }
         <div class="card-header">
           <div>
             <div class="card-title">Sales Pipeline</div>
-            <div class="card-subtitle">Your real leads organized by status</div>
+            <div class="card-subtitle">Every lead, by stage</div>
           </div>
           <div style="display:flex;gap:8px;align-items:center">
             <span style="font-size:13px;color:var(--text2)">Total Pipeline:</span>
@@ -2411,23 +2721,23 @@ body.light-mode .modal-overlay { backdrop-filter:blur(4px); }
         </div>
         <div class="pipeline" id="pipeline-board">
           <div class="pipeline-col">
-            <div class="pipeline-col-header stage-new"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg> New <span class="count" id="pipe-count-new">0</span></div>
+            <div class="pipeline-col-header"><i class="nx-s-new"></i><span data-en="New" data-ar="جديد">New</span><span class="count" id="pipe-count-new">0</span><span class="nx-col-sum" id="pipe-sum-new"></span></div>
             <div id="pipe-col-new"></div>
           </div>
           <div class="pipeline-col">
-            <div class="pipeline-col-header stage-contact"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Warm <span class="count" id="pipe-count-warm">0</span></div>
-            <div id="pipe-col-warm"></div>
-          </div>
-          <div class="pipeline-col">
-            <div class="pipeline-col-header stage-proposal"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Active <span class="count" id="pipe-count-active">0</span></div>
+            <div class="pipeline-col-header"><i class="nx-s-prog"></i><span data-en="In Progress" data-ar="قيد المتابعة">In Progress</span><span class="count" id="pipe-count-active">0</span><span class="nx-col-sum" id="pipe-sum-active"></span></div>
             <div id="pipe-col-active"></div>
           </div>
           <div class="pipeline-col">
-            <div class="pipeline-col-header stage-closed"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Won <span class="count" id="pipe-count-won">0</span></div>
+            <div class="pipeline-col-header"><i class="nx-s-qual"></i><span data-en="Qualified" data-ar="مؤهل">Qualified</span><span class="count" id="pipe-count-warm">0</span><span class="nx-col-sum" id="pipe-sum-warm"></span></div>
+            <div id="pipe-col-warm"></div>
+          </div>
+          <div class="pipeline-col">
+            <div class="pipeline-col-header"><i class="nx-s-conv"></i><span data-en="Converted" data-ar="تم التحويل">Converted</span><span class="count" id="pipe-count-won">0</span><span class="nx-col-sum" id="pipe-sum-won"></span></div>
             <div id="pipe-col-won"></div>
           </div>
           <div class="pipeline-col">
-            <div class="pipeline-col-header" style="background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.2)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Lost <span class="count" id="pipe-count-lost">0</span></div>
+            <div class="pipeline-col-header"><i class="nx-s-unq"></i><span data-en="Unqualified" data-ar="غير مؤهل">Unqualified</span><span class="count" id="pipe-count-lost">0</span><span class="nx-col-sum" id="pipe-sum-lost"></span></div>
             <div id="pipe-col-lost"></div>
           </div>
         </div>
@@ -2558,7 +2868,7 @@ body.light-mode .modal-overlay { backdrop-filter:blur(4px); }
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
           </div>
           <div>
-            <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--text)"><span data-en="Lead Generator" data-ar="مولد العملاء">Lead Generator</span></div>
+            <div style="font-family:'IBM Plex Sans',sans-serif;font-size:20px;font-weight:800;color:var(--text)"><span data-en="Lead Generator" data-ar="مولد العملاء">Lead Generator</span></div>
             <div style="font-size:12px;color:var(--text2);margin-top:2px"><span data-en="Find your perfect prospects automatically" data-ar="اعثر على عملائك المثاليين تلقائياً">Find your perfect prospects automatically</span></div>
           </div>
         </div>
@@ -2610,15 +2920,15 @@ body.light-mode .modal-overlay { backdrop-filter:blur(4px); }
         <!-- Plans Modal -->
         <div id="lg-plans-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:10001;align-items:center;justify-content:center;padding:20px">
           <div style="background:var(--bg2);border:1px solid var(--border);border-radius:24px;width:100%;max-width:700px;padding:32px;box-shadow:0 40px 80px rgba(0,0,0,0.4)">
-            <div style="text-align:center;margin-bottom:28px"><div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--text);margin-bottom:8px"><span data-en="Choose Your Plan" data-ar="اختر خطتك">Choose Your Plan</span></div></div>
+            <div style="text-align:center;margin-bottom:28px"><div style="font-family:'IBM Plex Sans',sans-serif;font-size:22px;font-weight:800;color:var(--text);margin-bottom:8px"><span data-en="Choose Your Plan" data-ar="اختر خطتك">Choose Your Plan</span></div></div>
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px">
-              <div style="background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center"><div style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:8px">Starter</div><div style="font-size:28px;font-weight:900;color:var(--text);font-family:'Syne',sans-serif">SAR 349<span style="font-size:13px;font-weight:400;color:var(--text2)">/mo</span></div><div style="font-size:12px;color:var(--accent);font-weight:700;margin:8px 0">Core CRM · 1 workspace · 3 users</div><button onclick="contactForUpgrade('Starter (SAR 349/month)')" style="width:100%;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px">Get Started</button></div>
-              <div style="background:linear-gradient(135deg,rgba(59,130,246,0.1),rgba(139,92,246,0.08));border:2px solid var(--accent);border-radius:16px;padding:20px;text-align:center;position:relative"><div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:3px 12px;border-radius:20px;white-space:nowrap">MOST POPULAR</div><div style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:8px">Pro</div><div style="font-size:28px;font-weight:900;color:var(--text);font-family:'Syne',sans-serif">SAR 699<span style="font-size:13px;font-weight:400;color:var(--text2)">/mo</span></div><div style="font-size:12px;color:var(--accent);font-weight:700;margin:8px 0">AI features + 10 users</div><button onclick="contactForUpgrade('Pro (SAR 699/month)')" style="width:100%;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;border:none;border-radius:10px;padding:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px">Get Started</button></div>
-              <div style="background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center"><div style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:8px">Agency</div><div style="font-size:28px;font-weight:900;color:var(--text);font-family:'Syne',sans-serif">SAR 1,199<span style="font-size:13px;font-weight:400;color:var(--text2)">/mo</span></div><div style="font-size:12px;color:var(--accent);font-weight:700;margin:8px 0">Unlimited workspaces + white-label</div><button onclick="contactForUpgrade('Agency (SAR 1,199/month)')" style="width:100%;background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px">Get Started</button></div>
+              <div style="background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center"><div style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:8px">Starter</div><div style="font-size:28px;font-weight:900;color:var(--text);font-family:'IBM Plex Sans',sans-serif">SAR 349<span style="font-size:13px;font-weight:400;color:var(--text2)">/mo</span></div><div style="font-size:12px;color:var(--accent);font-weight:700;margin:8px 0">Core CRM · 1 workspace · 3 users</div><button onclick="contactForUpgrade('Starter (SAR 349/month)')" style="width:100%;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px">Get Started</button></div>
+              <div style="background:linear-gradient(135deg,rgba(59,130,246,0.1),rgba(139,92,246,0.08));border:2px solid var(--accent);border-radius:16px;padding:20px;text-align:center;position:relative"><div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:3px 12px;border-radius:20px;white-space:nowrap">MOST POPULAR</div><div style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:8px">Pro</div><div style="font-size:28px;font-weight:900;color:var(--text);font-family:'IBM Plex Sans',sans-serif">SAR 699<span style="font-size:13px;font-weight:400;color:var(--text2)">/mo</span></div><div style="font-size:12px;color:var(--accent);font-weight:700;margin:8px 0">AI features + 10 users</div><button onclick="contactForUpgrade('Pro (SAR 699/month)')" style="width:100%;background:linear-gradient(135deg,#3b82f6,#8b5cf6);color:#fff;border:none;border-radius:10px;padding:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px">Get Started</button></div>
+              <div style="background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center"><div style="font-size:13px;font-weight:700;color:var(--text2);margin-bottom:8px">Agency</div><div style="font-size:28px;font-weight:900;color:var(--text);font-family:'IBM Plex Sans',sans-serif">SAR 1,199<span style="font-size:13px;font-weight:400;color:var(--text2)">/mo</span></div><div style="font-size:12px;color:var(--accent);font-weight:700;margin:8px 0">Unlimited workspaces + white-label</div><button onclick="contactForUpgrade('Agency (SAR 1,199/month)')" style="width:100%;background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px">Get Started</button></div>
             </div>
             <div style="background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.3);border-radius:12px;padding:12px 16px;text-align:center;margin-bottom:4px">
                 <span style="font-size:12px;font-weight:700;color:#f59e0b">➕ Lead Generator Add-on</span>
-                <span style="font-size:20px;font-weight:900;color:var(--text);font-family:'Syne',sans-serif;margin:0 8px">SAR 200<span style="font-size:11px;font-weight:400;color:var(--text2)">/mo</span></span>
+                <span style="font-size:20px;font-weight:900;color:var(--text);font-family:'IBM Plex Sans',sans-serif;margin:0 8px">SAR 200<span style="font-size:11px;font-weight:400;color:var(--text2)">/mo</span></span>
                 <span style="font-size:11px;color:var(--text2)">Real verified leads — add to any plan</span>
               </div>
               <button onclick="document.getElementById('lg-plans-modal').style.display='none'" style="width:100%;background:var(--bg3);color:var(--text2);border:1px solid var(--border);border-radius:10px;padding:10px;font-size:13px;cursor:pointer;font-family:inherit">Maybe later</button>
@@ -2874,7 +3184,7 @@ body.light-mode .modal-overlay { backdrop-filter:blur(4px); }
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
             </div>
             <div>
-              <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:800">AI Campaign Ideas</div>
+              <div style="font-family:'IBM Plex Sans',sans-serif;font-size:15px;font-weight:800">AI Campaign Ideas</div>
               <div style="font-size:12px;color:var(--text2);margin-top:1px">Generate campaign ideas, Reel scripts &amp; captions — Powered by Claude AI</div>
             </div>
           </div>
@@ -2969,7 +3279,7 @@ body.light-mode .modal-overlay { backdrop-filter:blur(4px); }
       <div class="card" style="margin-bottom:20px">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
           <div>
-            <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:4px">Campaigns</div>
+            <div style="font-family:'IBM Plex Sans',sans-serif;font-size:17px;font-weight:700;margin-bottom:4px">Campaigns</div>
             <div style="font-size:13px;color:var(--text2)">Select a channel to send your campaign</div>
           </div>
           <div style="display:flex;gap:8px;background:var(--bg3);border-radius:12px;padding:5px">
@@ -3412,7 +3722,7 @@ body.light-mode .modal-overlay { backdrop-filter:blur(4px); }
         <div class="stat-card">
           <div class="stat-label">Total Pipeline Value</div>
           <div class="stat-value" id="an-value">—</div>
-          <div class="stat-change up">▲ <span data-en="All deal values" data-ar="كل قيم الصفقات">All deal values</span></div>
+          <div class="stat-change up"><span data-en="All deal values" data-ar="كل قيم الصفقات">All deal values</span></div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Total Leads</div>
@@ -3422,7 +3732,7 @@ body.light-mode .modal-overlay { backdrop-filter:blur(4px); }
         <div class="stat-card">
           <div class="stat-label">Won Leads</div>
           <div class="stat-value" id="an-won" style="color:var(--success)">—</div>
-          <div class="stat-change up">▲ Closed deals</div>
+          <div class="stat-change up"><span data-en="Closed deals" data-ar="صفقات مغلقة">Closed deals</span></div>
         </div>
         <div class="stat-card">
           <div class="stat-label"><span data-en="⚡ Avg Response Time" data-ar="⚡ متوسط وقت الاستجابة">⚡ Avg Response Time</span></div>
@@ -3460,7 +3770,7 @@ body.light-mode .modal-overlay { backdrop-filter:blur(4px); }
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
             </div>
             <div>
-              <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--text)"><span data-en="AI Market Intelligence" data-ar="ذكاء السوق بالذكاء الاصطناعي">AI Market Intelligence</span></div>
+              <div style="font-family:'IBM Plex Sans',sans-serif;font-size:16px;font-weight:800;color:var(--text)"><span data-en="AI Market Intelligence" data-ar="ذكاء السوق بالذكاء الاصطناعي">AI Market Intelligence</span></div>
               <div style="font-size:12px;color:var(--text2);margin-top:2px"><span data-en="Analyze your market position, competitors & growth opportunities — Powered by Claude AI" data-ar="تحليل موقعك في السوق والمنافسين وفرص النمو — مدعوم بـ Claude AI">Analyze your market position, competitors & growth opportunities — Powered by Claude AI</span></div>
             </div>
           </div>
@@ -5229,17 +5539,17 @@ function renderOrgSwitcher() {
   // Update mobile header org name
   updateMobileOrgLabel();
 
-  switcher.innerHTML = '<div style="padding:0 12px;margin-bottom:8px">' +
-    '<div style="font-size:10px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">WORKSPACE</div>' +
-    '<div style="background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);border-radius:10px;padding:8px 10px;margin-bottom:6px;display:flex;align-items:center;gap:8px">' +
-      '<div style="width:8px;height:8px;border-radius:50%;background:#3b82f6;flex-shrink:0;box-shadow:0 0 6px rgba(59,130,246,0.5)"></div>' +
-      '<div style="flex:1;min-width:0">' +
-        '<div style="font-size:12px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + (currentOrg ? currentOrg.name : 'No workspace') + '</div>' +
-        '<div style="font-size:10px;color:var(--text2)">Active workspace</div>' +
-      '</div>' +
-    '</div>' +
-    (userOrgs.length > 1 ? '<select onchange="switchOrg(this.value)" style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:7px 10px;color:var(--text);font-family:inherit;font-size:12px;outline:none;cursor:pointer">' + userOrgs.map(o => '<option value="' + o.id + '"' + (currentOrg && currentOrg.id === o.id ? ' selected' : '') + '>' + o.name + '</option>').join('') + '</select>' : '') +
-    '</div>';
+  const _wsAr = (typeof currentLang !== 'undefined' && currentLang === 'ar');
+  const _wsName = currentOrg ? currentOrg.name : (_wsAr ? 'لا توجد مساحة عمل' : 'No workspace');
+  const _wsEsc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  switcher.innerHTML = '<div class="nx-ws"><div class="nx-ws-box">' +
+      '<span class="nx-ws-av">' + _wsEsc((_wsName.trim()[0] || 'W').toUpperCase()) + '</span>' +
+      '<span class="nx-ws-tx"><small data-en="Workspace" data-ar="مساحة العمل">' + (_wsAr ? 'مساحة العمل' : 'Workspace') + '</small><b>' + _wsEsc(_wsName) + '</b></span>' +
+      (userOrgs.length > 1
+        ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 9 12 4 17 9"/><polyline points="7 15 12 20 17 15"/></svg>' +
+          '<select aria-label="Switch workspace" onchange="switchOrg(this.value)">' + userOrgs.map(o => '<option value="' + o.id + '"' + (currentOrg && currentOrg.id === o.id ? ' selected' : '') + '>' + _wsEsc(o.name) + '</option>').join('') + '</select>'
+        : '') +
+    '</div></div>';
 }
 // On phones the sidebar (and its workspace switcher) is hidden, so the header
 // label is the only place the workspace shows. Make that block tappable whenever
@@ -5750,7 +6060,7 @@ function renderLeads() {
   }
   tbody.innerHTML = filtered.map((l,i) => `
     <tr class="lead-row">
-      <td><div style="font-weight:600">${l.name}</div></td>
+      <td><div style="font-weight:600">${l.name}</div>${l.title ? `<div class="nx-sub" title="${l.title}">${l.title}</div>` : ''}</td>
       <td><div style="color:var(--text2)">${l.company||'—'}</div></td>
       <td><div style="color:var(--text2);font-size:12px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${l.title||''}">${l.title||'—'}</div></td>
       <td>${nxPhoneOf(l) ? `<a href="https://wa.me/${waNumber(nxPhoneOf(l))}" target="_blank" style="color:var(--success);font-size:12px;text-decoration:none;display:flex;align-items:center;gap:4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>${nxPhoneOf(l)}</a>` : nxNoPhoneTag(l)}</td>
@@ -5847,11 +6157,11 @@ function updateLeadStats() {
 
   const el = (id) => document.getElementById(id);
   if(el('stat-total')) el('stat-total').textContent = total;
-  if(el('stat-total-sub')) el('stat-total-sub').textContent = currentOrg ? '📂 ' + currentOrg.name : 'All leads';
+  if(el('stat-total-sub')) el('stat-total-sub').textContent = currentOrg ? currentOrg.name : 'All leads';
   if(el('nav-leads-badge')) el('nav-leads-badge').textContent = total;
   if(el('stat-new')) el('stat-new').textContent = newLeads;
   if(el('stat-won')) el('stat-won').textContent = won;
-  if(el('stat-rate')) el('stat-rate').textContent = '▲ ' + rate + '% ' + __t('conversion rate');
+  if(el('stat-rate')) el('stat-rate').textContent = rate + '% ' + __t('conversion rate');
   if(el('stat-lost')) el('stat-lost').textContent = lost;
 }
 
@@ -5861,6 +6171,12 @@ const titles = {
   leadgen:'Lead Generator', contacts:'Contacts', campaigns:'Campaigns', analytics:'Analytics', admin:'Admin Panel',
   calendar:'Content Calendar', deliverables:'Deliverables', invoices:'Invoices', calls:'Call Logs', settings:'Settings'
 };
+function nxPageTitle(page) {
+  if (typeof currentLang === 'undefined' || currentLang !== 'ar') return titles[page];
+  const it = document.querySelector('.sidebar .nav-item[onclick*="\'' + page + '\'"]');
+  const sp = it && it.querySelector('span:not(.icon):not(.badge):not(.nx-pill)');
+  return (sp && sp.textContent.trim()) || titles[page];
+}
 function nav(page, el) {
   const pageEl = document.getElementById('page-'+page);
   if(!pageEl) return;
@@ -5869,7 +6185,8 @@ function nav(page, el) {
   syncMobileNav(page);
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   if(el) el.classList.add('active');
-  document.getElementById('page-title').textContent = titles[page];
+  document.getElementById('page-title').textContent = nxPageTitle(page);
+  document.getElementById('page-title').dataset.page = page;
   if(page === 'dashboard') { loadDashboard(); setTimeout(renderHijriWidget, 200); }
   if(page === 'leads') loadLeads();
   if(page === 'pipeline') renderPipeline();
@@ -6748,6 +7065,7 @@ const _ar = {
   // Pipeline
   'Sales Pipeline': 'خط المبيعات',
   'Your real leads organized by status': 'عملاؤك الحقيقيون مرتبون حسب الحالة',
+  'Every lead, by stage': 'كل العملاء حسب المرحلة',
   'Total Pipeline:': 'إجمالي خط المبيعات:',
   'New': 'جديد',
   'Warm': 'دافئ',
@@ -6843,6 +7161,7 @@ function __t(str) {
 function toggleLang() {
   currentLang = currentLang === 'en' ? 'ar' : 'en';
   applyTranslations();
+  try { const pt = document.getElementById('page-title'); if (pt && pt.dataset.page && titles[pt.dataset.page]) pt.textContent = nxPageTitle(pt.dataset.page); nxHelloName(); } catch (e) {}
 }
 
 function applyTranslations() {
@@ -7114,7 +7433,7 @@ function loginSuccess(data) {
   document.getElementById('auth-overlay').style.display = 'none';
   if(typeof resetLoginAttempts === 'function') resetLoginAttempts(currentUser.email);
   resetSessionTimer();
-  const uname = currentUser.email.split('@')[0];
+  const uname = ((currentUser.user_metadata && currentUser.user_metadata.full_name) || '').trim() || currentUser.email.split('@')[0];
   document.querySelector('.user-name') && (document.querySelector('.user-name').textContent = uname);
   const sbu = document.getElementById('sidebar-username');
   const sba = document.getElementById('sidebar-avatar');
@@ -7125,6 +7444,7 @@ function loginSuccess(data) {
   applyMobileLayout();
   setTimeout(loadReminders, 500);
   setTimeout(function() { if(typeof loadDashboardLayout === 'function') loadDashboardLayout(); }, 600);
+  setTimeout(function() { try { nxHelloName(); } catch (e) {} }, 1800);
   nav('dashboard', document.querySelector('.nav-item'));
 }
 
@@ -7149,7 +7469,7 @@ async function loadSettings() {
   const de = document.getElementById('settings-display-email');
   if (de) de.textContent = email;
   const dorg = document.getElementById('settings-display-org');
-  if (dorg) dorg.textContent = orgName ? '📂 ' + orgName : '';
+  if (dorg) dorg.textContent = orgName || '';
 
   // Fill inputs
   document.getElementById('settings-name').value = name;
@@ -8578,7 +8898,7 @@ function renderDeliverables() {
 
   summary.innerHTML = `
     <div style="text-align:center;padding:20px 0">
-      <div style="font-size:48px;font-weight:800;font-family:'Syne',sans-serif;color:var(--accent)">${overallPct}%</div>
+      <div style="font-size:48px;font-weight:800;font-family:'IBM Plex Sans',sans-serif;color:var(--accent)">${overallPct}%</div>
       <div style="font-size:13px;color:var(--text2);margin-bottom:20px">Overall completion</div>
       <div class="deliverable-progress" style="margin-bottom:20px"><div class="deliverable-fill" style="width:${overallPct}%"></div></div>
     </div>
@@ -10089,6 +10409,33 @@ async function adminDeleteLead(id) {
 }
 
 // ─── PERFORMANCE ───────────────────────────────────────────────
+const NX_STAGES = [
+  { key:'New',         id:'new',    cls:'nx-s-new',  ar:'جديد' },
+  { key:'In Progress', id:'active', cls:'nx-s-prog', ar:'قيد المتابعة' },
+  { key:'Qualified',   id:'warm',   cls:'nx-s-qual', ar:'مؤهل' },
+  { key:'Converted',   id:'won',    cls:'nx-s-conv', ar:'تم التحويل' },
+  { key:'Unqualified', id:'lost',   cls:'nx-s-unq',  ar:'غير مؤهل' }
+];
+const NX_STAGE_OF = { New:'new', 'In Progress':'active', Qualified:'warm', Unqualified:'lost', Converted:'won',
+  Warm:'warm', Active:'active', Won:'won', Lost:'lost', Cold:'warm' }; // older values still land somewhere sensible
+function nxStageLabel(st) { return (typeof currentLang !== 'undefined' && currentLang === 'ar') ? st.ar : st.key; }
+function nxRenderStages(data) {
+  const box = document.getElementById('nx-stages');
+  if (!box) return;
+  const rows = Array.isArray(data) ? data : [];
+  if (!rows.length) { box.hidden = true; return; }
+  const n = {}; NX_STAGES.forEach(st => n[st.id] = 0);
+  rows.forEach(l => { n[NX_STAGE_OF[l.status] || 'new']++; });
+  const ar = (typeof currentLang !== 'undefined' && currentLang === 'ar');
+  const open = n.new + n.active + n.warm;
+  box.hidden = false;
+  box.innerHTML =
+    '<div class="nx-stages-head"><b data-en="Leads by stage" data-ar="العملاء حسب المرحلة">' + (ar ? 'العملاء حسب المرحلة' : 'Leads by stage') + '</b>' +
+    '<span>' + open.toLocaleString() + ' <span data-en="open" data-ar="مفتوح">' + (ar ? 'مفتوح' : 'open') + '</span></span></div>' +
+    '<div class="nx-stages-bar">' + NX_STAGES.filter(st => n[st.id] > 0).map(st => '<i class="' + st.cls + '" style="flex:' + n[st.id] + ' 1 0" title="' + st.key + ': ' + n[st.id] + '"></i>').join('') + '</div>' +
+    '<div class="nx-stages-legend">' + NX_STAGES.map(st => '<button type="button" onclick="nav(\'pipeline\', document.querySelector(\'.sidebar .nav-item[onclick*=pipeline]\'))"><i class="' + st.cls + '"></i><span data-en="' + st.key + '" data-ar="' + st.ar + '">' + nxStageLabel(st) + '</span> <b>' + n[st.id].toLocaleString() + '</b></button>').join('') + '</div>';
+}
+
 async function loadDashboard() {
   try {
     // Ensure JWT token is always fresh from localStorage (critical for mobile)
@@ -10120,7 +10467,7 @@ async function loadDashboard() {
 
     const el = id => document.getElementById(id);
     if(el('dash-total')) el('dash-total').textContent = total.toLocaleString();
-    if(el('dash-total-sub')) el('dash-total-sub').textContent = '📂 ' + orgName;
+    if(el('dash-total-sub')) el('dash-total-sub').textContent = orgName;
     if(el('dash-revenue')) el('dash-revenue').textContent = 'SAR ' + totalValue.toLocaleString();
     if(el('dash-revenue-sub')) el('dash-revenue-sub').textContent = __t('Total pipeline value');
     if(el('dash-conv')) el('dash-conv').textContent = convRate + '%';
@@ -10134,6 +10481,7 @@ async function loadDashboard() {
     renderDashTeamPerf();
     renderMonthlyChart(data);
     renderDonut(data);
+    try { nxRenderStages(data); } catch (e) {}
     leads = saved;
     if(typeof renderFollowUpAlert === 'function') try { renderFollowUpAlert(data); } catch(e) {}
   } catch(e) { console.error(e); }
@@ -10301,51 +10649,51 @@ function renderDashTeamPerf() {
   if(!sorted.length) { el.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text2);font-size:13px">No data yet</div>'; return; }
   const max = sorted[0][1] || 1;
   el.innerHTML = sorted.map(([name,val],i) =>
-    '<div style="margin-top:' + (i?'14':'8') + 'px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px">' + name + '</span><span style="font-size:12px;color:var(--success);font-weight:600">$' + val.toLocaleString() + '</span></div><div class="progress-bar"><div class="progress-fill" style="width:' + Math.round(val/max*100) + '%"></div></div></div>'
+    '<div style="margin-top:' + (i?'14':'8') + 'px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px">' + name + '</span><span style="font-size:12.5px;color:var(--text);font-weight:600">SAR ' + val.toLocaleString() + '</span></div><div class="progress-bar"><div class="progress-fill" style="width:' + Math.round(val/max*100) + '%"></div></div></div>'
   ).join('');
 }
 
 
 // ─── PIPELINE ──────────────────────────────────────────────────
+const nxPipeShown = {};
+function nxPipeMore(id) { nxPipeShown[id] = (nxPipeShown[id] || 25) + 25; renderPipeline(); }
 function renderPipeline() {
-  const stages = { New:'new', 'In Progress':'active', Qualified:'warm', Unqualified:'lost', Converted:'won',
-    Warm:'warm', Active:'active', Won:'won', Lost:'lost', Cold:'warm' }; // legacy values still map sensibly
-  const cols = { new:[], warm:[], active:[], won:[], lost:[] };
+  const ar = (typeof currentLang !== 'undefined' && currentLang === 'ar');
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const cols = {}; NX_STAGES.forEach(st => cols[st.id] = []);
   let total = 0;
-
-  leads.forEach(l => {
-    const stage = stages[l.status] || 'new';
-    cols[stage].push(l);
-    total += leadValue(l.value)||0;
-  });
+  leads.forEach(l => { cols[NX_STAGE_OF[l.status] || 'new'].push(l); total += leadValue(l.value) || 0; });
 
   const el = id => document.getElementById(id);
-  if(el('pipeline-total')) el('pipeline-total').textContent = 'SAR ' + total.toLocaleString();
+  if (el('pipeline-total')) el('pipeline-total').textContent = 'SAR ' + total.toLocaleString();
 
-  Object.entries(cols).forEach(([stage, items]) => {
-    const col = el('pipe-col-' + stage);
-    const count = el('pipe-count-' + stage);
-    if(count) count.textContent = items.length;
-    if(!col) return;
-    if(items.length === 0) {
-      col.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text2);font-size:12px">'+__t('No leads')+'</div>';
-      return;
-    }
-    col.innerHTML = items.map(l => {
-      const val = leadValue(l.value)||0;
-      const init = (l.assigned||'?')[0].toUpperCase();
-      const nextStatuses = { new:['In Progress','Qualified','Unqualified'], warm:['In Progress','Converted','Unqualified'], active:['Qualified','Converted','Unqualified'], won:[], lost:['New'] };
-      const nextBtns = (nextStatuses[stage]||[]).map(s =>
-        '<button onclick="event.stopPropagation();quickStatus(' + l.id + ',&quot;' + s + '&quot;)" style="font-size:10px;padding:2px 7px;border-radius:5px;border:1px solid var(--border);background:var(--bg2);color:var(--text2);cursor:pointer;margin-right:3px">→ ' + s + '</button>'
-      ).join('');
+  NX_STAGES.forEach(st => {
+    const items = cols[st.id];
+    const col = el('pipe-col-' + st.id), count = el('pipe-count-' + st.id), sum = el('pipe-sum-' + st.id);
+    if (count) count.textContent = items.length.toLocaleString();
+    const colTotal = items.reduce((t, l) => t + (leadValue(l.value) || 0), 0);
+    if (sum) sum.textContent = colTotal <= 0 ? '' : 'SAR ' + (colTotal >= 1e6 ? (Math.round(colTotal / 1e4) / 100) + 'M' : colTotal.toLocaleString());
+    if (!col) return;
+    if (!items.length) { col.innerHTML = '<div class="nx-col-empty">' + __t('No leads') + '</div>'; return; }
+    const limit = nxPipeShown[st.id] || 25;
+    col.innerHTML = items.slice(0, limit).map(l => {
+      const val = leadValue(l.value) || 0;
+      const who = (l.assigned || '').trim();
+      const sub = [l.company, l.title].filter(Boolean).join(' · ');
+      const moves = NX_STAGES.filter(o => o.id !== st.id).map(o => '<option value="' + o.key + '" data-en="' + o.key + '" data-ar="' + o.ar + '">' + nxStageLabel(o) + '</option>').join('');
       return '<div class="deal-card" onclick="editLead(' + l.id + ')">' +
-        '<div class="deal-name">' + (l.name||'—') + '</div>' +
-        (val > 0 ? '<div class="deal-value">SAR ' + val.toLocaleString() + '</div>' : '') +
-        '<div class="deal-meta"><div class="deal-avatar">' + init + '</div>' +
-        (l.assigned||'Unassigned') + ' · ' + (l.source||'—') + '</div>' +
-        (nextBtns ? '<div style="margin-top:8px">' + nextBtns + '</div>' : '') +
-        '</div>';
-    }).join('');
+        '<div class="deal-name" dir="auto">' + esc(l.name || '—') + '</div>' +
+        (sub ? '<div class="nx-deal-co" dir="auto">' + esc(sub) + '</div>' : '') +
+        '<div class="nx-deal-foot">' +
+          '<span class="deal-avatar' + (who ? '' : ' none') + '">' + esc(who ? who[0].toUpperCase() : '–') + '</span>' +
+          (who ? '<span class="who">' + esc(who) + '</span>' : '<span class="who" data-en="Unassigned" data-ar="غير مسند">' + (ar ? 'غير مسند' : 'Unassigned') + '</span>') +
+          (val > 0 ? '<span class="deal-value">SAR ' + val.toLocaleString() + '</span>' : '') +
+          '<select class="nx-deal-move" aria-label="' + (ar ? 'نقل إلى' : 'Move to') + '" onclick="event.stopPropagation()" onchange="event.stopPropagation(); if(this.value) quickStatus(' + l.id + ', this.value)">' +
+            '<option value="" data-en="Move to…" data-ar="نقل إلى…">' + (ar ? 'نقل إلى…' : 'Move to…') + '</option>' + moves + '</select>' +
+        '</div></div>';
+    }).join('') + (items.length > limit
+      ? '<button type="button" class="nx-col-more" onclick="nxPipeMore(\'' + st.id + '\')">' + (ar ? 'عرض 25 أخرى' : 'Show 25 more') + ' · ' + (items.length - limit).toLocaleString() + (ar ? ' متبقٍ' : ' left') + '</button>'
+      : '');
   });
 }
 
@@ -10543,7 +10891,7 @@ function renderDonut(data) {
 <div class="auth-overlay" id="auth-overlay">
   <div class="auth-box">
     <div class="auth-logo">
-      <div class="logo-icon">N</div>
+      <div class="logo-icon"><svg viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(256 256) scale(1.25) translate(-256 -256)"><polyline points="170,362 170,150 342,362 342,248" fill="none" stroke="#fff" stroke-width="54" stroke-linejoin="round" stroke-linecap="round"/><circle cx="342" cy="156" r="31" fill="#fff" fill-opacity=".7"/></g></svg></div>
       NexCRM
     </div>
     <div class="auth-title">Welcome back</div>
@@ -10573,7 +10921,7 @@ function renderDonut(data) {
 <div class="auth-overlay" id="set-password-overlay" style="display:none">
   <div class="auth-box">
     <div class="auth-logo">
-      <div class="logo-icon">N</div>
+      <div class="logo-icon"><svg viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(256 256) scale(1.25) translate(-256 -256)"><polyline points="170,362 170,150 342,362 342,248" fill="none" stroke="#fff" stroke-width="54" stroke-linejoin="round" stroke-linecap="round"/><circle cx="342" cy="156" r="31" fill="#fff" fill-opacity=".7"/></g></svg></div>
       NexCRM
     </div>
     <div class="auth-title">Activate your account</div>
@@ -10593,7 +10941,7 @@ function renderDonut(data) {
 <div id="trial-expired-overlay" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(15,15,20,0.92);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px">
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:20px;width:100%;max-width:440px;padding:36px 32px;text-align:center;box-shadow:0 40px 80px rgba(0,0,0,0.4)">
     <div style="font-size:42px;margin-bottom:14px">⏰</div>
-    <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:20px;color:var(--text);margin-bottom:8px">Trial Expired</div>
+    <div style="font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-size:20px;color:var(--text);margin-bottom:8px">Trial Expired</div>
     <div id="trial-expired-message" style="font-size:13px;color:var(--text2);margin-bottom:24px;line-height:1.6">Your 14-day free trial has ended. Upgrade now to keep using NexCRM.</div>
     <button onclick="showUpgradePlans()" class="btn btn-primary" style="width:100%;padding:13px;font-size:14px;margin-bottom:10px">Upgrade Now →</button>
     <button onclick="localStorage.removeItem('nexcrm_token');localStorage.removeItem('nexcrm_refresh_token');localStorage.removeItem('nexcrm_user');location.reload();" style="width:100%;padding:10px;background:none;border:none;color:var(--text2);font-size:12px;cursor:pointer;font-family:inherit;text-decoration:underline">Sign out</button>
@@ -11029,9 +11377,9 @@ function renderDonut(data) {
 <!-- MOBILE HEADER -->
 <div class="mobile-header" id="mobile-header" style="display:none;position:fixed;top:0;left:0;right:0;height:calc(56px + env(safe-area-inset-top, 0px));background:var(--bg2);border-bottom:1px solid var(--border);z-index:150;align-items:center;padding:env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));gap:10px;">
   <div id="mobile-brand-block" style="display:flex;align-items:center;gap:8px;flex:1;min-width:0;border-radius:10px;-webkit-tap-highlight-color:transparent">
-    <div id="mobile-logo-icon" style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent3));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;flex-shrink:0">N</div>
+    <div id="mobile-logo-icon" style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent3));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:#fff;flex-shrink:0"><svg viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(256 256) scale(1.25) translate(-256 -256)"><polyline points="170,362 170,150 342,362 342,248" fill="none" stroke="#fff" stroke-width="54" stroke-linejoin="round" stroke-linecap="round"/><circle cx="342" cy="156" r="31" fill="#fff" fill-opacity=".7"/></g></svg></div>
     <div style="min-width:0">
-      <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:var(--text);line-height:1.1" id="mobile-brand-name">NexCRM</div>
+      <div style="font-family:'IBM Plex Sans',sans-serif;font-weight:800;font-size:16px;color:var(--text);line-height:1.1" id="mobile-brand-name">NexCRM</div>
       <div id="mobile-org-name" style="font-size:10px;color:var(--accent);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none"></div>
     </div>
   </div>
@@ -11053,23 +11401,23 @@ function renderDonut(data) {
 <!-- MOBILE BOTTOM NAV -->
 <div id="mobile-nav-bar" style="display:none;position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--border);z-index:200;padding:6px 0 env(safe-area-inset-bottom,8px);">
   <div style="display:flex;justify-content:space-around;align-items:center;">
-    <button onclick="mobileNav('dashboard',this)" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;cursor:pointer;background:none;border:none;color:var(--accent);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;min-width:52px" id="mnav-dashboard">
+    <button onclick="mobileNav('dashboard',this)" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;cursor:pointer;background:none;border:none;color:var(--accent);font-family:'IBM Plex Sans',sans-serif;font-size:10px;font-weight:600;min-width:52px" id="mnav-dashboard">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
       <span>Home</span>
     </button>
-    <button onclick="mobileNav('leads',this)" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;cursor:pointer;background:none;border:none;color:var(--text2);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;min-width:52px" id="mnav-leads">
+    <button onclick="mobileNav('leads',this)" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;cursor:pointer;background:none;border:none;color:var(--text2);font-family:'IBM Plex Sans',sans-serif;font-size:10px;font-weight:600;min-width:52px" id="mnav-leads">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
       <span>Leads</span>
     </button>
-    <button onclick="mobileNav('pipeline',this)" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;cursor:pointer;background:none;border:none;color:var(--text2);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;min-width:52px" id="mnav-pipeline">
+    <button onclick="mobileNav('pipeline',this)" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;cursor:pointer;background:none;border:none;color:var(--text2);font-family:'IBM Plex Sans',sans-serif;font-size:10px;font-weight:600;min-width:52px" id="mnav-pipeline">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
       <span>Pipeline</span>
     </button>
-    <button onclick="mobileNav('contacts',this)" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;cursor:pointer;background:none;border:none;color:var(--text2);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;min-width:52px" id="mnav-contacts">
+    <button onclick="mobileNav('contacts',this)" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;cursor:pointer;background:none;border:none;color:var(--text2);font-family:'IBM Plex Sans',sans-serif;font-size:10px;font-weight:600;min-width:52px" id="mnav-contacts">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
       <span>Contacts</span>
     </button>
-    <button id="mnav-more" onclick="toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;cursor:pointer;background:none;border:none;color:var(--text2);font-family:'DM Sans',sans-serif;font-size:10px;font-weight:600;min-width:52px">
+    <button id="mnav-more" onclick="toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;cursor:pointer;background:none;border:none;color:var(--text2);font-family:'IBM Plex Sans',sans-serif;font-size:10px;font-weight:600;min-width:52px">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       <span>More</span>
     </button>
@@ -11081,27 +11429,27 @@ function renderDonut(data) {
   <div style="position:absolute;bottom:0;left:0;right:0;background:var(--bg2);border-radius:24px 24px 0 0;padding:20px 20px env(safe-area-inset-bottom,20px);" onclick="event.stopPropagation()">
     <div style="width:36px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 20px"></div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-      <button onclick="mobileNav('analytics',null);toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;">
+      <button onclick="mobileNav('analytics',null);toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
         <span>Analytics</span>
       </button>
-      <button onclick="mobileNav('campaigns',null);toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;">
+      <button onclick="mobileNav('campaigns',null);toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
         <span>Campaigns</span>
       </button>
-      <button onclick="mobileNav('invoices',null);toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;">
+      <button onclick="mobileNav('invoices',null);toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
         <span>Invoices</span>
       </button>
-      <button onclick="mobileNav('calendar',null);toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;">
+      <button onclick="mobileNav('calendar',null);toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         <span>Calendar</span>
       </button>
-      <button id="mobile-admin-btn" onclick="mobileNav('admin',null);toggleMobileMenu()" style="display:none;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);color:var(--accent);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;">
+      <button id="mobile-admin-btn" onclick="mobileNav('admin',null);toggleMobileMenu()" style="display:none;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);color:var(--accent);font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M19.07 19.07l-1.41-1.41M4.93 19.07l1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
         <span>Admin</span>
       </button>
-      <button onclick="logout();toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#f87171;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;">
+      <button onclick="logout();toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#f87171;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
         <span>Sign Out</span>
       </button>
@@ -11625,6 +11973,7 @@ function applyBranding(b) {
   }
 }
 
+const NX_MARK = '<svg viewBox="0 0 512 512" aria-hidden="true"><g transform="translate(256 256) scale(1.25) translate(-256 -256)"><polyline points="170,362 170,150 342,362 342,248" fill="none" stroke="#fff" stroke-width="54" stroke-linejoin="round" stroke-linecap="round"/><circle cx="342" cy="156" r="31" fill="#fff" fill-opacity=".7"/></g></svg>';
 function resetBranding() {
   const orgId = document.getElementById('branding-org-select').value;
   if(orgId) localStorage.removeItem(BRANDING_KEY + orgId);
@@ -11632,7 +11981,7 @@ function resetBranding() {
   document.documentElement.style.removeProperty('--accent2');
   const logoIcon = document.querySelector('.logo-icon');
   const logoSpan = document.querySelector('.logo span');
-  if(logoIcon) { logoIcon.innerHTML = 'N'; logoIcon.style.background = ''; }
+  if(logoIcon) { logoIcon.innerHTML = NX_MARK; logoIcon.style.background = ''; }
   if(logoSpan) logoSpan.textContent = 'NexCRM';
   showToast('↩ Branding reset to default');
   renderBrandingList();
@@ -12536,8 +12885,8 @@ function renderMarketReport(r, brand) {
   result.innerHTML = `
     <div style="height:1px;background:var(--border);margin-bottom:20px"></div>
     <div style="display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--bg3);border-radius:16px;padding:20px;margin-bottom:16px">
-      <div style="text-align:center;min-width:80px"><div style="font-size:52px;font-weight:900;font-family:'Syne',sans-serif;color:${scoreColor};line-height:1">${r.market_position.score}<span style="font-size:22px;color:var(--text2)">/10</span></div><div style="font-size:11px;font-weight:700;color:${scoreColor};margin-top:4px;text-transform:uppercase;letter-spacing:1px">${r.market_position.level}</div></div>
-      <div><div style="font-size:15px;font-weight:800;font-family:'Syne',sans-serif;color:var(--text);margin-bottom:8px">Market Position — ${brand}</div><div style="font-size:13px;color:var(--text2);line-height:1.7">${r.market_position.summary}</div></div>
+      <div style="text-align:center;min-width:80px"><div style="font-size:52px;font-weight:900;font-family:'IBM Plex Sans',sans-serif;color:${scoreColor};line-height:1">${r.market_position.score}<span style="font-size:22px;color:var(--text2)">/10</span></div><div style="font-size:11px;font-weight:700;color:${scoreColor};margin-top:4px;text-transform:uppercase;letter-spacing:1px">${r.market_position.level}</div></div>
+      <div><div style="font-size:15px;font-weight:800;font-family:'IBM Plex Sans',sans-serif;color:var(--text);margin-bottom:8px">Market Position — ${brand}</div><div style="font-size:13px;color:var(--text2);line-height:1.7">${r.market_position.summary}</div></div>
     </div>
     ${sH('sec-website','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>','Website & Product Analysis')}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
@@ -12587,7 +12936,7 @@ function renderFollowUpAlert(data) {
   if(!card || !data) return;
   const coldLeads = data.filter(l => {
     const status = (l.status||'').toLowerCase();
-    if(status === 'won' || status === 'lost') return false;
+    if(status === 'won' || status === 'lost' || status === 'converted' || status === 'unqualified') return false;
     return getHoursAgo(l.created_at) > 24;
   }).sort((a,b) => getHoursAgo(b.created_at) - getHoursAgo(a.created_at));
   if(coldLeads.length === 0) { card.style.display = 'none'; return; }
@@ -13592,7 +13941,7 @@ function generateVATInvoice() {
   <div style="background:linear-gradient(135deg,#1e293b,#0f172a);padding:36px 44px;display:flex;justify-content:space-between;align-items:flex-start">
     <div>
       <div style="font-size:28px;font-weight:900;color:#fff;letter-spacing:-0.5px">${sellerEN}</div>
-      ${sellerAR ? `<div style="font-family:'Tajawal',sans-serif;font-size:18px;font-weight:700;color:rgba(255,255,255,0.7);margin-top:4px;direction:rtl">${sellerAR}</div>` : ''}
+      ${sellerAR ? `<div style="font-family:'IBM Plex Sans',sans-serif;font-size:18px;font-weight:700;color:rgba(255,255,255,0.7);margin-top:4px;direction:rtl">${sellerAR}</div>` : ''}
       <div style="margin-top:12px;font-size:12px;color:rgba(255,255,255,0.5);line-height:1.8">
         ${sellerVAT ? `VAT: ${sellerVAT}<br/>` : ''}
         ${sellerCR ? `CR: ${sellerCR}<br/>` : ''}
@@ -13682,7 +14031,7 @@ function generateVATInvoice() {
 <div id="approve-modal-overlay" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.6);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px">
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:20px;width:100%;max-width:460px;padding:28px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
-      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:17px;color:var(--text)">Approve Request</div>
+      <div style="font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-size:17px;color:var(--text)">Approve Request</div>
       <button onclick="document.getElementById('approve-modal-overlay').style.display='none'" style="background:var(--bg3);border:none;color:var(--text2);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px">✕</button>
     </div>
     <div id="approve-modal-info" style="background:var(--bg3);border-radius:10px;padding:12px;margin-bottom:16px;font-size:13px;color:var(--text2)"></div>
@@ -13701,7 +14050,7 @@ function generateVATInvoice() {
 <div id="assign-modal-overlay" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.6);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:20px">
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:20px;width:100%;max-width:420px;padding:28px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
-      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:17px;color:var(--text)">Assign to Organization</div>
+      <div style="font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-size:17px;color:var(--text)">Assign to Organization</div>
       <button onclick="document.getElementById('assign-modal-overlay').style.display='none'" style="background:var(--bg3);border:none;color:var(--text2);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px">✕</button>
     </div>
     <div id="assign-modal-info" style="background:var(--bg3);border-radius:10px;padding:12px;margin-bottom:16px;font-size:13px;color:var(--text2)"></div>
@@ -13881,7 +14230,7 @@ function patchHijriDates() {
     const txt = td.textContent.trim();
     if(txt && txt !== '—' && !td.querySelector('span span')) {
       const hijri = toHijriShort(txt);
-      if(hijri) td.innerHTML = `<span style="line-height:1.6;font-size:12px;color:var(--text2)">${txt}<br/><span style="font-size:10px;font-family:'Tajawal',sans-serif;direction:rtl;color:var(--accent)">${hijri}</span></span>`;
+      if(hijri) td.innerHTML = `<span style="line-height:1.6;font-size:12px;color:var(--text2)">${txt}<br/><span style="font-size:10px;font-family:'IBM Plex Sans',sans-serif;direction:rtl;color:var(--accent)">${hijri}</span></span>`;
     }
   });
 
@@ -13897,7 +14246,7 @@ function patchHijriDates() {
           if(!isNaN(d)) {
             const hijri = toHijriShort(d);
             if(hijri) {
-              dueLine.innerHTML = `Due: ${dateStr} <span style="font-size:10px;font-family:'Tajawal',sans-serif;direction:rtl;color:var(--accent)">· ${hijri}</span>`;
+              dueLine.innerHTML = `Due: ${dateStr} <span style="font-size:10px;font-family:'IBM Plex Sans',sans-serif;direction:rtl;color:var(--accent)">· ${hijri}</span>`;
               dueLine.dataset.hijriPatched = '1';
             }
           }
@@ -13916,7 +14265,7 @@ function patchHijriDates() {
           if(!isNaN(d)) {
             const hijri = toHijriShort(d);
             if(hijri) {
-              el.innerHTML = el.innerHTML + ` <span style="font-size:10px;font-family:'Tajawal',sans-serif;direction:rtl;color:var(--accent)">${hijri}</span>`;
+              el.innerHTML = el.innerHTML + ` <span style="font-size:10px;font-family:'IBM Plex Sans',sans-serif;direction:rtl;color:var(--accent)">${hijri}</span>`;
               el.dataset.hijriPatched = '1';
             }
           }
@@ -13926,7 +14275,14 @@ function patchHijriDates() {
   });
 }
 
-// Add Hijri date widget to dashboard
+function nxHelloName() {
+  const el = document.getElementById('nx-hello-name');
+  if (!el || typeof currentUser === 'undefined' || !currentUser) return;
+  const full = (currentUser.user_metadata && currentUser.user_metadata.full_name) || '';
+  const first = String(full).trim().split(/\s+/)[0];
+  el.textContent = first ? (((typeof currentLang !== 'undefined' && currentLang === 'ar') ? '، ' : ', ') + first) : '';
+}
+// Dashboard header: greeting with today's date in both calendars
 function renderHijriWidget() {
   const existing = document.getElementById('hijri-widget');
   if(existing) return;
@@ -13939,17 +14295,19 @@ function renderHijriWidget() {
   if(!dashPage) return;
   const widget = document.createElement('div');
   widget.id = 'hijri-widget';
-  widget.style.cssText = 'background:linear-gradient(135deg,rgba(59,130,246,0.15),rgba(139,92,246,0.15));border:1px solid rgba(59,130,246,0.2);border-radius:14px;padding:16px 20px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px';
+  const _h = now.getHours();
+  const _gEn = _h < 12 ? 'Good morning' : (_h < 18 ? 'Good afternoon' : 'Good evening');
+  const _gAr = _h < 12 ? 'صباح الخير' : 'مساء الخير';
+  const _isAr = (typeof currentLang !== 'undefined' && currentLang === 'ar');
   widget.innerHTML = `
     <div>
-      <div style="font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px">Today's Date</div>
-      <div style="font-size:14px;font-weight:600;color:var(--text)">${gregFull}</div>
-    </div>
-    <div style="text-align:right">
-      <div style="font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;direction:rtl">التاريخ الهجري</div>
-      <div style="font-size:16px;font-weight:800;color:var(--text);font-family:'Tajawal',sans-serif;direction:rtl">${hijriFull}</div>
+      <div class="nx-hello"><span data-en="${_gEn}" data-ar="${_gAr}">${_isAr ? _gAr : _gEn}</span><span id="nx-hello-name"></span></div>
+      <div class="nx-today"><bdi>${gregFull}</bdi> · <bdi dir="rtl">${hijriFull}</bdi></div>
     </div>
   `;
+  const _bar = document.getElementById('dash-customize-bar');
+  if (_bar) widget.appendChild(_bar);
+  setTimeout(nxHelloName, 0);
   dashPage.insertBefore(widget, dashPage.firstChild);
 }
 
@@ -14309,7 +14667,7 @@ function updateThemeIcon(isLight) {
           <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
         </div>
         <div>
-          <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:17px;color:var(--text)">AI Reply Suggestion</div>
+          <div style="font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-size:17px;color:var(--text)">AI Reply Suggestion</div>
           <div style="font-size:11px;color:var(--text2)" id="ai-reply-lead-name">—</div>
         </div>
       </div>
@@ -14781,7 +15139,7 @@ document.addEventListener('DOMContentLoaded', function() {
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:20px;width:100%;max-width:480px;padding:28px;animation:onboardIn 0.3s cubic-bezier(0.34,1.56,0.64,1) both">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
       <div>
-        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:18px;color:var(--text)">Start Free Trial</div>
+        <div style="font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-size:18px;color:var(--text)">Start Free Trial</div>
         <div style="font-size:12px;color:var(--text2);margin-top:2px">14 days free — full access, no credit card needed</div>
       </div>
       <button onclick="closeSignupModal()" style="background:var(--bg3);border:none;color:var(--text2);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px">✕</button>
@@ -14926,7 +15284,7 @@ async function submitSelfSignup() {
   <div style="background:var(--bg2);border:1px solid var(--border);border-radius:20px;width:100%;max-width:480px;padding:28px;animation:onboardIn 0.3s cubic-bezier(0.34,1.56,0.64,1) both">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
       <div>
-        <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:18px;color:var(--text)">Request Free Trial</div>
+        <div style="font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-size:18px;color:var(--text)">Request Free Trial</div>
         <div style="font-size:12px;color:var(--text2);margin-top:2px">We'll review and get back to you within 24 hours</div>
       </div>
       <button onclick="closeRequestModal()" style="background:var(--bg3);border:none;color:var(--text2);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:16px">✕</button>
