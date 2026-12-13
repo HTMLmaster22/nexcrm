@@ -5049,6 +5049,27 @@ html body #page-calls { padding:24px; }
 </div>
 
 <script>
+// ─── OUTPUT ESCAPING ──────────────────────────────────────────
+// Defined first so every later script can use them.
+// escapeHtml: text and quoted attribute values.  jsArg: an argument inside an inline handler,
+// written with no surrounding quotes: onclick="fn(${jsArg(x)})".  safeUrl: href/src values.
+function escapeHtml(str) {
+  if(str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;')
+    .replace(/\//g, '&#x2F;');
+}
+function jsArg(v) { return escapeHtml(JSON.stringify(String(v ?? ''))); }
+function safeUrl(u) {
+  const s = String(u == null ? '' : u).replace(/^[\s\u0000-\u001f]+/, '');
+  if (/^(https?:|mailto:|tel:|data:image\/)/i.test(s)) return s;
+  return /^[^:]*([\/?#]|$)/.test(s) ? s : ''; // relative path (no scheme) is fine; any other scheme is dropped
+}
+
 // ─── SAFE DATA LAYER ──────────────────────────────────────────
 // Every string our own API returns (database + server functions) is cleaned before the app sees it:
 // < > " ' ` become harmless look-alike characters, so text from outside (web forms, Apollo, WhatsApp,
@@ -5677,13 +5698,13 @@ function renderOrgsList() {
     const isSelected = _selectedClientOrg && _selectedClientOrg.id === o.id;
     const isActive = currentOrg && currentOrg.id === o.id;
     return `
-    <div onclick="selectClientOrg('${o.id}')" style="background:var(--bg3);border:1px solid ${isSelected ? 'var(--accent)' : 'var(--border)'};border-radius:10px;padding:10px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:all 0.2s">
-      <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent3));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff">${(o.name||"?")[0].toUpperCase()}</div>
+    <div onclick="selectClientOrg(${jsArg(o.id)})" style="background:var(--bg3);border:1px solid ${isSelected ? 'var(--accent)' : 'var(--border)'};border-radius:10px;padding:10px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:all 0.2s">
+      <div style="width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent3));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff">${escapeHtml((o.name||"?")[0].toUpperCase())}</div>
       <div>
-        <div style="font-size:13px;font-weight:600;color:var(--text)">${o.name}</div>
-        <div style="font-size:11px;color:var(--text2)">${o.role}</div>
+        <div style="font-size:13px;font-weight:600;color:var(--text)">${escapeHtml(o.name)}</div>
+        <div style="font-size:11px;color:var(--text2)">${escapeHtml(o.role)}</div>
       </div>
-      ${isSelected ? '<span style="margin-left:auto;font-size:10px;background:rgba(59,130,246,0.2);color:var(--accent);padding:2px 8px;border-radius:20px;font-weight:600">Active</span>' : '<button onclick="viewAsClient(\''+o.id+'\',\''+o.name+'\');event.stopPropagation()" style="margin-left:auto;background:rgba(245,158,11,0.1);color:#f59e0b;border:1px solid rgba(245,158,11,0.25);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:600;cursor:pointer;font-family:inherit">👁️ View</button>'}
+      ${isSelected ? '<span style="margin-left:auto;font-size:10px;background:rgba(59,130,246,0.2);color:var(--accent);padding:2px 8px;border-radius:20px;font-weight:600">Active</span>' : '<button onclick="viewAsClient('+jsArg(o.id)+','+jsArg(o.name)+');event.stopPropagation()" style="margin-left:auto;background:rgba(245,158,11,0.1);color:#f59e0b;border:1px solid rgba(245,158,11,0.25);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:600;cursor:pointer;font-family:inherit">👁️ View</button>'}
     </div>`;
   }).join('');
 }
@@ -5751,12 +5772,12 @@ function onboardStep(step) {
       const plan = document.getElementById('onboard-plan').value;
       const planLabels = {starter:'Starter — SAR 349/mo', pro:'Pro — SAR 699/mo', agency:'Agency — SAR 1,199/mo'};
       review.innerHTML =
-        '<div><strong>🏢 Company:</strong> ' + document.getElementById('onboard-org-name').value + '</div>' +
-        '<div><strong>📋 Plan:</strong> ' + (planLabels[plan] || plan) + '</div>' +
-        '<div><strong>👤 Admin:</strong> ' + adminName + '</div>' +
-        '<div><strong>📧 Email:</strong> ' + email + '</div>' +
-        '<div><strong>📱 WhatsApp:</strong> ' + (document.getElementById('onboard-admin-phone').value || 'Not provided') + '</div>' +
-        '<div><strong>🔑 Password:</strong> <code style="background:var(--bg2);padding:2px 6px;border-radius:4px">' + document.getElementById('onboard-admin-pass').value + '</code></div>';
+        '<div><strong>🏢 Company:</strong> ' + escapeHtml(document.getElementById('onboard-org-name').value) + '</div>' +
+        '<div><strong>📋 Plan:</strong> ' + escapeHtml((planLabels[plan] || plan)) + '</div>' +
+        '<div><strong>👤 Admin:</strong> ' + escapeHtml(adminName) + '</div>' +
+        '<div><strong>📧 Email:</strong> ' + escapeHtml(email) + '</div>' +
+        '<div><strong>📱 WhatsApp:</strong> ' + escapeHtml((document.getElementById('onboard-admin-phone').value || 'Not provided')) + '</div>' +
+        '<div><strong>🔑 Password:</strong> <code style="background:var(--bg2);padding:2px 6px;border-radius:4px">' + escapeHtml(document.getElementById('onboard-admin-pass').value) + '</code></div>';
     }
   }
 }
@@ -6046,7 +6067,7 @@ function sourceTag(src) {
   else if(s.includes('facebook')) { cls += ' source-facebook';  icon = SOURCE_ICONS.facebook; }
   else if(s.includes('whatsapp')) { cls += ' source-whatsapp';  icon = SOURCE_ICONS.whatsapp; }
   else if(s.includes('google'))   { cls += ' source-google';    icon = SOURCE_ICONS.google; }
-  return `<span class="${cls}" style="display:inline-flex;align-items:center;gap:5px">${icon}${label}</span>`;
+  return `<span class="${cls}" style="display:inline-flex;align-items:center;gap:5px">${icon}${escapeHtml(label)}</span>`;
 }
 
 // ─── RENDER LEADS TABLE ────────────────────────────────────────
@@ -6070,37 +6091,37 @@ function renderLeads() {
   }
   tbody.innerHTML = filtered.map((l,i) => `
     <tr class="lead-row">
-      <td><div style="font-weight:600">${l.name}</div>${l.title ? `<div class="nx-sub" title="${l.title}">${l.title}</div>` : ''}</td>
-      <td><div style="color:var(--text2)">${l.company||'—'}</div></td>
-      <td><div style="color:var(--text2);font-size:12px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${l.title||''}">${l.title||'—'}</div></td>
-      <td>${nxPhoneOf(l) ? `<a href="https://wa.me/${waNumber(nxPhoneOf(l))}" target="_blank" style="color:var(--success);font-size:12px;text-decoration:none;display:flex;align-items:center;gap:4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>${nxPhoneOf(l)}</a>` : nxNoPhoneTag(l)}</td>
-      <td>${l.email ? `<a href="mailto:${l.email}" style="color:var(--accent);font-size:12px;text-decoration:none;display:flex;align-items:center;gap:4px" title="${l.email}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${l.email}</span></a>` : '<span style="color:var(--text2)">—</span>'}</td>
+      <td><div style="font-weight:600">${escapeHtml(l.name)}</div>${l.title ? `<div class="nx-sub" title="${escapeHtml(l.title)}">${escapeHtml(l.title)}</div>` : ''}</td>
+      <td><div style="color:var(--text2)">${escapeHtml(l.company||'—')}</div></td>
+      <td><div style="color:var(--text2);font-size:12px;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${escapeHtml(l.title||'')}">${escapeHtml(l.title||'—')}</div></td>
+      <td>${nxPhoneOf(l) ? `<a href="https://wa.me/${waNumber(nxPhoneOf(l))}" target="_blank" style="color:var(--success);font-size:12px;text-decoration:none;display:flex;align-items:center;gap:4px"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>${escapeHtml(nxPhoneOf(l))}</a>` : nxNoPhoneTag(l)}</td>
+      <td>${l.email ? `<a href="mailto:${escapeHtml(l.email)}" style="color:var(--accent);font-size:12px;text-decoration:none;display:flex;align-items:center;gap:4px" title="${escapeHtml(l.email)}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span style="max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(l.email)}</span></a>` : '<span style="color:var(--text2)">—</span>'}</td>
       <td>${sourceTag(l.source)}</td>
-      <td><select class="status-select ${statusClass[l.status]||'pill-new'}" onchange="quickStatus(${l.id},this.value,this)" onclick="event.stopPropagation()">
+      <td><select class="status-select ${statusClass[l.status]||'pill-new'}" onchange="quickStatus(${Number(l.id)},this.value,this)" onclick="event.stopPropagation()">
         ${LEAD_STATUSES.map(s=>`<option value="${s}" data-en="${s}" data-ar="${nxStatusAr(s)}" ${((l.status||'New')===s)?'selected':''}>${(typeof currentLang !== 'undefined' && currentLang === 'ar') ? nxStatusAr(s) : s}</option>`).join('')}
       </select></td>
-      <td><span style="font-weight:600;color:var(--success)">${fmtLeadValue(l.value)}</span></td>
-      <td><div style="color:var(--text2);font-size:12px">${l.assigned||'—'}</div></td>
-      <td><div style="color:var(--text2);font-size:12px">${l.date||'—'}</div></td>
+      <td><span style="font-weight:600;color:var(--success)">${escapeHtml(fmtLeadValue(l.value))}</span></td>
+      <td><div style="color:var(--text2);font-size:12px">${escapeHtml(l.assigned||'—')}</div></td>
+      <td><div style="color:var(--text2);font-size:12px">${escapeHtml(l.date||'—')}</div></td>
       <td>
-        <span class="score-badge ${l.ai_score ? 'score-'+l.ai_score : 'score-loading'}"
-          onclick="showAIScore(${l.id})" title="AI Lead Score" style="display:inline-flex;align-items:center;gap:4px">
+        <span class="score-badge ${l.ai_score ? 'score-'+escapeHtml(l.ai_score) : 'score-loading'}"
+          onclick="showAIScore(${Number(l.id)})" title="AI Lead Score" style="display:inline-flex;align-items:center;gap:4px">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-          ${l.ai_score ? l.ai_score+'/10' : 'Score'}
+          ${l.ai_score ? escapeHtml(l.ai_score)+'/10' : 'Score'}
         </span>
       </td>
       <td style="white-space:nowrap">
-        <button class="action-btn btn-note" onclick="toggleNote(${l.id})" title="${(l.notes||l.email||l.phone) ? 'Notes & contact info' : 'Notes'}" style="position:relative">
+        <button class="action-btn btn-note" onclick="toggleNote(${Number(l.id)})" title="${(l.notes||l.email||l.phone) ? 'Notes & contact info' : 'Notes'}" style="position:relative">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
           ${(l.notes||l.email||l.phone) ? '<span style="position:absolute;top:-2px;right:-2px;width:7px;height:7px;border-radius:50%;background:#3b82f6;box-shadow:0 0 0 1.5px var(--bg)"></span>' : ''}
         </button>
-        <button class="action-btn" style="background:rgba(245,158,11,0.15);color:var(--warning)" onclick="toggleReminderRow(${l.id})" title="Set Reminder">
+        <button class="action-btn" style="background:rgba(245,158,11,0.15);color:var(--warning)" onclick="toggleReminderRow(${Number(l.id)})" title="Set Reminder">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         </button>
-        <button class="action-btn btn-edit" onclick="editLead(${l.id})" title="Edit">
+        <button class="action-btn btn-edit" onclick="editLead(${Number(l.id)})" title="Edit">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
         </button>
-        <button class="action-btn btn-delete" onclick="deleteLead(${l.id})" title="Delete">
+        <button class="action-btn btn-delete" onclick="deleteLead(${Number(l.id)})" title="Delete">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
         </button>
       </td>
@@ -6108,11 +6129,11 @@ function renderLeads() {
     <tr class="notes-row" id="note-row-${l.id}">
       <td colspan="12">
         ${(l.email || l.phone) ? `<div style="display:flex;gap:16px;flex-wrap:wrap;padding:8px 0;margin-bottom:8px;border-bottom:1px solid var(--border);font-size:12px">
-          ${l.email ? `<span>✉️ <a href="mailto:${l.email}" style="color:var(--text);text-decoration:none">${l.email}</a></span>` : ''}
-          ${nxPhoneOf(l) ? `<span>📞 <a href="tel:${nxPhoneOf(l)}" style="color:var(--text);text-decoration:none">${nxPhoneOf(l)}</a></span>` : ''}
+          ${l.email ? `<span>✉️ <a href="mailto:${escapeHtml(l.email)}" style="color:var(--text);text-decoration:none">${escapeHtml(l.email)}</a></span>` : ''}
+          ${nxPhoneOf(l) ? `<span>📞 <a href="tel:${escapeHtml(nxPhoneOf(l))}" style="color:var(--text);text-decoration:none">${escapeHtml(nxPhoneOf(l))}</a></span>` : ''}
         </div>` : ''}
-        <textarea class="notes-box" id="note-text-${l.id}" placeholder="Add follow-up notes...">${l.notes||''}</textarea>
-        <button class="notes-save-btn" onclick="saveNote(${l.id})">💾 Save Note</button>
+        <textarea class="notes-box" id="note-text-${l.id}" placeholder="Add follow-up notes...">${escapeHtml(l.notes||'')}</textarea>
+        <button class="notes-save-btn" onclick="saveNote(${Number(l.id)})">💾 Save Note</button>
       </td>
     </tr>
     <tr class="reminder-row" id="reminder-row-${l.id}">
@@ -6121,8 +6142,8 @@ function renderLeads() {
           <span style="font-size:12px;font-weight:600;color:var(--text2)">🔔 Set Reminder:</span>
           <input type="text" id="rem-note-${l.id}" placeholder="e.g. Call about pricing" />
           <input type="date" id="rem-date-${l.id}" min="${new Date().toISOString().split('T')[0]}" />
-          <button class="set-reminder-btn" onclick="setReminder(${l.id})">Set Reminder</button>
-          ${l.reminder_date ? `<span class="existing-reminder">⏰ ${new Date(l.reminder_date).toLocaleDateString()} — ${l.reminder_note||'Follow up'}</span>` : ''}
+          <button class="set-reminder-btn" onclick="setReminder(${Number(l.id)})">Set Reminder</button>
+          ${l.reminder_date ? `<span class="existing-reminder">⏰ ${new Date(l.reminder_date).toLocaleDateString()} — ${escapeHtml(l.reminder_note||'Follow up')}</span>` : ''}
         </div>
       </td>
     </tr>
@@ -6641,7 +6662,7 @@ function showPreview(filename, totalRows) {
   const table = document.getElementById('preview-table');
   table.innerHTML = `
     <thead><tr>${fields.map(f => `<th>${f}</th>`).join('')}</tr></thead>
-    <tbody>${preview.map(r => `<tr>${fields.map(f => `<td>${r[f]||'—'}</td>`).join('')}</tr>`).join('')}</tbody>
+    <tbody>${preview.map(r => `<tr>${fields.map(f => `<td>${escapeHtml(r[f]||'—')}</td>`).join('')}</tr>`).join('')}</tbody>
   `;
 }
 
@@ -6876,11 +6897,11 @@ function renderReminderDropdown() {
       <div class="rd-item">
         <div class="rd-dot ${dotClass}"></div>
         <div class="rd-info">
-          <div class="rd-name">${r.name || 'Unknown'}</div>
-          <div class="rd-note">${r.reminder_note || 'Follow up'}</div>
+          <div class="rd-name">${escapeHtml(r.name || 'Unknown')}</div>
+          <div class="rd-note">${escapeHtml(r.reminder_note || 'Follow up')}</div>
         </div>
         <div class="rd-time ${timeClass}">${timeLabel}</div>
-        <button class="rd-done" onclick="dismissReminder(${r.id}, event)" title="Mark done">✓</button>
+        <button class="rd-done" onclick="dismissReminder(${Number(r.id)}, event)" title="Mark done">✓</button>
       </div>`;
   }).join('');
 }
@@ -7641,7 +7662,7 @@ function renderCallSentimentAnalytics(calls) {
       .map(([intent, count]) => {
         const label = intentLabels[intent] || intent;
         return '<div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600">' +
-          label + ' <span style="color:var(--text2)">×' + count + '</span></div>';
+          escapeHtml(label) + ' <span style="color:var(--text2)">×' + count + '</span></div>';
       }).join('');
   } else if (intentBreakdownEl) {
     intentBreakdownEl.style.display = 'none';
@@ -7659,7 +7680,7 @@ function renderCallSentimentAnalytics(calls) {
         try { items = JSON.parse(c.ai_action_items); } catch(e) {}
         const firstItem = items[0] || c.ai_summary || '';
         return '<div style="font-size:12px;color:var(--text2);padding:6px 0;border-bottom:1px solid var(--border)">' +
-          '<strong style="color:var(--text)">' + (c.caller_name || c.phone_number || 'Unknown') + '</strong> — ' + firstItem + '</div>';
+          '<strong style="color:var(--text)">' + escapeHtml((c.caller_name || c.phone_number || 'Unknown')) + '</strong> — ' + escapeHtml(firstItem) + '</div>';
       }).join('');
   } else {
     preview.innerHTML = '';
@@ -7699,11 +7720,11 @@ function renderCallLogs(calls) {
     const intentLabels = { complaint: '⚠️ Complaint', refund_request: '💰 Refund', inquiry: '❓ Inquiry', support: '🛟 Support', sales: '💼 Sales', other: '📋 Other' };
     const intentBadge = call.ai_intent && intentLabels[call.ai_intent] ? '<span style="background:rgba(59,130,246,0.1);color:var(--accent);padding:2px 9px;border-radius:100px;font-size:11px;font-weight:600">' + intentLabels[call.ai_intent] + '</span>' : '';
 
-    return `<div style="display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)" id="call-${call.id}">
+    return `<div style="display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)" id="call-${escapeHtml(call.id)}">
       <div style="width:36px;height:36px;border-radius:10px;background:${typeBg};display:flex;align-items:center;justify-content:center;flex-shrink:0;color:${typeColor}">${typeIcon}</div>
       <div style="flex:1;min-width:0">
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap">
-          <span style="font-weight:700;font-size:14px;color:var(--text)">${call.caller_name || call.phone_number || 'Unknown'}</span>
+          <span style="font-weight:700;font-size:14px;color:var(--text)">${escapeHtml(call.caller_name || call.phone_number || 'Unknown')}</span>
           <span style="background:${typeBg};color:${typeColor};padding:2px 9px;border-radius:100px;font-size:11px;font-weight:600">${typeLabel}</span>
           ${needsCallback ? '<span style="background:rgba(245,158,11,0.1);color:#f59e0b;padding:2px 9px;border-radius:100px;font-size:11px;font-weight:600">Callback needed</span>' : ''}
           ${hasTranscript ? '<span style="background:rgba(59,130,246,0.1);color:var(--accent);padding:2px 9px;border-radius:100px;font-size:11px;font-weight:600">Transcript</span>' : ''}
@@ -7712,18 +7733,18 @@ function renderCallLogs(calls) {
           ${intentBadge}
         </div>
         <div style="font-size:12px;color:var(--text2);display:flex;gap:12px;flex-wrap:wrap">
-          <span>${call.phone_number || '—'}</span>
+          <span>${escapeHtml(call.phone_number || '—')}</span>
           <span>${dur}</span>
           <span>${date}</span>
         </div>
-        ${call.notes ? `<div style="font-size:12px;color:var(--text2);margin-top:6px;padding:8px 10px;background:var(--bg3);border-radius:8px;line-height:1.5">${call.notes.slice(0,120)}${call.notes.length > 120 ? '...' : ''}</div>` : ''}
-        ${call.ai_summary ? `<div style="font-size:12px;color:var(--text);margin-top:6px;padding:8px 10px;background:rgba(139,92,246,0.06);border:1px solid rgba(139,92,246,0.15);border-radius:8px;line-height:1.5"><strong>🤖 AI:</strong> ${call.ai_summary}</div>` : ''}
+        ${call.notes ? `<div style="font-size:12px;color:var(--text2);margin-top:6px;padding:8px 10px;background:var(--bg3);border-radius:8px;line-height:1.5">${escapeHtml(call.notes.slice(0,120))}${call.notes.length > 120 ? '...' : ''}</div>` : ''}
+        ${call.ai_summary ? `<div style="font-size:12px;color:var(--text);margin-top:6px;padding:8px 10px;background:rgba(139,92,246,0.06);border:1px solid rgba(139,92,246,0.15);border-radius:8px;line-height:1.5"><strong>🤖 AI:</strong> ${escapeHtml(call.ai_summary)}</div>` : ''}
       </div>
       <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
-        ${hasTranscript ? `<button onclick="viewTranscript('${call.id}')" style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);color:var(--accent);padding:5px 10px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">View Transcript</button>` : ''}
-        ${hasTranscript && !call.sentiment ? `<button onclick="analyzeCallAI('${call.id}')" id="analyze-btn-${call.id}" style="background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);color:#8b5cf6;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">🤖 Analyze</button>` : ''}
-        ${call.call_type === 'missed' || needsCallback ? `<button onclick="scheduleCallback('${call.id}','${call.caller_name || ''}','${call.phone_number || ''}')" style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.2);color:#f59e0b;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">Call Back</button>` : ''}
-        <button onclick="deleteCall('${call.id}')" style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.15);color:var(--danger);padding:5px 10px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">Delete</button>
+        ${hasTranscript ? `<button onclick="viewTranscript(${jsArg(call.id)})" style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);color:var(--accent);padding:5px 10px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">View Transcript</button>` : ''}
+        ${hasTranscript && !call.sentiment ? `<button onclick="analyzeCallAI(${jsArg(call.id)})" id="analyze-btn-${escapeHtml(call.id)}" style="background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);color:#8b5cf6;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">🤖 Analyze</button>` : ''}
+        ${call.call_type === 'missed' || needsCallback ? `<button onclick="scheduleCallback(${jsArg(call.id)},${jsArg(call.caller_name || '')},${jsArg(call.phone_number || '')})" style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.2);color:#f59e0b;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">Call Back</button>` : ''}
+        <button onclick="deleteCall(${jsArg(call.id)})" style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.15);color:var(--danger);padding:5px 10px;border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit">Delete</button>
       </div>
     </div>`;
   }).join('');
@@ -7891,17 +7912,17 @@ function exportCallsPDF() {
   };
 
   const typeColor = t => t === 'missed' ? '#ef4444' : t === 'inbound' ? '#3b82f6' : '#22c55e';
-  const typeBadge = t => `<span style="background:${typeColor(t)}22;color:${typeColor(t)};padding:2px 10px;border-radius:100px;font-size:11px;font-weight:700;text-transform:capitalize">${t}</span>`;
+  const typeBadge = t => `<span style="background:${typeColor(t)}22;color:${typeColor(t)};padding:2px 10px;border-radius:100px;font-size:11px;font-weight:700;text-transform:capitalize">${escapeHtml(t)}</span>`;
 
   const rowsHtml = calls.map((c,i) => `
     <tr style="background:${i%2===0?'#f8fafc':'#fff'}">
       <td style="padding:10px 12px;font-size:12px;color:#64748b">${new Date(c.created_at).toLocaleString('en-SA',{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</td>
-      <td style="padding:10px 12px;font-size:13px;font-weight:600;color:#0f172a">${c.caller_name||'—'}</td>
-      <td style="padding:10px 12px;font-size:12px;color:#64748b;font-family:monospace">${c.phone_number||'—'}</td>
+      <td style="padding:10px 12px;font-size:13px;font-weight:600;color:#0f172a">${escapeHtml(c.caller_name||'—')}</td>
+      <td style="padding:10px 12px;font-size:12px;color:#64748b;font-family:monospace">${escapeHtml(c.phone_number||'—')}</td>
       <td style="padding:10px 12px">${typeBadge(c.call_type||'—')}</td>
-      <td style="padding:10px 12px;font-size:12px;color:#0f172a;text-align:center">${c.duration ? c.duration+' min' : '—'}</td>
+      <td style="padding:10px 12px;font-size:12px;color:#0f172a;text-align:center">${escapeHtml(c.duration ? c.duration+' min' : '—')}</td>
       <td style="padding:10px 12px;font-size:12px;color:#0f172a">${c.callback_needed ? '<span style="color:#f59e0b;font-weight:700">Yes</span>' : 'No'}</td>
-      <td style="padding:10px 12px;font-size:12px;color:#64748b;max-width:200px;overflow:hidden">${(c.notes||'').slice(0,80)}${c.notes&&c.notes.length>80?'…':''}</td>
+      <td style="padding:10px 12px;font-size:12px;color:#64748b;max-width:200px;overflow:hidden">${escapeHtml((c.notes||'').slice(0,80))}${c.notes&&c.notes.length>80?'…':''}</td>
     </tr>
   `).join('');
 
@@ -7954,7 +7975,7 @@ function exportCallsPDF() {
   </div>
   <div class="footer">
     <span>NexCRM — Sales & Marketing Platform</span>
-    <span>Exported by ${currentUser?.email || 'Admin'} · ${new Date().toLocaleDateString()}</span>
+    <span>Exported by ${escapeHtml(currentUser?.email || 'Admin')} · ${new Date().toLocaleDateString()}</span>
   </div>
   <\x73cript>window.onload=()=>{window.print()}<\/script>
   </body></html>`;
@@ -8523,12 +8544,12 @@ function renderContacts() {
   }
   grid.innerHTML = contacts.map(c => `
     <div class="contact-card" style="position:relative">
-      <button onclick="deleteContact(${c.id})" style="position:absolute;top:10px;right:10px;background:rgba(239,68,68,0.15);border:none;border-radius:6px;width:24px;height:24px;cursor:pointer;color:var(--danger);font-size:12px">✕</button>
-      <div class="contact-avatar">${(c.name||'?')[0].toUpperCase()}</div>
-      <div class="contact-name">${c.name||'—'}</div>
-      <div class="contact-company">${c.company||'—'}</div>
-      ${c.phone ? `<div style="font-size:11px;color:var(--text2);margin:4px 0">${c.phone}</div>` : ''}
-      <div class="contact-tags"><span class="status-pill ${statusClass[c.status]||'pill-new'}">${c.status||'New'}</span></div>
+      <button onclick="deleteContact(${Number(c.id)})" style="position:absolute;top:10px;right:10px;background:rgba(239,68,68,0.15);border:none;border-radius:6px;width:24px;height:24px;cursor:pointer;color:var(--danger);font-size:12px">✕</button>
+      <div class="contact-avatar">${escapeHtml((c.name||'?')[0].toUpperCase())}</div>
+      <div class="contact-name">${escapeHtml(c.name||'—')}</div>
+      <div class="contact-company">${escapeHtml(c.company||'—')}</div>
+      ${c.phone ? `<div style="font-size:11px;color:var(--text2);margin:4px 0">${escapeHtml(c.phone)}</div>` : ''}
+      <div class="contact-tags"><span class="status-pill ${statusClass[c.status]||'pill-new'}">${escapeHtml(c.status||'New')}</span></div>
     </div>
   `).join('');
 }
@@ -8585,10 +8606,10 @@ async function openInviteModal() {
       const r = await fetch(SUPABASE_URL + '/rest/v1/organizations?select=id,name&order=name.asc', { headers: HEADERS });
       const orgs = await r.json();
       sel.innerHTML = '<option value="">— Select Organization —</option>' +
-        (orgs || []).map(o => '<option value="' + o.id + '">' + o.name + '</option>').join('');
+        (orgs || []).map(o => '<option value="' + escapeHtml(o.id) + '">' + escapeHtml(o.name) + '</option>').join('');
     } catch(e) {
       sel.innerHTML = '<option value="">— Select Organization —</option>' +
-        userOrgs.map(o => '<option value="' + o.id + '">' + o.name + '</option>').join('');
+        userOrgs.map(o => '<option value="' + escapeHtml(o.id) + '">' + escapeHtml(o.name) + '</option>').join('');
     }
     // Default to whichever workspace is on screen: the one being browsed in
     // Client Management if there is one, else the admin's own active workspace.
@@ -8680,28 +8701,28 @@ async function loadClients() {
         <tr>
           <td>
             <div style="display:flex;align-items:center;gap:8px">
-              <div style="width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent3));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff">${initial}</div>
+              <div style="width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent3));display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff">${escapeHtml(initial)}</div>
               <div>
-                <div style="font-weight:600;font-size:13px">${u.email||'—'}</div>
+                <div style="font-weight:600;font-size:13px">${escapeHtml(u.email||'—')}</div>
                 ${isMe ? '<span style="font-size:10px;color:var(--accent)">● YOU (Admin)</span>' : ''}
               </div>
             </div>
           </td>
-          <td><div style="font-size:11px;color:var(--text2)">${u.id ? u.id.substring(0,8)+'...' : '—'}</div></td>
+          <td><div style="font-size:11px;color:var(--text2)">${escapeHtml(u.id ? u.id.substring(0,8)+'...' : '—')}</div></td>
           <td><div style="font-size:12px;color:var(--text2)">${joinDate}</div></td>
           <td><span style="background:rgba(59,130,246,0.15);color:var(--accent);padding:3px 10px;border-radius:20px;font-size:12px;font-weight:600">${stats.count}</span></td>
           <td><div style="font-size:12px;color:var(--text2)">${lastDate}</div></td>
-          <td><span style="background:rgba(59,130,246,0.1);color:var(--accent2);border:1px solid rgba(59,130,246,0.2);padding:3px 8px;border-radius:6px;font-size:11px;font-weight:600">${orgName}</span></td>
+          <td><span style="background:rgba(59,130,246,0.1);color:var(--accent2);border:1px solid rgba(59,130,246,0.2);padding:3px 8px;border-radius:6px;font-size:11px;font-weight:600">${escapeHtml(orgName)}</span></td>
           <td><span class="status-pill ${isBlocked ? 'pill-lost' : 'pill-active'}">${isBlocked ? '🚫 Blocked' : '✅ Active'}</span></td>
           <td>
             ${isMe ? '<span style="font-size:11px;color:var(--text2)">—</span>' : `
-              <button class="action-btn" onclick="showAssignUserModal('${u.id}','${u.email}')" title="Assign to Organization" style="background:rgba(99,102,241,0.12);color:#818cf8;border:1px solid rgba(99,102,241,0.25);margin-right:4px">
+              <button class="action-btn" onclick="showAssignUserModal(${jsArg(u.id)},${jsArg(u.email)})" title="Assign to Organization" style="background:rgba(99,102,241,0.12);color:#818cf8;border:1px solid rgba(99,102,241,0.25);margin-right:4px">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="23" y1="11" x2="17" y2="11"/><line x1="20" y1="8" x2="20" y2="14"/></svg>
               </button>
-              <button class="action-btn ${isBlocked ? 'btn-edit' : 'btn-note'}" onclick="${isBlocked ? 'unblockClient' : 'blockClient'}('${u.id}', '${u.email}')" title="${isBlocked ? 'Unblock' : 'Block'}" style="margin-right:4px">
+              <button class="action-btn ${isBlocked ? 'btn-edit' : 'btn-note'}" onclick="${isBlocked ? 'unblockClient' : 'blockClient'}(${jsArg(u.id)}, ${jsArg(u.email)})" title="${isBlocked ? 'Unblock' : 'Block'}" style="margin-right:4px">
                 ${isBlocked ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>' : '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>'}
               </button>
-              <button class="action-btn btn-delete" onclick="deleteClient('${u.id}', '${u.email}')" title="Delete Account">
+              <button class="action-btn btn-delete" onclick="deleteClient(${jsArg(u.id)}, ${jsArg(u.email)})" title="Delete Account">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
               </button>
             `}
@@ -8793,14 +8814,14 @@ function renderCalendar() {
   tbody.innerHTML = filtered.map(p => `
     <tr>
       <td style="font-weight:600;white-space:nowrap">${p.post_date ? new Date(p.post_date + 'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}) : '—'}</td>
-      <td><span class="platform-badge ${platformClass[p.platform]||''}">${p.platform||'—'}</span></td>
-      <td><span style="font-size:12px;color:var(--text2)">${p.content_type||'—'}</span></td>
-      <td style="max-width:200px"><div style="font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px" title="${p.caption||''}">${p.caption||'—'}</div></td>
-      <td><span class="content-status status-${(p.caption_status||'draft').toLowerCase()}">${p.caption_status||'Draft'}</span></td>
-      <td><span class="content-status ${p.visual_status==='Ready'?'status-posted':p.visual_status==='In Progress'?'status-approved':'status-draft'}">${p.visual_status||'Pending'}</span></td>
-      <td style="font-size:12px;color:var(--text2)">${p.assigned_to||'—'}</td>
+      <td><span class="platform-badge ${platformClass[p.platform]||''}">${escapeHtml(p.platform||'—')}</span></td>
+      <td><span style="font-size:12px;color:var(--text2)">${escapeHtml(p.content_type||'—')}</span></td>
+      <td style="max-width:200px"><div style="font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px" title="${escapeHtml(p.caption||'')}">${escapeHtml(p.caption||'—')}</div></td>
+      <td><span class="content-status status-${escapeHtml((p.caption_status||'draft').toLowerCase())}">${escapeHtml(p.caption_status||'Draft')}</span></td>
+      <td><span class="content-status ${p.visual_status==='Ready'?'status-posted':p.visual_status==='In Progress'?'status-approved':'status-draft'}">${escapeHtml(p.visual_status||'Pending')}</span></td>
+      <td style="font-size:12px;color:var(--text2)">${escapeHtml(p.assigned_to||'—')}</td>
       <td>
-        <button class="action-btn btn-delete" onclick="deleteCalendarPost(${p.id})" title="Delete">
+        <button class="action-btn btn-delete" onclick="deleteCalendarPost(${Number(p.id)})" title="Delete">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
         </button>
       </td>
@@ -8879,19 +8900,19 @@ function renderDeliverables() {
       <div class="deliverable-card">
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
           <div>
-            <div style="font-size:14px;font-weight:600;color:var(--text)">${d.service_name}</div>
-            <div style="font-size:12px;color:var(--text2)">${d.client_name} · ${d.month||'—'}</div>
+            <div style="font-size:14px;font-weight:600;color:var(--text)">${escapeHtml(d.service_name)}</div>
+            <div style="font-size:12px;color:var(--text2)">${escapeHtml(d.client_name)} · ${escapeHtml(d.month||'—')}</div>
           </div>
           <div style="display:flex;align-items:center;gap:8px">
-            <span style="font-size:11px;font-weight:600;color:${statusColor};background:rgba(59,130,246,0.05);padding:3px 10px;border-radius:20px;border:1px solid ${statusColor}33">${d.status}</span>
-            <button class="action-btn btn-delete" onclick="deleteDeliverable(${d.id})">
+            <span style="font-size:11px;font-weight:600;color:${statusColor};background:rgba(59,130,246,0.05);padding:3px 10px;border-radius:20px;border:1px solid ${statusColor}33">${escapeHtml(d.status)}</span>
+            <button class="action-btn btn-delete" onclick="deleteDeliverable(${Number(d.id)})">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
             </button>
           </div>
         </div>
         <div style="display:flex;gap:20px;margin-bottom:6px">
-          <span style="font-size:12px;color:var(--text2)">Contracted: <b style="color:var(--text)">${d.contracted}</b></span>
-          <span style="font-size:12px;color:var(--text2)">Delivered: <b style="color:var(--success)">${d.delivered}</b></span>
+          <span style="font-size:12px;color:var(--text2)">Contracted: <b style="color:var(--text)">${escapeHtml(d.contracted)}</b></span>
+          <span style="font-size:12px;color:var(--text2)">Delivered: <b style="color:var(--success)">${escapeHtml(d.delivered)}</b></span>
           <span style="font-size:12px;color:var(--text2)">Pending: <b style="color:var(--warning)">${pending}</b></span>
           <span style="font-size:12px;color:var(--text2)"><b style="color:var(--accent)">${pct}%</b> complete</span>
         </div>
@@ -8998,17 +9019,17 @@ function renderInvoices() {
       <div class="invoice-card">
         <div style="flex:1">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
-            <div style="font-size:13px;font-weight:700;color:var(--text)">${inv.invoice_number||'—'}</div>
-            <span class="content-status ${status==='Paid'?'status-posted':status==='Overdue'?'status-draft':'status-scheduled'}">${status}</span>
+            <div style="font-size:13px;font-weight:700;color:var(--text)">${escapeHtml(inv.invoice_number||'—')}</div>
+            <span class="content-status ${status==='Paid'?'status-posted':status==='Overdue'?'status-draft':'status-scheduled'}">${escapeHtml(status)}</span>
           </div>
-          <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px">${inv.client_name||'—'}</div>
-          <div style="font-size:12px;color:var(--text2)">${inv.description||'—'}</div>
+          <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px">${escapeHtml(inv.client_name||'—')}</div>
+          <div style="font-size:12px;color:var(--text2)">${escapeHtml(inv.description||'—')}</div>
           <div style="font-size:11px;color:var(--text2);margin-top:4px">Due: ${inv.due_date ? new Date(inv.due_date + 'T00:00:00').toLocaleDateString() : '—'}</div>
         </div>
         <div style="text-align:right">
-          <div class="invoice-amount ${amtClass}">SAR ${(inv.amount||0).toLocaleString()}</div>
-          ${status !== 'Paid' ? `<button class="pay-btn" onclick="markPaid(${inv.id})" style="margin-top:8px">Mark Paid</button>` : '<div style="font-size:11px;color:var(--success);margin-top:8px">✓ Paid</div>'}
-          <button class="action-btn btn-delete" onclick="deleteInvoice(${inv.id})" style="margin-top:6px">
+          <div class="invoice-amount ${amtClass}">SAR ${escapeHtml((inv.amount||0).toLocaleString())}</div>
+          ${status !== 'Paid' ? `<button class="pay-btn" onclick="markPaid(${Number(inv.id)})" style="margin-top:8px">Mark Paid</button>` : '<div style="font-size:11px;color:var(--success);margin-top:8px">✓ Paid</div>'}
+          <button class="action-btn btn-delete" onclick="deleteInvoice(${Number(inv.id)})" style="margin-top:6px">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
           </button>
         </div>
@@ -9586,7 +9607,7 @@ async function parseCampaignCsv(input) {
   const companyIdx = headers.findIndex(h => ['company','organization','business'].includes(h));
 
   if(emailIdx === -1) {
-    preview.innerHTML = '<div style="color:var(--danger);font-size:12px">No "email" column found. Headers detected: ' + headers.join(', ') + '</div>';
+    preview.innerHTML = '<div style="color:var(--danger);font-size:12px">No "email" column found. Headers detected: ' + escapeHtml(headers.join(', ')) + '</div>';
     return;
   }
 
@@ -9610,7 +9631,7 @@ async function parseCampaignCsv(input) {
     '<div style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);border-radius:8px;padding:10px;font-size:12px">' +
     '<div style="color:var(--success);font-weight:700;margin-bottom:4px">' + validCount + ' contacts loaded</div>' +
     (skipped > 0 ? '<div style="color:var(--warning)">' + skipped + ' rows skipped (invalid email)</div>' : '') +
-    '<div style="color:var(--text2);margin-top:6px">Preview: ' + _csvContacts.slice(0,3).map(c=>'<b>'+c.name+'</b> ('+c.email+')').join(', ') + (validCount>3?'...':'') + '</div>' +
+    '<div style="color:var(--text2);margin-top:6px">Preview: ' + _csvContacts.slice(0,3).map(c=>'<b>'+escapeHtml(c.name)+'</b> ('+escapeHtml(c.email)+')').join(', ') + (validCount>3?'...':'') + '</div>' +
     '</div>' +
     '<button onclick="importCsvToLeads()" class="btn btn-ghost" style="font-size:11px;margin-top:8px;padding:6px 12px">Add to CRM leads</button>';
 
@@ -9729,34 +9750,34 @@ function renderAIScore(lead, parsed) {
 
   document.getElementById('ai-modal-content').innerHTML = `
     <div style="text-align:center;margin-bottom:16px">
-      <div style="font-size:13px;color:var(--text2);margin-bottom:4px">${lead.name} — ${lead.company}</div>
-      <div class="ai-score-big" style="color:${color}">${score}</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:4px">${escapeHtml(lead.name)} — ${escapeHtml(lead.company)}</div>
+      <div class="ai-score-big" style="color:${color}">${escapeHtml(score)}</div>
       <div class="ai-score-label">${label}</div>
     </div>
 
-    <div class="ai-reason">${lead.ai_reason || data.summary || '—'}</div>
+    <div class="ai-reason">${escapeHtml(lead.ai_reason || data.summary || '—')}</div>
 
     ${data.strengths || data.risks ? `
     <div class="ai-factors">
       <div class="ai-factor">
         <div class="ai-factor-label">Strengths</div>
-        <div class="ai-factor-value ai-good" style="font-size:12px;font-weight:400">${data.strengths || '—'}</div>
+        <div class="ai-factor-value ai-good" style="font-size:12px;font-weight:400">${escapeHtml(data.strengths || '—')}</div>
       </div>
       <div class="ai-factor">
         <div class="ai-factor-label">Risks</div>
-        <div class="ai-factor-value ai-bad" style="font-size:12px;font-weight:400">${data.risks || '—'}</div>
+        <div class="ai-factor-value ai-bad" style="font-size:12px;font-weight:400">${escapeHtml(data.risks || '—')}</div>
       </div>
     </div>` : ''}
 
     ${data.next_action ? `
     <div class="ai-tip">
-      <strong>💡 Recommended next step:</strong> ${data.next_action}
-      ${data.urgency ? `<br><strong>⏰ Urgency:</strong> ${data.urgency}` : ''}
+      <strong>💡 Recommended next step:</strong> ${escapeHtml(data.next_action)}
+      ${data.urgency ? `<br><strong>⏰ Urgency:</strong> ${escapeHtml(data.urgency)}` : ''}
     </div>` : ''}
 
     <div style="display:flex;gap:10px;margin-top:16px">
       <button class="btn btn-ghost" style="flex:1" onclick="closeAIModal()">Close</button>
-      <button class="btn btn-primary" style="flex:1" onclick="rescoreLead(${lead.id})">🔄 Re-analyze</button>
+      <button class="btn btn-primary" style="flex:1" onclick="rescoreLead(${Number(lead.id)})">🔄 Re-analyze</button>
     </div>
   `;
 }
@@ -9922,7 +9943,7 @@ async function loadAllUsers() {
 
   } catch(e) {
     console.error(e);
-    list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--danger)">❌ Error: ' + e.message + '</div>';
+    list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--danger)">❌ Error: ' + escapeHtml(e.message) + '</div>';
   }
 }
 
@@ -9936,15 +9957,14 @@ function renderOtherUsersList(others) {
   container.innerHTML = others.map(u => {
     const initials = (u.name||'?').split(' ').map(n=>n[0]).join('').substring(0,2).toUpperCase();
     const hasOrgs = u.orgs.length > 0;
-    const safeName = (u.name||'').replace(/'/g,"\\'");
     return `<div style="display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid var(--border)">
-      <div style="width:36px;height:36px;border-radius:10px;flex-shrink:0;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--text2)">${initials}</div>
+      <div style="width:36px;height:36px;border-radius:10px;flex-shrink:0;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--text2)">${escapeHtml(initials)}</div>
       <div style="flex:1;min-width:0">
-        <div style="font-size:13px;font-weight:600;color:var(--text)">${u.name}</div>
-        <div style="font-size:11px;color:var(--text2);margin-top:2px">${u.email}</div>
-        <div style="font-size:11px;margin-top:2px;color:${hasOrgs?'var(--text2)':'#f59e0b'}">${hasOrgs ? '📁 ' + u.orgs.join(', ') : '⚠️ No workspace — unassigned'}</div>
+        <div style="font-size:13px;font-weight:600;color:var(--text)">${escapeHtml(u.name)}</div>
+        <div style="font-size:11px;color:var(--text2);margin-top:2px">${escapeHtml(u.email)}</div>
+        <div style="font-size:11px;margin-top:2px;color:${hasOrgs?'var(--text2)':'#f59e0b'}">${hasOrgs ? '📁 ' + escapeHtml(u.orgs.join(', ')) : '⚠️ No workspace — unassigned'}</div>
       </div>
-      <button onclick="addExistingUserToOrg('${u.user_id}','${safeName}')" style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);color:var(--accent);border-radius:8px;padding:6px 12px;font-size:11px;cursor:pointer;font-family:inherit;font-weight:600;white-space:nowrap">+ Add here</button>
+      <button onclick="addExistingUserToOrg(${jsArg(u.user_id)},${jsArg(u.name)})" style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);color:var(--accent);border-radius:8px;padding:6px 12px;font-size:11px;cursor:pointer;font-family:inherit;font-weight:600;white-space:nowrap">+ Add here</button>
     </div>`;
   }).join('');
 }
@@ -9998,32 +10018,32 @@ function renderUsersList(users) {
 
     return `<div style="display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--border);transition:background 0.15s" onmouseover="this.style.background='var(--bg3)'" onmouseout="this.style.background=''">
       <!-- Avatar -->
-      <div style="width:42px;height:42px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,var(--accent),#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff">${initials}</div>
+      <div style="width:42px;height:42px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,var(--accent),#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff">${escapeHtml(initials)}</div>
 
       <!-- Info -->
       <div style="flex:1;min-width:0">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <span style="font-size:14px;font-weight:700;color:var(--text)">${u.name}</span>
+          <span style="font-size:14px;font-weight:700;color:var(--text)">${escapeHtml(u.name)}</span>
           ${isMe ? '<span style="font-size:10px;background:rgba(59,130,246,0.15);color:var(--accent);padding:2px 8px;border-radius:20px;font-weight:600">YOU</span>' : ''}
           <span style="font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px;background:${ri.bg};color:${ri.color}">${ri.icon} ${ri.label}</span>
           <span style="font-size:11px;padding:2px 10px;border-radius:20px;background:${u.active?'rgba(16,185,129,0.12)':'rgba(239,68,68,0.1)'};color:${u.active?'var(--success)':'var(--danger)'}">${u.active?'● Active':'○ Inactive'}</span>
         </div>
-        <div style="font-size:12px;color:var(--text2);margin-top:3px">${u.email}</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:3px">${escapeHtml(u.email)}</div>
         <div style="font-size:11px;color:var(--text2);margin-top:2px">Joined: ${joined}</div>
       </div>
 
       <!-- Actions -->
       ${!isMe ? ('<div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">' +
-        '<select onchange="changeUserRole(\'' + u.id + '\',\'' + (u.user_id||u.id) + '\', this.value)" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:5px 8px;font-size:11px;cursor:pointer;font-family:inherit">' +
+        '<select onchange="changeUserRole(' + jsArg(u.id) + ',' + jsArg(u.user_id||u.id) + ', this.value)" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:5px 8px;font-size:11px;cursor:pointer;font-family:inherit">' +
           '<option value="admin" ' + (u.role==='admin'?'selected':'') + '>👑 Admin</option>' +
           '<option value="manager" ' + (u.role==='manager'?'selected':'') + '>🧑‍💼 Manager</option>' +
           '<option value="sales" ' + (u.role==='sales'?'selected':'') + '>🎯 Sales</option>' +
         '</select>' +
-        '<button onclick="removeUserAccess(\'' + u.id + '\',\'' + (u.user_id||u.id) + '\',\'' + u.name + '\')" ' +
+        '<button onclick="removeUserAccess(' + jsArg(u.id) + ',' + jsArg(u.user_id||u.id) + ',' + jsArg(u.name) + ')" ' +
           'style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.25);color:var(--danger);border-radius:8px;padding:5px 10px;font-size:11px;cursor:pointer;font-family:inherit;font-weight:600">' +
           '🗑️ Remove' +
         '</button>' +
-        '<button onclick="restoreUserAccess(\'' + u.id + '\',\'' + (u.user_id||u.id) + '\')" ' +
+        '<button onclick="restoreUserAccess(' + jsArg(u.id) + ',' + jsArg(u.user_id||u.id) + ')" ' +
           'style="display:' + (!u.active?'block':'none') + ';background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);color:var(--success);border-radius:8px;padding:5px 10px;font-size:11px;cursor:pointer;font-family:inherit;font-weight:600">' +
           '✅ Restore' +
         '</button>' +
@@ -10138,20 +10158,19 @@ async function loadTeam() {
       if(!validRoles.includes(role)) role = 'sales'; // normalize legacy values (e.g. 'member')
       const rc = roleColors[role];
       const isMe = currentUser && currentUser.id === m.user_id;
-      const safeName = (name||'').replace(/'/g, "\\'");
       const status = statusMap[m.user_id];
       const hasSignedIn = status && (status.confirmed_at || status.last_sign_in_at);
       const statusBadge = hasSignedIn
         ? '<span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(16,185,129,0.15);color:var(--success)">✅ Active</span>'
         : '<span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(245,158,11,0.15);color:#f59e0b">⏳ Pending invite</span>';
       return `<div class="team-card" style="display:flex;align-items:center;gap:14px;padding:16px;background:var(--bg3);border:1px solid var(--border);border-radius:14px;margin-bottom:10px">
-        <div style="width:46px;height:46px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,var(--accent),var(--accent3));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff">${initials}</div>
+        <div style="width:46px;height:46px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,var(--accent),var(--accent3));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff">${escapeHtml(initials)}</div>
         <div style="flex:1;min-width:0">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <div style="font-size:14px;font-weight:700;color:var(--text)">${name}</div>
+            <div style="font-size:14px;font-weight:700;color:var(--text)">${escapeHtml(name)}</div>
             ${isMe ? '<span style="font-size:10px;background:rgba(59,130,246,0.15);color:var(--accent);padding:2px 8px;border-radius:20px;font-weight:600">YOU</span>' : ''}
           </div>
-          <div style="font-size:11px;color:var(--text2);margin-top:2px">${email}</div>
+          <div style="font-size:11px;color:var(--text2);margin-top:2px">${escapeHtml(email)}</div>
           <div style="margin-top:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap">
             <span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:${rc.bg};color:${rc.color}">${rc.icon} ${role.toUpperCase()}</span>
             ${statusBadge}
@@ -10159,16 +10178,16 @@ async function loadTeam() {
         </div>
           <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
           ${(!isMe && isSuperAdmin) ?
-          '<select onchange="changeTeamMemberRole(\'' + m.user_id + '\', this.value)" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:5px 8px;font-size:11px;cursor:pointer;font-family:inherit">' +
+          '<select onchange="changeTeamMemberRole(' + jsArg(m.user_id) + ', this.value)" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:5px 8px;font-size:11px;cursor:pointer;font-family:inherit">' +
           '<option value=\"admin\" ' + (role==='admin'?'selected':'') + '>👑 Admin</option>' +
           '<option value=\"manager\" ' + (role==='manager'?'selected':'') + '>🧑‍💼 Manager</option>' +
           '<option value=\"sales\" ' + (role==='sales'?'selected':'') + '>🎯 Sales</option>' +
           '</select>' +
-          '<button onclick="removeTeamMember(\'' + m.user_id + '\',\'' + safeName + '\')" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:var(--danger);border-radius:8px;padding:5px 8px;font-size:11px;cursor:pointer;font-family:inherit">🚫 Remove</button>'
+          '<button onclick="removeTeamMember(' + jsArg(m.user_id) + ',' + jsArg(name) + ')" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:var(--danger);border-radius:8px;padding:5px 8px;font-size:11px;cursor:pointer;font-family:inherit">🚫 Remove</button>'
           : '<div style="font-size:11px;color:var(--text2);padding:4px">' + (isMe ? 'Your account' : '') + '</div>'}
         </div>
       </div>`; }).join('');
-  } catch(e) { hideLoader(); console.error('loadTeam error:', e); list.innerHTML = '<div style="color:var(--danger);padding:20px">Error: ' + e.message + '</div>'; }
+  } catch(e) { hideLoader(); console.error('loadTeam error:', e); list.innerHTML = '<div style="color:var(--danger);padding:20px">Error: ' + escapeHtml(e.message) + '</div>'; }
 }
 
 async function removeTeamMember(userId, name) {
@@ -10323,24 +10342,24 @@ async function loadAllLeads() {
     }
     tbody.innerHTML = allLeads.map(l => `
       <tr>
-        <td><div style="font-weight:600">${l.name||'—'}</div></td>
-        <td><div style="color:var(--text2)">${l.company||'—'}</div></td>
-        <td><div style="color:var(--text2);font-size:12px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${l.title||''}">${l.title||'—'}</div></td>
-        <td><span class="source-tag">${l.source||'—'}</span></td>
-        <td><select class="status-select ${statusClass[l.status]||'pill-new'}" onchange="quickStatus(${l.id},this.value,this)">
+        <td><div style="font-weight:600">${escapeHtml(l.name||'—')}</div></td>
+        <td><div style="color:var(--text2)">${escapeHtml(l.company||'—')}</div></td>
+        <td><div style="color:var(--text2);font-size:12px;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${escapeHtml(l.title||'')}">${escapeHtml(l.title||'—')}</div></td>
+        <td><span class="source-tag">${escapeHtml(l.source||'—')}</span></td>
+        <td><select class="status-select ${statusClass[l.status]||'pill-new'}" onchange="quickStatus(${Number(l.id)},this.value,this)">
           ${LEAD_STATUSES.map(s=>`<option value="${s}" data-en="${s}" data-ar="${nxStatusAr(s)}" ${((l.status||'New')===s)?'selected':''}>${(typeof currentLang !== 'undefined' && currentLang === 'ar') ? nxStatusAr(s) : s}</option>`).join('')}
         </select></td>
-        <td><span style="font-weight:600;color:var(--success)">${fmtLeadValue(l.value)}</span></td>
+        <td><span style="font-weight:600;color:var(--success)">${escapeHtml(fmtLeadValue(l.value))}</span></td>
         <td>
-          <select class="select-input" onchange="reassignLead(${l.id}, this.value)">
+          <select class="select-input" onchange="reassignLead(${Number(l.id)}, this.value)">
             ${['Tariq Hassan','Nora Al-Qahtani','Khalid Al-Dosari','Sara Al-Mutairi'].map(name =>
               `<option ${l.assigned===name?'selected':''}>${name}</option>`
             ).join('')}
           </select>
         </td>
-        <td><div style="color:var(--text2);font-size:11px">${l.user_id ? l.user_id.substring(0,8)+'...' : 'unknown'}</div></td>
+        <td><div style="color:var(--text2);font-size:11px">${escapeHtml(l.user_id ? l.user_id.substring(0,8)+'...' : 'unknown')}</div></td>
         <td>
-          <button class="action-btn btn-delete" onclick="adminDeleteLead(${l.id})" title="Delete">🗑️</button>
+          <button class="action-btn btn-delete" onclick="adminDeleteLead(${Number(l.id)})" title="Delete">🗑️</button>
         </td>
       </tr>
     `).join('');
@@ -10387,8 +10406,8 @@ async function loadAuditLog() {
         <div style="width:28px;text-align:center;font-size:14px">${actionIcon[e.action]||'•'}</div>
         <div style="flex:1;min-width:0">
           <div style="font-size:13px;color:var(--text)">
-            <b>${e.actor_email || 'System'}</b> ${e.action} ${tableLabel[e.table_name] || e.table_name}
-            ${e.summary ? ' — ' + e.summary : ''}
+            <b>${escapeHtml(e.actor_email || 'System')}</b> ${escapeHtml(e.action)} ${escapeHtml(tableLabel[e.table_name] || e.table_name)}
+            ${e.summary ? ' — ' + escapeHtml(e.summary) : ''}
           </div>
           <div style="font-size:11px;color:var(--text2);margin-top:2px">${new Date(e.created_at).toLocaleString()}</div>
         </div>
@@ -10531,7 +10550,7 @@ async function loadPerformance() {
         <div class="perf-row">
           <div class="perf-rank ${i===0 ? 'gold' : ''}">${i+1}</div>
           <div class="perf-bar-wrap">
-            <div class="perf-name">${name}</div>
+            <div class="perf-name">${escapeHtml(name)}</div>
             <div class="perf-bar"><div class="perf-fill" style="width:${Math.round(stats.value/maxVal*100)}%"></div></div>
           </div>
           <div class="perf-val">SAR ${stats.value.toLocaleString()}</div>
@@ -10630,11 +10649,11 @@ function renderActivityFeed() {
   el.innerHTML = recent.map(l => {
     const srcNorm = l.source ? normalizeSrcName(l.source) : '';
     const _fAr = (typeof currentLang !== 'undefined' && currentLang === 'ar');
-    const src = srcNorm ? (_fAr ? ' عبر <b>' : ' via <b>') + srcNorm + '</b>' : '';
+    const src = srcNorm ? (_fAr ? ' عبر <b>' : ' via <b>') + escapeHtml(srcNorm) + '</b>' : '';
     const icon = getSourceIcon(l.source);
     return `<div class="activity-item">
       <div style="width:36px;height:36px;border-radius:50%;background:${icon.bg};display:flex;align-items:center;justify-content:center;flex-shrink:0">${icon.svg}</div>
-      <div><div class="activity-text">${_fAr ? 'عميل جديد:' : 'New lead:'} <b>${l.name||'Unknown'}</b>${src}</div><div class="activity-time">${(() => { let d=null; if(l.date&&l.date!=='Invalid Date'){const p=new Date(l.date.includes('T')?l.date:l.date+'T00:00:00');if(!isNaN(p))d=p;} if(!d&&l.created_at){const p=new Date(l.created_at);if(!isNaN(p))d=p;} return d?d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'Recently'; })()} · ${l.status||'New'}</div></div>
+      <div><div class="activity-text">${_fAr ? 'عميل جديد:' : 'New lead:'} <b>${escapeHtml(l.name||'Unknown')}</b>${src}</div><div class="activity-time">${(() => { let d=null; if(l.date&&l.date!=='Invalid Date'){const p=new Date(l.date.includes('T')?l.date:l.date+'T00:00:00');if(!isNaN(p))d=p;} if(!d&&l.created_at){const p=new Date(l.created_at);if(!isNaN(p))d=p;} return d?d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'Recently'; })()} · ${escapeHtml(l.status||'New')}</div></div>
     </div>`;
   }).join('');
 }
@@ -10661,7 +10680,7 @@ function renderDashTeamPerf() {
   if(!sorted.length) { el.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text2);font-size:13px">No data yet</div>'; return; }
   const max = sorted[0][1] || 1;
   el.innerHTML = sorted.map(([name,val],i) =>
-    '<div style="margin-top:' + (i?'14':'8') + 'px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px">' + name + '</span><span style="font-size:12.5px;color:var(--text);font-weight:600">SAR ' + val.toLocaleString() + '</span></div><div class="progress-bar"><div class="progress-fill" style="width:' + Math.round(val/max*100) + '%"></div></div></div>'
+    '<div style="margin-top:' + (i?'14':'8') + 'px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px">' + escapeHtml(name) + '</span><span style="font-size:12.5px;color:var(--text);font-weight:600">SAR ' + val.toLocaleString() + '</span></div><div class="progress-bar"><div class="progress-fill" style="width:' + Math.round(val/max*100) + '%"></div></div></div>'
   ).join('');
 }
 
@@ -10700,7 +10719,7 @@ function renderPipeline() {
           '<span class="deal-avatar' + (who ? '' : ' none') + '">' + esc(who ? who[0].toUpperCase() : '–') + '</span>' +
           (who ? '<span class="who">' + esc(who) + '</span>' : '<span class="who" data-en="Unassigned" data-ar="غير مسند">' + (ar ? 'غير مسند' : 'Unassigned') + '</span>') +
           (val > 0 ? '<span class="deal-value">SAR ' + val.toLocaleString() + '</span>' : '') +
-          '<select class="nx-deal-move" aria-label="' + (ar ? 'نقل إلى' : 'Move to') + '" onclick="event.stopPropagation()" onchange="event.stopPropagation(); if(this.value) quickStatus(' + l.id + ', this.value)">' +
+          '<select class="nx-deal-move" aria-label="' + (ar ? 'نقل إلى' : 'Move to') + '" onclick="event.stopPropagation()" onchange="event.stopPropagation(); if(this.value) quickStatus(' + Number(l.id) + ', this.value)">' +
             '<option value="" data-en="Move to…" data-ar="نقل إلى…">' + (ar ? 'نقل إلى…' : 'Move to…') + '</option>' + moves + '</select>' +
         '</div></div>';
     }).join('') + (items.length > limit
@@ -10782,7 +10801,7 @@ function renderAnalytics() {
   if(el('an-sources')) el('an-sources').innerHTML = srcSorted.map(([src, cnt]) => {
     const pct = Math.round(cnt/total*100);
     const color = srcColors[src] || '#3b82f6';
-    return '<div class="analytics-bar-row"><div class="analytics-label">' + src + '</div>' +
+    return '<div class="analytics-bar-row"><div class="analytics-label">' + escapeHtml(src) + '</div>' +
       '<div class="analytics-bar-wrap"><div class="analytics-bar-fill" style="width:' + Math.max(2, pct) + '%;background:' + color + '"></div></div>' +
       '<div class="analytics-value">' + pct + '%</div></div>';
   }).join('');
@@ -10796,7 +10815,7 @@ function renderAnalytics() {
   if(el('an-statuses')) el('an-statuses').innerHTML = statSorted.map(([stat, cnt]) => {
     const pct = Math.round(cnt/total*100);
     const color = statColors[stat] || '#3b82f6';
-    return '<div class="analytics-bar-row"><div class="analytics-label">' + stat + '</div>' +
+    return '<div class="analytics-bar-row"><div class="analytics-label">' + escapeHtml(stat) + '</div>' +
       '<div class="analytics-bar-wrap"><div class="analytics-bar-fill" style="width:' + Math.max(2, pct) + '%;background:' + color + '"></div></div>' +
       '<div class="analytics-value">' + pct + '%</div></div>';
   }).join('');
@@ -10818,7 +10837,7 @@ async function populateAssignDropdown() {
     if(r.ok && data && data.length > 0) {
       sel.innerHTML = '<option value="">— Assign To —</option>' + data.map(m => {
         const n = m.full_name || m.email;
-        return '<option value="' + n + '">' + n + '</option>';
+        return '<option value="' + escapeHtml(n) + '">' + escapeHtml(n) + '</option>';
       }).join('');
     } else {
       sel.innerHTML = '<option value="">— No team members yet —</option>';
@@ -10893,7 +10912,7 @@ function renderDonut(data) {
     const normalized = normalizeSrcName(src);
     const color = srcColors[normalized] || srcColors[src] || fallbackColors[i % fallbackColors.length];
     const pct = Math.round(cnt/total*100);
-    return '<div class="legend-item"><div class="legend-dot" style="background:' + color + '"></div><span style="color:var(--text);font-size:13px;font-weight:500">' + normalized + ' — ' + pct + '%</span></div>';
+    return '<div class="legend-item"><div class="legend-dot" style="background:' + color + '"></div><span style="color:var(--text);font-size:13px;font-weight:500">' + escapeHtml(normalized) + ' — ' + pct + '%</span></div>';
   }).join('');
 }
 
@@ -11578,7 +11597,7 @@ async function generatePDFReport(btn) {
     const color = sourceColors[src] || '#3b82f6';
     return `
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
-        <div style="width:110px;font-size:12px;color:#444;font-weight:600">${src}</div>
+        <div style="width:110px;font-size:12px;color:#444;font-weight:600">${escapeHtml(src)}</div>
         <div style="flex:1;height:10px;background:#f0f0f0;border-radius:10px;overflow:hidden">
           <div style="width:${pct}%;height:100%;background:${color};border-radius:10px"></div>
         </div>
@@ -11589,12 +11608,12 @@ async function generatePDFReport(btn) {
   const top5Rows = top5.map((l,i) => `
     <tr style="border-bottom:1px solid #f0f0f0">
       <td style="padding:10px 8px;font-size:12px;color:#444">${i+1}</td>
-      <td style="padding:10px 8px;font-size:13px;font-weight:600;color:#222">${l.name || '—'}</td>
-      <td style="padding:10px 8px;font-size:12px;color:#555">${l.phone || '—'}</td>
-      <td style="padding:10px 8px;font-size:12px;color:#555">${l.source || '—'}</td>
+      <td style="padding:10px 8px;font-size:13px;font-weight:600;color:#222">${escapeHtml(l.name || '—')}</td>
+      <td style="padding:10px 8px;font-size:12px;color:#555">${escapeHtml(l.phone || '—')}</td>
+      <td style="padding:10px 8px;font-size:12px;color:#555">${escapeHtml(l.source || '—')}</td>
       <td style="padding:10px 8px">
         ${(() => { const c = {New:['#fef9c3','#854d0e'],'In Progress':['#dbeafe','#2563eb'],Qualified:['#ccfbf1','#0d9488'],Unqualified:['#f1f5f9','#64748b'],Converted:['#dcfce7','#16a34a']}[l.status] || ['#fef9c3','#854d0e'];
-          return `<span style="background:${c[0]};color:${c[1]};padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">${l.status || 'New'}</span>`; })()}
+          return `<span style="background:${c[0]};color:${c[1]};padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">${escapeHtml(l.status || 'New')}</span>`; })()}
       </td>
       <td style="padding:10px 8px;font-size:12px;font-weight:700;color:#222">${leadValue(l.value) ? 'SAR ' + leadValue(l.value).toLocaleString() : '—'}</td>
     </tr>`).join('');
@@ -11604,7 +11623,7 @@ async function generatePDFReport(btn) {
     const pct = callStats.total > 0 ? Math.round((count/callStats.total)*100) : 0;
     return `
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
-        <div style="flex:1;font-size:12px;color:#444;font-weight:600">${intentLabels[intent] || intent}</div>
+        <div style="flex:1;font-size:12px;color:#444;font-weight:600">${escapeHtml(intentLabels[intent] || intent)}</div>
         <div style="font-size:13px;font-weight:800;color:#222">${count}</div>
         <div style="font-size:11px;color:#94a3b8">${pct}%</div>
       </div>`;
@@ -11633,7 +11652,7 @@ async function generatePDFReport(btn) {
   <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:24px;border-bottom:3px solid #3b82f6;margin-bottom:32px">
     <div>
       <div style="font-size:11px;font-weight:600;color:#3b82f6;text-transform:uppercase;letter-spacing:2px;margin-bottom:6px">Monthly Performance Report</div>
-      <div style="font-size:28px;font-weight:900;color:#0f172a">${orgName}</div>
+      <div style="font-size:28px;font-weight:900;color:#0f172a">${escapeHtml(orgName)}</div>
       <div style="font-size:14px;color:#64748b;margin-top:4px">${monthName} &nbsp;·&nbsp; ${monthAr}</div>
     </div>
     <div style="text-align:right">
@@ -11734,14 +11753,14 @@ async function generatePDFReport(btn) {
     <div style="font-size:22px">💡</div>
     <div>
       <div style="font-size:12px;font-weight:700;color:#3b82f6;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px">AI Insight</div>
-      <div style="font-size:14px;color:#334155;line-height:1.6">${insight}</div>
+      <div style="font-size:14px;color:#334155;line-height:1.6">${escapeHtml(insight)}</div>
     </div>
   </div>` : ''}
 
   <!-- FOOTER -->
   <div style="border-top:1px solid #e2e8f0;padding-top:16px;display:flex;align-items:center;justify-content:space-between">
     <div style="font-size:11px;color:#94a3b8">This report was auto-generated by NexCRM · Confidential</div>
-    <div style="font-size:11px;color:#94a3b8">${orgName} · ${now.toLocaleDateString('en-GB')}</div>
+    <div style="font-size:11px;color:#94a3b8">${escapeHtml(orgName)} · ${now.toLocaleDateString('en-GB')}</div>
   </div>
 
 </div>
@@ -11876,7 +11895,7 @@ function loadBrandingPanel() {
   if(!sel) return;
   sel.innerHTML = '<option value="">— Choose a client —</option>';
   userOrgs.forEach(o => {
-    sel.innerHTML += `<option value="${o.id}">${o.name}</option>`;
+    sel.innerHTML += `<option value="${escapeHtml(o.id)}">${escapeHtml(o.name)}</option>`;
   });
   // Render saved brandings list
   renderBrandingList();
@@ -11924,9 +11943,9 @@ function updatePreview(b) {
   const color = b.color || '#3b82f6';
   const label = b.initial || (b.name ? b.name.charAt(0).toUpperCase() : 'N');
   if(b.logo) {
-    icon.innerHTML = `<img src="${b.logo}" style="width:100%;height:100%;object-fit:contain;border-radius:8px" onerror="this.style.display='none'"/>`;
+    icon.innerHTML = `<img src="${escapeHtml(safeUrl(b.logo))}" style="width:100%;height:100%;object-fit:contain;border-radius:8px" onerror="this.style.display='none'"/>`;
   } else {
-    icon.innerHTML = label;
+    icon.innerHTML = escapeHtml(label);
   }
   icon.style.background = `linear-gradient(135deg, ${color}, ${color}cc)`;
   name.textContent = b.name || 'NexCRM';
@@ -11964,9 +11983,9 @@ function applyBranding(b) {
   const logoSpan = document.querySelector('.logo span');
   if(logoIcon) {
     if(b.logo) {
-      logoIcon.innerHTML = `<img src="${b.logo}" style="width:100%;height:100%;object-fit:contain;border-radius:8px"/>`;
+      logoIcon.innerHTML = `<img src="${escapeHtml(safeUrl(b.logo))}" style="width:100%;height:100%;object-fit:contain;border-radius:8px"/>`;
     } else {
-      logoIcon.innerHTML = b.initial || (b.name ? b.name.charAt(0).toUpperCase() : 'N');
+      logoIcon.innerHTML = escapeHtml(b.initial || (b.name ? b.name.charAt(0).toUpperCase() : 'N'));
     }
     logoIcon.style.background = `linear-gradient(135deg, ${color}, ${color}99)`;
   }
@@ -11977,7 +11996,7 @@ function applyBranding(b) {
   if(mobileBrandName && b.name) mobileBrandName.textContent = b.name;
   if(mobileLogoIcon) {
     if(b.logo) {
-      mobileLogoIcon.innerHTML = `<img src="${b.logo}" style="width:100%;height:100%;object-fit:contain;border-radius:6px"/>`;
+      mobileLogoIcon.innerHTML = `<img src="${escapeHtml(safeUrl(b.logo))}" style="width:100%;height:100%;object-fit:contain;border-radius:6px"/>`;
     } else {
       mobileLogoIcon.textContent = b.initial || (b.name ? b.name.charAt(0).toUpperCase() : 'N');
     }
@@ -12008,16 +12027,16 @@ function renderBrandingList() {
     const hasBranding = b.name || b.color;
     return `
       <div style="display:flex;align-items:center;gap:14px;padding:12px 16px;background:var(--bg3);border-radius:10px;border:1px solid ${hasBranding ? 'rgba(99,102,241,0.3)' : 'var(--border)'}">
-        <div style="width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,${b.color||'#3b82f6'},${b.color||'#3b82f6'}99);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff;flex-shrink:0">
-          ${b.logo ? `<img src="${b.logo}" style="width:100%;height:100%;object-fit:contain;border-radius:7px"/>` : (b.initial || o.name.charAt(0).toUpperCase())}
+        <div style="width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,${escapeHtml(b.color||'#3b82f6')},${escapeHtml(b.color||'#3b82f6')}99);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff;flex-shrink:0">
+          ${b.logo ? `<img src="${escapeHtml(safeUrl(b.logo))}" style="width:100%;height:100%;object-fit:contain;border-radius:7px"/>` : escapeHtml(b.initial || o.name.charAt(0).toUpperCase())}
         </div>
         <div style="flex:1">
-          <div style="font-size:13px;font-weight:700;color:var(--text)">${b.name || o.name}</div>
+          <div style="font-size:13px;font-weight:700;color:var(--text)">${escapeHtml(b.name || o.name)}</div>
           <div style="font-size:11px;color:var(--text2)">${hasBranding ? '✅ Custom branding set' : 'No branding set — using default'}</div>
         </div>
         <div style="display:flex;gap:6px">
-          <button onclick="document.getElementById('branding-org-select').value='${o.id}';loadOrgBranding('${o.id}')" style="background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:5px 12px;color:var(--text2);font-size:12px;cursor:pointer">Edit</button>
-          ${hasBranding ? `<button onclick="applyBranding(${JSON.stringify(b).replace(/"/g,"'")})" style="background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.3);border-radius:7px;padding:5px 12px;color:#818cf8;font-size:12px;cursor:pointer">Apply</button>` : ''}
+          <button onclick="document.getElementById('branding-org-select').value=${jsArg(o.id)};loadOrgBranding(${jsArg(o.id)})" style="background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:5px 12px;color:var(--text2);font-size:12px;cursor:pointer">Edit</button>
+          ${hasBranding ? `<button onclick="applyBranding(${escapeHtml(JSON.stringify(b))})" style="background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.3);border-radius:7px;padding:5px 12px;color:#818cf8;font-size:12px;cursor:pointer">Apply</button>` : ''}
         </div>
       </div>`;
   });
@@ -12075,7 +12094,7 @@ function previewSMS() {
   if(!body) { showToast('Write your SMS message first'); return; }
   var preview = body.replace(/{name}/g, 'عبدالرحمن');
   document.getElementById('preview-modal-title').textContent = 'SMS Preview';
-  document.getElementById('preview-content').innerHTML = '<div style="font-size:14px;line-height:1.8;white-space:pre-wrap;color:var(--text)">' + preview + '</div>';
+  document.getElementById('preview-content').innerHTML = '<div style="font-size:14px;line-height:1.8;white-space:pre-wrap;color:var(--text)">' + escapeHtml(preview) + '</div>';
   var sendBtn = document.getElementById('preview-send-btn');
   if(sendBtn) {
     sendBtn.onclick = function() { closePreview(); sendSMSCampaign(true); };
@@ -12096,7 +12115,7 @@ function previewWA() {
   if(!body) { showToast('Write your WhatsApp message first'); return; }
   var preview = body.replace(/{name}/g, 'عبدالرحمن');
   document.getElementById('preview-modal-title').textContent = 'WhatsApp Preview';
-  document.getElementById('preview-content').innerHTML = '<div style="background:#dcf8c6;color:#111;border-radius:10px;padding:12px;font-size:14px;line-height:1.8;white-space:pre-wrap;max-width:80%;margin-left:auto">' + preview + '</div>';
+  document.getElementById('preview-content').innerHTML = '<div style="background:#dcf8c6;color:#111;border-radius:10px;padding:12px;font-size:14px;line-height:1.8;white-space:pre-wrap;max-width:80%;margin-left:auto">' + escapeHtml(preview) + '</div>';
   var sendBtn = document.getElementById('preview-send-btn');
   if(sendBtn) sendBtn.onclick = function() { closePreview(); sendWACampaign(true); };
   document.getElementById('preview-modal').classList.add('open');
@@ -12118,11 +12137,11 @@ function previewCampaign() {
   document.getElementById('preview-modal-title').textContent = 'Email Preview';
   document.getElementById('preview-content').innerHTML =
     '<div style="font-size:12px;color:var(--text2);margin-bottom:12px">' +
-    '<b>From:</b> ' + senderName + ' &lt;campaigns@nexcrm.sa&gt;<br>' +
-    '<b>Subject:</b> ' + (subject || '(no subject)') + '<br>' +
-    '<b>To:</b> ' + filterLabel +
+    '<b>From:</b> ' + escapeHtml(senderName) + ' &lt;campaigns@nexcrm.sa&gt;<br>' +
+    '<b>Subject:</b> ' + escapeHtml(subject || '(no subject)') + '<br>' +
+    '<b>To:</b> ' + escapeHtml(filterLabel) +
     '</div>' +
-    '<div style="font-size:14px;line-height:1.8;white-space:pre-wrap;color:var(--text)">' + preview + '</div>';
+    '<div style="font-size:14px;line-height:1.8;white-space:pre-wrap;color:var(--text)">' + escapeHtml(preview) + '</div>';
   var sendBtn = document.getElementById('preview-send-btn');
   if(sendBtn) sendBtn.onclick = function() { closePreview(); sendCampaign(true); };
   document.getElementById('preview-modal').classList.add('open');
@@ -12311,9 +12330,9 @@ function generatePromptOptions(idea, duration) {
 
   var html = '';
   prompts.forEach(function(p, i) {
-    html += '<div class="vm-prompt-card" onclick="selectPrompt(this,' + i + ')" data-prompt="' + p.text.replace(/"/g, '&quot;') + '">' +
+    html += '<div class="vm-prompt-card" onclick="selectPrompt(this,' + i + ')" data-prompt="' + escapeHtml(p.text) + '">' +
       '<div class="vm-prompt-label">' + p.label + '</div>' +
-      p.text +
+      escapeHtml(p.text) +
       '</div>';
   });
   list.innerHTML = html;
@@ -12437,15 +12456,15 @@ async function startVideoGeneration() {
     // complete file in both cases.
     if(resultDiv) resultDiv.innerHTML =
       '<div style="font-size:12px;font-weight:700;color:#8b5cf6;margin-bottom:8px">✅ VIDEO READY ' + (finalHasAudio ? '🔊 Synced Voice' : '(silent)') + '</div>' +
-      '<video src="' + finalVideoUrl + '" controls playsinline style="width:100%;max-width:280px;border-radius:12px;display:block;margin:0 auto 12px"></video>' +
-      (finalHasAudio ? '<div style="font-size:10px;color:var(--text2);text-align:center;margin:6px 0">🎙️ ' + (voiceName || 'Arabic voice') + ' — lips synced to audio</div>' : '<div style="font-size:10px;color:var(--text2);text-align:center;margin:6px 0">No narration was generated for this clip</div>') +
+      '<video src="' + escapeHtml(safeUrl(finalVideoUrl)) + '" controls playsinline style="width:100%;max-width:280px;border-radius:12px;display:block;margin:0 auto 12px"></video>' +
+      (finalHasAudio ? '<div style="font-size:10px;color:var(--text2);text-align:center;margin:6px 0">🎙️ ' + escapeHtml(voiceName || 'Arabic voice') + ' — lips synced to audio</div>' : '<div style="font-size:10px;color:var(--text2);text-align:center;margin:6px 0">No narration was generated for this clip</div>') +
       '<div style="text-align:center;margin-top:8px">' +
-        '<a href="' + finalVideoUrl + '" download target="_blank" style="background:linear-gradient(135deg,#8b5cf6,#3b82f6);color:#fff;padding:8px 20px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;display:inline-block">⬇ Download Video</a>' +
+        '<a href="' + escapeHtml(safeUrl(finalVideoUrl)) + '" download target="_blank" style="background:linear-gradient(135deg,#8b5cf6,#3b82f6);color:#fff;padding:8px 20px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;display:inline-block">⬇ Download Video</a>' +
       '</div>';
     showToast('🎬 Video ' + (finalHasAudio ? '+ synced voice' : '') + ' ready!');
 
   } catch(e) {
-    if(resultDiv) resultDiv.innerHTML = '<div style="color:var(--danger);font-size:12px;padding:10px">Error: ' + e.message + '</div>';
+    if(resultDiv) resultDiv.innerHTML = '<div style="color:var(--danger);font-size:12px;padding:10px">Error: ' + escapeHtml(e.message) + '</div>';
     showToast('Video failed: ' + e.message);
   } finally {
     if(btn) {
@@ -12619,34 +12638,34 @@ function renderCampaignIdeas(ideas, brand, lang) {
       '<div style="background:' + color + '18;border-bottom:1px solid ' + color + '22;padding:14px 18px;display:flex;align-items:center;justify-content:space-between">' +
         '<div style="display:flex;align-items:center;gap:10px">' +
           '<div style="width:28px;height:28px;background:' + color + ';border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12px">' + (i+1) + '</div>' +
-          '<div style="font-weight:700;font-size:14px;color:var(--text)">' + idea.name + '</div>' +
+          '<div style="font-weight:700;font-size:14px;color:var(--text)">' + escapeHtml(idea.name) + '</div>' +
         '</div>' +
         '<button onclick="this.closest(\'div\').nextElementSibling.style.display=this.closest(\'div\').nextElementSibling.style.display===\'none\'?\'flex\':\'none\'" style="background:none;border:none;color:var(--text2);cursor:pointer;font-size:16px;font-family:inherit">▾</button>' +
       '</div>' +
       '<div style="padding:16px 18px;display:flex;flex-direction:column;gap:12px">' +
         '<div style="background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.2);border-radius:10px;padding:12px">' +
           '<div style="font-size:10px;font-weight:700;color:#f59e0b;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px">HOOK — First 3 Seconds</div>' +
-          '<div style="font-size:14px;font-weight:600;color:var(--text)">' + idea.hook + '</div>' +
+          '<div style="font-size:14px;font-weight:600;color:var(--text)">' + escapeHtml(idea.hook) + '</div>' +
         '</div>' +
         '<div style="background:rgba(59,130,246,0.06);border:1px solid rgba(59,130,246,0.15);border-radius:10px;padding:12px">' +
           '<div style="font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">' +
             '<span>REEL SCRIPT</span>' +
             '<button onclick="navigator.clipboard.writeText(this.closest(\'div\').nextElementSibling.textContent).then(()=>{this.textContent=\'Copied!\';setTimeout(()=>this.textContent=\'Copy\',2000)})" style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);color:var(--accent);padding:3px 8px;border-radius:6px;font-size:10px;font-weight:600;cursor:pointer;font-family:inherit">Copy</button>' +
           '</div>' +
-          '<div style="font-size:13px;color:var(--text2);line-height:1.8;white-space:pre-line">' + idea.script + '</div>' +
+          '<div style="font-size:13px;color:var(--text2);line-height:1.8;white-space:pre-line">' + escapeHtml(idea.script) + '</div>' +
         '</div>' +
         '<div style="background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.15);border-radius:10px;padding:12px">' +
           '<div style="font-size:10px;font-weight:700;color:var(--success);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">' +
             '<span>READY-TO-POST CAPTION</span>' +
             '<button onclick="navigator.clipboard.writeText(this.closest(\'div\').nextElementSibling.textContent).then(()=>{this.textContent=\'Copied!\';setTimeout(()=>this.textContent=\'Copy\',2000)})" style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);color:var(--success);padding:3px 8px;border-radius:6px;font-size:10px;font-weight:600;cursor:pointer;font-family:inherit">Copy</button>' +
           '</div>' +
-          '<div style="font-size:13px;color:var(--text2);line-height:1.8;white-space:pre-line">' + idea.caption + '</div>' +
+          '<div style="font-size:13px;color:var(--text2);line-height:1.8;white-space:pre-line">' + escapeHtml(idea.caption) + '</div>' +
         '</div>' +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">' +
-          '<div style="font-size:12px;color:var(--text2)"><strong style="color:var(--text)">CTA:</strong> ' + idea.cta + '</div>' +
+          '<div style="font-size:12px;color:var(--text2)"><strong style="color:var(--text)">CTA:</strong> ' + escapeHtml(idea.cta) + '</div>' +
           '<div style="display:flex;gap:8px">' +
-            '<button onclick="useCampaignIdea(\'email\',\'' + idea.name.replace(/'/g,"\\'") + '\',\'' + idea.caption.replace(/'/g,"\\'").replace(/\n/g,' ') + '\')" style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.25);color:var(--accent);padding:6px 12px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">Use for Email</button>' +
-            '<button onclick="useCampaignIdea(\'sms\',\'' + idea.name.replace(/'/g,"\\'") + '\',\'' + idea.cta.replace(/'/g,"\\'") + '\')" style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);color:var(--success);padding:6px 12px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">Use for SMS</button>' +
+            '<button onclick="useCampaignIdea(\'email\',' + jsArg(idea.name) + ',' + jsArg(idea.caption.replace(/\n/g,' ')) + ')" style="background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.25);color:var(--accent);padding:6px 12px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">Use for Email</button>' +
+            '<button onclick="useCampaignIdea(\'sms\',' + jsArg(idea.name) + ',' + jsArg(idea.cta) + ')" style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);color:var(--success);padding:6px 12px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit">Use for SMS</button>' +
             '<button onclick="generateVideoFromIdea(' + i + ')" style="background:linear-gradient(135deg,#8b5cf6,#3b82f6);color:#fff;border:none;padding:6px 12px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg> Generate Video</button>' +
           '</div>' +
         '</div>' +
@@ -12677,17 +12696,7 @@ function useCampaignIdea(channel, name, body) {
 // SECURITY LAYER — NexCRM
 // ═══════════════════════════════════════════════════════
 
-// ── 1. HTML escape — prevents XSS ──
-function escapeHtml(str) {
-  if(str === null || str === undefined) return '';
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;')
-    .replace(/\//g, '&#x2F;');
-}
+// ── 1. HTML escape — escapeHtml / jsArg / safeUrl are defined at the top of the first main script ──
 
 // ── 2. Sanitize user input before saving ──
 function sanitizeInput(str, maxLength = 500) {
@@ -12897,38 +12906,38 @@ function renderMarketReport(r, brand) {
   result.innerHTML = `
     <div style="height:1px;background:var(--border);margin-bottom:20px"></div>
     <div style="display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--bg3);border-radius:16px;padding:20px;margin-bottom:16px">
-      <div style="text-align:center;min-width:80px"><div style="font-size:52px;font-weight:900;font-family:'IBM Plex Sans',sans-serif;color:${scoreColor};line-height:1">${r.market_position.score}<span style="font-size:22px;color:var(--text2)">/10</span></div><div style="font-size:11px;font-weight:700;color:${scoreColor};margin-top:4px;text-transform:uppercase;letter-spacing:1px">${r.market_position.level}</div></div>
-      <div><div style="font-size:15px;font-weight:800;font-family:'IBM Plex Sans',sans-serif;color:var(--text);margin-bottom:8px">Market Position — ${brand}</div><div style="font-size:13px;color:var(--text2);line-height:1.7">${r.market_position.summary}</div></div>
+      <div style="text-align:center;min-width:80px"><div style="font-size:52px;font-weight:900;font-family:'IBM Plex Sans',sans-serif;color:${scoreColor};line-height:1">${escapeHtml(r.market_position.score)}<span style="font-size:22px;color:var(--text2)">/10</span></div><div style="font-size:11px;font-weight:700;color:${scoreColor};margin-top:4px;text-transform:uppercase;letter-spacing:1px">${escapeHtml(r.market_position.level)}</div></div>
+      <div><div style="font-size:15px;font-weight:800;font-family:'IBM Plex Sans',sans-serif;color:var(--text);margin-bottom:8px">Market Position — ${escapeHtml(brand)}</div><div style="font-size:13px;color:var(--text2);line-height:1.7">${escapeHtml(r.market_position.summary)}</div></div>
     </div>
     ${sH('sec-website','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M9 21V9"/></svg>','Website & Product Analysis')}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-        <div><div style="font-size:11px;font-weight:700;color:var(--success);margin-bottom:8px">Strengths</div>${(ps.bundle_ideas||[]).map(b=>`<div style="font-size:12px;padding:6px 10px;background:rgba(16,185,129,0.06);border-radius:8px;margin-bottom:4px;border-left:3px solid var(--success)">${b}</div>`).join('')}</div>
-        <div><div style="font-size:11px;font-weight:700;color:var(--accent);margin-bottom:8px">Bundle Ideas</div>${(ps.upsell_opportunities||[]).map(u=>`<div style="font-size:12px;padding:6px 10px;background:rgba(139,92,246,0.06);border-radius:8px;margin-bottom:4px;border-left:3px solid #8b5cf6">${u}</div>`).join('')}</div>
+        <div><div style="font-size:11px;font-weight:700;color:var(--success);margin-bottom:8px">Strengths</div>${(ps.bundle_ideas||[]).map(b=>`<div style="font-size:12px;padding:6px 10px;background:rgba(16,185,129,0.06);border-radius:8px;margin-bottom:4px;border-left:3px solid var(--success)">${escapeHtml(b)}</div>`).join('')}</div>
+        <div><div style="font-size:11px;font-weight:700;color:var(--accent);margin-bottom:8px">Bundle Ideas</div>${(ps.upsell_opportunities||[]).map(u=>`<div style="font-size:12px;padding:6px 10px;background:rgba(139,92,246,0.06);border-radius:8px;margin-bottom:4px;border-left:3px solid #8b5cf6">${escapeHtml(u)}</div>`).join('')}</div>
       </div>
-      <div style="background:var(--bg2);border-radius:10px;padding:12px;margin-top:10px"><div style="font-size:11px;font-weight:700;color:var(--text2);margin-bottom:6px">Pricing</div><div style="font-size:12px;color:var(--text)">${ps.market_range||''} — ${ps.recommendation||''}</div></div>
+      <div style="background:var(--bg2);border-radius:10px;padding:12px;margin-top:10px"><div style="font-size:11px;font-weight:700;color:var(--text2);margin-bottom:6px">Pricing</div><div style="font-size:12px;color:var(--text)">${escapeHtml(ps.market_range||'')} — ${escapeHtml(ps.recommendation||'')}</div></div>
     </div>
     ${sH('sec-social','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.29 6.29l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>','Social Media Strategy')}
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px">
-        <div style="background:var(--bg2);border-radius:10px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text2);margin-bottom:4px">Best Platform</div><div style="font-size:12px;font-weight:700;color:var(--accent)">${sm.primary_platform||''}</div></div>
-        <div style="background:var(--bg2);border-radius:10px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text2);margin-bottom:4px">Frequency</div><div style="font-size:12px;font-weight:700;color:var(--text)">${sm.posting_frequency||''}</div></div>
-        <div style="background:var(--bg2);border-radius:10px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text2);margin-bottom:4px">Best Times</div><div style="font-size:12px;font-weight:700;color:var(--text)">${sm.best_times||''}</div></div>
+        <div style="background:var(--bg2);border-radius:10px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text2);margin-bottom:4px">Best Platform</div><div style="font-size:12px;font-weight:700;color:var(--accent)">${escapeHtml(sm.primary_platform||'')}</div></div>
+        <div style="background:var(--bg2);border-radius:10px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text2);margin-bottom:4px">Frequency</div><div style="font-size:12px;font-weight:700;color:var(--text)">${escapeHtml(sm.posting_frequency||'')}</div></div>
+        <div style="background:var(--bg2);border-radius:10px;padding:10px;text-align:center"><div style="font-size:10px;color:var(--text2);margin-bottom:4px">Best Times</div><div style="font-size:12px;font-weight:700;color:var(--text)">${escapeHtml(sm.best_times||'')}</div></div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${(sm.content_that_works||[]).map(t=>`<span style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;color:#6366f1">${t}</span>`).join('')}</div>
-      <div style="background:rgba(99,102,241,0.08);border-radius:10px;padding:10px;font-size:12px;color:var(--text)">${sm.winning_strategy||''}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${(sm.content_that_works||[]).map(t=>`<span style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;color:#6366f1">${escapeHtml(t)}</span>`).join('')}</div>
+      <div style="background:rgba(99,102,241,0.08);border-radius:10px;padding:10px;font-size:12px;color:var(--text)">${escapeHtml(sm.winning_strategy||'')}</div>
     </div>
     ${sH('sec-competitors','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>','Local Competitors & How to Beat Them')}
-      ${lc.map(c=>`<div style="background:var(--bg2);border-radius:12px;padding:14px;margin-bottom:10px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div style="font-size:13px;font-weight:700;color:var(--text)">${c.name||''}</div><span style="background:var(--bg3);border:1px solid var(--border);padding:2px 8px;border-radius:20px;font-size:10px;color:var(--text2)">${c.type||''}</span></div><div style="font-size:11px;color:var(--success);margin-bottom:4px">✅ ${c.strength||''}</div><div style="font-size:11px;color:var(--danger);margin-bottom:8px">⚠️ ${c.weakness||''}</div><div style="background:rgba(59,130,246,0.08);border-radius:8px;padding:8px;font-size:11px;color:var(--accent)">⚡ ${c.how_to_beat_them||''}</div></div>`).join('')}
-      <div style="margin-top:12px"><div style="font-size:11px;font-weight:700;color:var(--success);margin-bottom:8px">Market Opportunities</div>${opps.map(o=>`<div style="font-size:12px;padding:8px 10px;background:rgba(16,185,129,0.06);border-radius:8px;margin-bottom:6px;border-left:3px solid var(--success)">${o}</div>`).join('')}</div>
+      ${lc.map(c=>`<div style="background:var(--bg2);border-radius:12px;padding:14px;margin-bottom:10px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><div style="font-size:13px;font-weight:700;color:var(--text)">${escapeHtml(c.name||'')}</div><span style="background:var(--bg3);border:1px solid var(--border);padding:2px 8px;border-radius:20px;font-size:10px;color:var(--text2)">${escapeHtml(c.type||'')}</span></div><div style="font-size:11px;color:var(--success);margin-bottom:4px">✅ ${escapeHtml(c.strength||'')}</div><div style="font-size:11px;color:var(--danger);margin-bottom:8px">⚠️ ${escapeHtml(c.weakness||'')}</div><div style="background:rgba(59,130,246,0.08);border-radius:8px;padding:8px;font-size:11px;color:var(--accent)">⚡ ${escapeHtml(c.how_to_beat_them||'')}</div></div>`).join('')}
+      <div style="margin-top:12px"><div style="font-size:11px;font-weight:700;color:var(--success);margin-bottom:8px">Market Opportunities</div>${opps.map(o=>`<div style="font-size:12px;padding:8px 10px;background:rgba(16,185,129,0.06);border-radius:8px;margin-bottom:6px;border-left:3px solid var(--success)">${escapeHtml(o)}</div>`).join('')}</div>
     </div>
     ${sH('sec-customers','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>','Customer Targeting & Where to Find Them')}
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px"><div style="background:var(--bg2);border-radius:10px;padding:12px"><div style="font-size:10px;color:var(--accent);font-weight:600;margin-bottom:6px">PRIMARY SEGMENT</div><div style="font-size:12px;color:var(--text)">${ct.primary_segment||''}</div></div><div style="background:var(--bg2);border-radius:10px;padding:12px"><div style="font-size:10px;color:#8b5cf6;font-weight:600;margin-bottom:6px">SECONDARY SEGMENT</div><div style="font-size:12px;color:var(--text)">${ct.secondary_segment||''}</div></div></div>
-      ${(ct.where_to_find_them||[]).map(w=>`<div style="font-size:12px;padding:6px 10px;background:var(--bg2);border-radius:8px;margin-bottom:4px">${w}</div>`).join('')}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px"><div style="background:var(--bg2);border-radius:10px;padding:12px"><div style="font-size:10px;color:var(--accent);font-weight:600;margin-bottom:6px">PRIMARY SEGMENT</div><div style="font-size:12px;color:var(--text)">${escapeHtml(ct.primary_segment||'')}</div></div><div style="background:var(--bg2);border-radius:10px;padding:12px"><div style="font-size:10px;color:#8b5cf6;font-weight:600;margin-bottom:6px">SECONDARY SEGMENT</div><div style="font-size:12px;color:var(--text)">${escapeHtml(ct.secondary_segment||'')}</div></div></div>
+      ${(ct.where_to_find_them||[]).map(w=>`<div style="font-size:12px;padding:6px 10px;background:var(--bg2);border-radius:8px;margin-bottom:4px">${escapeHtml(w)}</div>`).join('')}
     </div>
     ${sH('sec-growth','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>','6-Month Growth Plan')}
-      ${['month_1','month_3','month_6'].map((m,i)=>{const phase=gp[m]||{};const labels=['Month 1','Month 3','Month 6'];const colors=['var(--danger)','var(--warning)','var(--success)'];return`<div style="margin-bottom:14px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:28px;height:28px;border-radius:50%;background:${colors[i]};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0">${i+1}</div><div><div style="font-size:12px;font-weight:700;color:var(--text)">${labels[i]}</div><div style="font-size:11px;color:var(--text2)">${phase.focus||''}</div></div></div>${(phase.actions||[]).map(a=>`<div style="font-size:12px;color:var(--text);padding:6px 10px 6px 36px;background:var(--bg2);border-radius:8px;margin-bottom:4px">${a}</div>`).join('')}</div>`;}).join('')}
+      ${['month_1','month_3','month_6'].map((m,i)=>{const phase=gp[m]||{};const labels=['Month 1','Month 3','Month 6'];const colors=['var(--danger)','var(--warning)','var(--success)'];return`<div style="margin-bottom:14px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:28px;height:28px;border-radius:50%;background:${colors[i]};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0">${i+1}</div><div><div style="font-size:12px;font-weight:700;color:var(--text)">${labels[i]}</div><div style="font-size:11px;color:var(--text2)">${escapeHtml(phase.focus||'')}</div></div></div>${(phase.actions||[]).map(a=>`<div style="font-size:12px;color:var(--text);padding:6px 10px 6px 36px;background:var(--bg2);border-radius:8px;margin-bottom:4px">${escapeHtml(a)}</div>`).join('')}</div>`;}).join('')}
     </div>
     ${sH('sec-metrics','<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>','Key Metrics to Track')}
-      ${km.map(k=>`<div style="background:var(--bg2);border-radius:10px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:start;gap:10px"><div><div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:2px">${k.metric||''}</div><div style="font-size:11px;color:var(--text2)">${k.why||''}</div></div><div style="font-size:12px;font-weight:700;color:var(--accent);white-space:nowrap">${k.target||''}</div></div>`).join('')}
+      ${km.map(k=>`<div style="background:var(--bg2);border-radius:10px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:start;gap:10px"><div><div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:2px">${escapeHtml(k.metric||'')}</div><div style="font-size:11px;color:var(--text2)">${escapeHtml(k.why||'')}</div></div><div style="font-size:12px;font-weight:700;color:var(--accent);white-space:nowrap">${escapeHtml(k.target||'')}</div></div>`).join('')}
     </div>
   `;
 }
@@ -12959,7 +12968,7 @@ function renderFollowUpAlert(data) {
   preview.innerHTML = coldLeads.slice(0,3).map(l => {
     const h = getHoursAgo(l.created_at);
     const urgency = h > 72 ? 'var(--danger)' : h > 48 ? 'var(--warning)' : 'var(--accent)';
-    return `<div style="background:var(--bg2);border:1px solid ${urgency};border-left:3px solid ${urgency};border-radius:8px;padding:8px 14px;font-size:12px;display:flex;align-items:center;gap:8px;cursor:pointer" onclick="showFollowupList()"><span style="color:${urgency};font-weight:700">${hoursStr(h)}</span><span style="color:var(--text);font-weight:600">${l.name||'Unknown'}</span><span style="color:var(--text2)">${l.source||''}</span></div>`;
+    return `<div style="background:var(--bg2);border:1px solid ${urgency};border-left:3px solid ${urgency};border-radius:8px;padding:8px 14px;font-size:12px;display:flex;align-items:center;gap:8px;cursor:pointer" onclick="showFollowupList()"><span style="color:${urgency};font-weight:700">${hoursStr(h)}</span><span style="color:var(--text);font-weight:600">${escapeHtml(l.name||'Unknown')}</span><span style="color:var(--text2)">${escapeHtml(l.source||'')}</span></div>`;
   }).join('');
 }
 
@@ -12984,15 +12993,15 @@ function showFollowupList() {
     return `<div style="background:var(--bg3);border-radius:14px;padding:16px;margin-bottom:10px;border-left:3px solid ${urgency}">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap">
         <div style="flex:1">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:13px;font-weight:700;color:var(--text)">${l.name||'Unknown'}</span><span style="font-size:10px;font-weight:700;color:${urgency};background:${urgency}18;padding:2px 8px;border-radius:20px">${urgencyLabel}</span></div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="font-size:13px;font-weight:700;color:var(--text)">${escapeHtml(l.name||'Unknown')}</span><span style="font-size:10px;font-weight:700;color:${urgency};background:${urgency}18;padding:2px 8px;border-radius:20px">${urgencyLabel}</span></div>
           <div style="font-size:11px;color:var(--text2);display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-            <span style="display:flex;align-items:center;gap:4px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.29 6.29l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>${l.phone||'—'}</span>
-            <span>${l.source||'—'}</span>
+            <span style="display:flex;align-items:center;gap:4px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.29 6.29l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>${escapeHtml(l.phone||'—')}</span>
+            <span>${escapeHtml(l.source||'—')}</span>
             <span style="color:${urgency};font-weight:600"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ${hoursStr} ${isAr?'بدون تواصل':'without contact'}</span>
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-shrink:0">
-          ${waLink?`<a href="${waLink}" target="_blank" style="background:#25d366;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>`:''}
+          ${waLink?`<a href="${escapeHtml(waLink)}" target="_blank" style="background:#25d366;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>`:''}
           <button onclick="nav('leads')" style="background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit">${isAr?'عرض':'View'}</button>
         </div>
       </div>
@@ -13019,7 +13028,7 @@ async function loadLeadCredits() {
       method:'POST', headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':HEADERS.Authorization}, body:'{}'
     });
     const d = await r.json();
-    if(!d.success) { body.innerHTML = `<span style="color:#f87171">Couldn't load balance: ${d.error||'unknown'}</span>`; return; }
+    if(!d.success) { body.innerHTML = `<span style="color:#f87171">Couldn't load balance: ${escapeHtml(d.error||'unknown')}</span>`; return; }
 
     const row = (label, c, note) => {
       if(!c || !c.limit) return '';
@@ -13177,7 +13186,7 @@ const LG_INDUSTRY_OPTIONS = ['Logistics','Facilities Management','Construction',
 let _lgSelectedIndustries = []; // empty = no industry filter, searches everything (today's behavior)
 
 function _lgChipHtml(label, active, onclick) {
-  return `<button type="button" class="lg-channel-chip${active?' active':''}" onclick="${onclick}" style="padding:8px 14px;border-radius:100px;border:1px solid ${active?'var(--accent)':'var(--border)'};background:${active?'rgba(99,102,241,0.12)':'var(--bg3)'};color:${active?'var(--accent)':'var(--text2)'};font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">${label}</button>`;
+  return `<button type="button" class="lg-channel-chip${active?' active':''}" onclick="${onclick}" style="padding:8px 14px;border-radius:100px;border:1px solid ${active?'var(--accent)':'var(--border)'};background:${active?'rgba(99,102,241,0.12)':'var(--bg3)'};color:${active?'var(--accent)':'var(--text2)'};font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">${escapeHtml(label)}</button>`;
 }
 
 function renderLgTitleChips() {
@@ -13200,7 +13209,7 @@ function renderLgIndustryChips() {
   const el = document.getElementById('lg-industries');
   if(!el) return;
   el.innerHTML = LG_INDUSTRY_OPTIONS.map(i => _lgChipHtml(i, _lgSelectedIndustries.includes(i), `toggleLgIndustry('${i}')`)).join('')
-    + _lgSelectedIndustries.filter(i => !LG_INDUSTRY_OPTIONS.includes(i)).map(i => _lgChipHtml(i + ' ✕', true, `toggleLgIndustry('${i}')`)).join('');
+    + _lgSelectedIndustries.filter(i => !LG_INDUSTRY_OPTIONS.includes(i)).map(i => _lgChipHtml(i + ' ✕', true, `toggleLgIndustry(${jsArg(i)})`)).join('');
 }
 
 function toggleLgIndustry(industry) {
@@ -13351,7 +13360,7 @@ async function runLeadGenerator() {
         <div style="font-size:28px;margin-bottom:12px">${isNoResults?'🔍':'⚠️'}</div>
         <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:8px">${headline}</div>
         <div style="font-size:13px;color:var(--text2);margin-bottom:16px">${explain}</div>
-        <div style="font-size:12px;color:var(--text2);background:var(--bg2);border-radius:8px;padding:10px;margin-bottom:16px;text-align:left;direction:ltr;">Error: ${String(rawErr).replace(/apollo(\.io)?/gi,'database')}</div>
+        <div style="font-size:12px;color:var(--text2);background:var(--bg2);border-radius:8px;padding:10px;margin-bottom:16px;text-align:left;direction:ltr;">Error: ${escapeHtml(String(rawErr).replace(/apollo(\.io)?/gi,'database'))}</div>
         <button onclick="document.getElementById('lg-error').style.display='none';document.getElementById('lg-btn').style.display='flex';" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px 20px;cursor:pointer;font-family:inherit;font-size:13px;">Try Again</button>
       </div>`;
       return;
@@ -13367,7 +13376,7 @@ async function runLeadGenerator() {
         <div style="font-size:28px;margin-bottom:12px">⚠️</div>
         <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:8px">${isAr?'حدث خطأ أثناء التوليد':'Something went wrong generating leads'}</div>
         <div style="font-size:13px;color:var(--text2);margin-bottom:16px">${isAr?'جرّب مرة أخرى. إذا استمر الخطأ، أرسل الرسالة أدناه.':'Try again. If it keeps happening, send the message below.'}</div>
-        <div style="font-size:12px;color:var(--text2);background:var(--bg2);border-radius:8px;padding:10px;margin-bottom:16px;text-align:left;direction:ltr;">Error: ${e.message}</div>
+        <div style="font-size:12px;color:var(--text2);background:var(--bg2);border-radius:8px;padding:10px;margin-bottom:16px;text-align:left;direction:ltr;">Error: ${escapeHtml(e.message)}</div>
         <button onclick="document.getElementById('lg-error').style.display='none';document.getElementById('lg-btn').style.display='flex';" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px 20px;cursor:pointer;font-family:inherit;font-size:13px;">Try Again</button>
       </div>`;
     } else {
@@ -13389,8 +13398,8 @@ function renderGeneratedLeads(leads,location,targetProfile,mode) {
   const isAr=(typeof currentLang!=='undefined'&&currentLang==='ar'); const isReal=mode==='real';
   _lgResultMode = mode;
   const importAllBtn=document.getElementById('lg-import-all'); if(importAllBtn) importAllBtn.style.display=isReal?'':'none';
-  if(!isReal){ title.innerHTML=`<span style="display:flex;align-items:center;gap:8px"><span style="background:rgba(59,130,246,0.12);color:var(--accent);font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px">${isAr?'شخصيات':'Personas'}</span>${leads.length} ${isAr?'شخصيات عملاء لـ':'customer personas for'} ${location}</span>`; }
-  else title.innerHTML=`<span style="display:flex;align-items:center;gap:8px">${isReal?`<span style="background:rgba(16,185,129,0.12);color:var(--success);font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px">${isAr?'متحقق':'Verified'}</span>`:`<span style="background:rgba(59,130,246,0.12);color:var(--accent);font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px">AI</span>`}${leads.length} ${isAr?'عميل محتمل في':'prospects found in'} ${location}</span>`;
+  if(!isReal){ title.innerHTML=`<span style="display:flex;align-items:center;gap:8px"><span style="background:rgba(59,130,246,0.12);color:var(--accent);font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px">${isAr?'شخصيات':'Personas'}</span>${leads.length} ${isAr?'شخصيات عملاء لـ':'customer personas for'} ${escapeHtml(location)}</span>`; }
+  else title.innerHTML=`<span style="display:flex;align-items:center;gap:8px">${isReal?`<span style="background:rgba(16,185,129,0.12);color:var(--success);font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px">${isAr?'متحقق':'Verified'}</span>`:`<span style="background:rgba(59,130,246,0.12);color:var(--accent);font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px">AI</span>`}${leads.length} ${isAr?'عميل محتمل في':'prospects found in'} ${escapeHtml(location)}</span>`;
   if(profileEl) profileEl.textContent=(targetProfile||'')+(isReal?'':(isAr?' — ملفات تخيلية للتخطيط، ليست أشخاصاً حقيقيين. للحصول على جهات اتصال استخدم «عملاء حقيقيون ومتحققون».':' — fictional profiles for planning, not real people. For contacts, use Real Verified Leads.'));
   list.innerHTML=leads.map((l,i)=>{
     const phone=(l.phone||'').replace(/[\s\-\(\)]/g,'');
@@ -13398,27 +13407,27 @@ function renderGeneratedLeads(leads,location,targetProfile,mode) {
     const waLink=waNumber(l.phone)?'https://wa.me/'+waNumber(l.phone)+'?text='+waMsg:null;
     const urgencyColor=l.urgency==='High'?'var(--danger)':l.urgency==='Medium'?'var(--warning)':'var(--success)';
     const channelIcons={TikTok:'🎵',Instagram:'📷',Snapchat:'👻',LinkedIn:'💼'};
-    const channelBadge=l.source_channel?`<span style="font-size:10px;font-weight:700;color:var(--text2);background:var(--bg3);padding:2px 7px;border-radius:20px">${channelIcons[l.source_channel]||''} ${l.source_channel}</span>`:'';
-    const leadTypeBadge=l.lead_type?`<span style="font-size:10px;font-weight:700;color:var(--accent);background:rgba(99,102,241,0.1);padding:2px 7px;border-radius:20px">${l.lead_type}</span>`:'';
+    const channelBadge=l.source_channel?`<span style="font-size:10px;font-weight:700;color:var(--text2);background:var(--bg3);padding:2px 7px;border-radius:20px">${channelIcons[l.source_channel]||''} ${escapeHtml(l.source_channel)}</span>`:'';
+    const leadTypeBadge=l.lead_type?`<span style="font-size:10px;font-weight:700;color:var(--accent);background:rgba(99,102,241,0.1);padding:2px 7px;border-radius:20px">${escapeHtml(l.lead_type)}</span>`:'';
     return `<div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
         <div style="flex:1;min-width:200px">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
-            <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0">${(l.name||'?')[0].toUpperCase()}</div>
-            <div><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span style="font-size:13px;font-weight:700;color:var(--text)">${l.name||'—'}</span>${l.verified?'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>':''}<span style="font-size:10px;font-weight:700;color:${urgencyColor};background:${urgencyColor}18;padding:2px 7px;border-radius:20px">${l.urgency||'Medium'}</span>${channelBadge}${leadTypeBadge}</div><div style="font-size:11px;color:var(--text2)">${l.title||'—'} · ${l.company||'—'}</div></div>
+            <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#8b5cf6);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0">${escapeHtml((l.name||'?')[0].toUpperCase())}</div>
+            <div><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><span style="font-size:13px;font-weight:700;color:var(--text)">${escapeHtml(l.name||'—')}</span>${l.verified?'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>':''}<span style="font-size:10px;font-weight:700;color:${urgencyColor};background:${urgencyColor}18;padding:2px 7px;border-radius:20px">${escapeHtml(l.urgency||'Medium')}</span>${channelBadge}${leadTypeBadge}</div><div style="font-size:11px;color:var(--text2)">${escapeHtml(l.title||'—')} · ${escapeHtml(l.company||'—')}</div></div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px">
-            ${isReal?`<div id="lg-phone-${i}" style="font-size:11px;color:var(--text2);display:flex;align-items:center;gap:4px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.29 6.29l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>${l.phone && l.phone!=='—' ? l.phone : (l.phone_pending ? '<span style="font-style:italic">revealing\u2026</span>' : '—')}</span></div>
-            <div style="font-size:11px;color:var(--text2);display:flex;align-items:center;gap:4px;overflow:hidden"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${l.email||'—'}</span></div>`:''}
-            <div style="font-size:11px;color:var(--text2);display:flex;align-items:center;gap:4px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${l.location||location}</div>
-            <div style="font-size:11px;color:var(--text2);display:flex;align-items:center;gap:4px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>${l.industry||'—'} ${l.company_size?'· '+l.company_size:''}</div>
+            ${isReal?`<div id="lg-phone-${i}" style="font-size:11px;color:var(--text2);display:flex;align-items:center;gap:4px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.77a16 16 0 0 0 6.29 6.29l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>${l.phone && l.phone!=='—' ? escapeHtml(l.phone) : (l.phone_pending ? '<span style="font-style:italic">revealing\u2026</span>' : '—')}</span></div>
+            <div style="font-size:11px;color:var(--text2);display:flex;align-items:center;gap:4px;overflow:hidden"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(l.email||'—')}</span></div>`:''}
+            <div style="font-size:11px;color:var(--text2);display:flex;align-items:center;gap:4px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${escapeHtml(l.location||location)}</div>
+            <div style="font-size:11px;color:var(--text2);display:flex;align-items:center;gap:4px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>${escapeHtml(l.industry||'—')} ${l.company_size?'· '+escapeHtml(l.company_size):''}</div>
           </div>
-          <div style="background:rgba(59,130,246,0.06);border-radius:8px;padding:8px 10px;margin-bottom:6px"><div style="font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;margin-bottom:3px">${isReal?(isAr?'لماذا هو عميل جيد':'Why good lead'):(isAr?'لماذا هذه الشريحة':'Why this persona')}</div><div style="font-size:12px;color:var(--text);line-height:1.6">${l.why_good_lead||'—'}</div></div>
-          <div style="background:rgba(16,185,129,0.06);border-radius:8px;padding:8px 10px"><div style="font-size:10px;font-weight:700;color:var(--success);text-transform:uppercase;margin-bottom:3px">${isAr?'كيفية التواصل':'Opening line'}</div><div dir="auto" style="font-size:12px;color:var(--text);line-height:1.6">${l.approach||'—'}</div></div>
-          ${(!isReal&&l.where_to_find)?`<div style="background:rgba(139,92,246,0.06);border-radius:8px;padding:8px 10px;margin-top:6px"><div style="font-size:10px;font-weight:700;color:#8b5cf6;text-transform:uppercase;margin-bottom:3px">${isAr?'أين تجدهم':'Where to find them'}</div><div dir="auto" style="font-size:12px;color:var(--text);line-height:1.6">${l.where_to_find}</div></div>`:''}
+          <div style="background:rgba(59,130,246,0.06);border-radius:8px;padding:8px 10px;margin-bottom:6px"><div style="font-size:10px;font-weight:700;color:var(--accent);text-transform:uppercase;margin-bottom:3px">${isReal?(isAr?'لماذا هو عميل جيد':'Why good lead'):(isAr?'لماذا هذه الشريحة':'Why this persona')}</div><div style="font-size:12px;color:var(--text);line-height:1.6">${escapeHtml(l.why_good_lead||'—')}</div></div>
+          <div style="background:rgba(16,185,129,0.06);border-radius:8px;padding:8px 10px"><div style="font-size:10px;font-weight:700;color:var(--success);text-transform:uppercase;margin-bottom:3px">${isAr?'كيفية التواصل':'Opening line'}</div><div dir="auto" style="font-size:12px;color:var(--text);line-height:1.6">${escapeHtml(l.approach||'—')}</div></div>
+          ${(!isReal&&l.where_to_find)?`<div style="background:rgba(139,92,246,0.06);border-radius:8px;padding:8px 10px;margin-top:6px"><div style="font-size:10px;font-weight:700;color:#8b5cf6;text-transform:uppercase;margin-bottom:3px">${isAr?'أين تجدهم':'Where to find them'}</div><div dir="auto" style="font-size:12px;color:var(--text);line-height:1.6">${escapeHtml(l.where_to_find)}</div></div>`:''}
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0;min-width:110px">
-          ${(isReal&&waLink)?`<a href="${waLink}" target="_blank" style="background:#25d366;color:#fff;border:none;border-radius:8px;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>`:''}
+          ${(isReal&&waLink)?`<a href="${escapeHtml(waLink)}" target="_blank" style="background:#25d366;color:#fff;border:none;border-radius:8px;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>WhatsApp</a>`:''}
           ${isReal?`<button onclick="importSingleLead(${i})" style="background:var(--accent);color:#fff;border:none;border-radius:8px;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit" id="lg-import-btn-${i}">+ CRM</button>`:''}
         </div>
       </div>
@@ -13556,7 +13565,7 @@ async function fetchScraperLocationSuggestions(query) {
 function renderScraperLocationSuggestions(suggestions) {
   const dropdown = document.getElementById('scraper-location-dropdown');
   dropdown.innerHTML = suggestions.map((s, i) =>
-    `<div onclick="selectScraperLocation(${i})" data-text="${s.text.replace(/"/g, '&quot;')}" style="padding:10px 14px;cursor:pointer;font-size:13px;color:var(--text);border-bottom:1px solid var(--border)" onmouseover="this.style.background='var(--bg3)'" onmouseout="this.style.background='transparent'">${s.text}</div>`
+    `<div onclick="selectScraperLocation(${i})" data-text="${escapeHtml(s.text)}" style="padding:10px 14px;cursor:pointer;font-size:13px;color:var(--text);border-bottom:1px solid var(--border)" onmouseover="this.style.background='var(--bg3)'" onmouseout="this.style.background='transparent'">${escapeHtml(s.text)}</div>`
   ).join('');
   window._scraperLocationSuggestionsCache = suggestions;
   dropdown.style.display = 'block';
@@ -13640,7 +13649,7 @@ async function runScraperSearch() {
       const noResultsDefault = isAr ? 'جرّب فئة أو موقعاً مختلفاً.' : 'Try a different category or location.';
       document.getElementById('scraper-leads-list').innerHTML =
         '<div style="text-align:center;padding:30px;color:var(--text2)"><div style="font-size:14px;font-weight:700;margin-bottom:8px">' + noResultsTitle + '</div><div style="font-size:13px">' +
-        (data.error || noResultsDefault) + '</div></div>';
+        escapeHtml(data.error || noResultsDefault) + '</div></div>';
       document.getElementById('scraper-results-title').textContent = '';
       return;
     }
@@ -13661,7 +13670,7 @@ function renderScrapedLeads(businesses, category, location) {
   const list = document.getElementById('scraper-leads-list');
   const title = document.getElementById('scraper-results-title');
   title.innerHTML = '<span style="display:flex;align-items:center;gap:8px"><span style="background:rgba(16,185,129,0.12);color:#10b981;font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px">LIVE</span>' +
-    businesses.length + (isAr ? ' نشاط تم العثور عليه في ' : ' businesses found in ') + location + '</span>';
+    businesses.length + (isAr ? ' نشاط تم العثور عليه في ' : ' businesses found in ') + escapeHtml(location) + '</span>';
   _lastScrapeLoc = location;
   const _hrDone = businesses.some(b => b.hr);
   title.innerHTML += '<button onclick="findHRContacts()" id="hr-enrich-btn" ' + (_hrDone ? 'disabled ' : '') +
@@ -13678,25 +13687,25 @@ function renderScrapedLeads(businesses, category, location) {
     const crmText = isAr ? '+ إضافة' : '+ CRM';
     const hrBlock = b.hr ? `<div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border)">
         <div style="font-size:10px;font-weight:700;color:#10b981;margin-bottom:6px">🎯 ${isAr?'مسار الموارد البشرية':'HR CONTACT ROUTE'} · ${b.hr.email_status==='domain_accepts_email'?(isAr?'نطاق البريد مؤكد ✓':'Email domain verified ✓'):(isAr?'لا بريد — استخدم الهاتف':'No email — use phone')}</div>
-        ${(b.hr.email_candidates||[]).slice(0,4).map(em=>`<a href="mailto:${em}" style="display:inline-block;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:10px;color:var(--text2);text-decoration:none;margin:0 4px 4px 0">${em}</a>`).join('')}
+        ${(b.hr.email_candidates||[]).slice(0,4).map(em=>`<a href="mailto:${escapeHtml(em)}" style="display:inline-block;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:3px 8px;font-size:10px;color:var(--text2);text-decoration:none;margin:0 4px 4px 0">${escapeHtml(em)}</a>`).join('')}
         ${b.hr.opener?`<button onclick="copyHROpener(${i})" style="display:inline-block;background:var(--bg);border:1px solid #10b981;border-radius:6px;padding:3px 8px;font-size:10px;color:#10b981;cursor:pointer;font-family:inherit">📋 ${isAr?'نسخ رسالة الافتتاح':'Copy opener'}</button>`:''}
       </div>` : '';
     return `<div style="background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:10px" onmouseover="this.style.borderColor='#10b981'" onmouseout="this.style.borderColor='var(--border)'">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
         <div style="flex:1;min-width:200px">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
-            <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#10b981,#059669);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0">${(b.name||'?')[0].toUpperCase()}</div>
-            <div><div style="font-size:13px;font-weight:700;color:var(--text)">${b.name||'—'}</div><div style="font-size:11px;color:var(--text2)">${stars}${b.open_now!==undefined?(b.open_now?openLabel:closedLabel):''}</div></div>
+            <div style="width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#10b981,#059669);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0">${escapeHtml((b.name||'?')[0].toUpperCase())}</div>
+            <div><div style="font-size:13px;font-weight:700;color:var(--text)">${escapeHtml(b.name||'—')}</div><div style="font-size:11px;color:var(--text2)">${escapeHtml(stars)}${b.open_now!==undefined?(b.open_now?openLabel:closedLabel):''}</div></div>
           </div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-            <div style="font-size:11px;color:var(--text2);display:flex;align-items:center;gap:4px">📞 ${b.phone||'—'}</div>
-            <div style="font-size:11px;color:var(--text2);display:flex;align-items:center;gap:4px;overflow:hidden">🌐 <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${b.website||'—'}</span></div>
-            <div style="font-size:11px;color:var(--text2);grid-column:1/-1">📍 ${b.address||'—'}</div>
+            <div style="font-size:11px;color:var(--text2);display:flex;align-items:center;gap:4px">📞 ${escapeHtml(b.phone||'—')}</div>
+            <div style="font-size:11px;color:var(--text2);display:flex;align-items:center;gap:4px;overflow:hidden">🌐 <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(b.website||'—')}</span></div>
+            <div style="font-size:11px;color:var(--text2);grid-column:1/-1">📍 ${escapeHtml(b.address||'—')}</div>
           </div>
           ${hrBlock}
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0;min-width:110px">
-          ${waLink?`<a href="${waLink}" target="_blank" style="background:#25d366;color:#fff;border:none;border-radius:8px;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center">${waText}</a>`:''}
+          ${waLink?`<a href="${escapeHtml(waLink)}" target="_blank" style="background:#25d366;color:#fff;border:none;border-radius:8px;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center">${waText}</a>`:''}
           <button onclick="importSingleScrapedLead(${i})" id="scraper-import-btn-${i}" style="background:#10b981;color:#fff;border:none;border-radius:8px;padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">${crmText}</button>
         </div>
       </div>
@@ -13952,17 +13961,17 @@ function generateVATInvoice() {
   <!-- HEADER -->
   <div style="background:linear-gradient(135deg,#1e293b,#0f172a);padding:36px 44px;display:flex;justify-content:space-between;align-items:flex-start">
     <div>
-      <div style="font-size:28px;font-weight:900;color:#fff;letter-spacing:-0.5px">${sellerEN}</div>
-      ${sellerAR ? `<div style="font-family:'Tajawal',sans-serif;font-size:18px;font-weight:700;color:rgba(255,255,255,0.7);margin-top:4px;direction:rtl">${sellerAR}</div>` : ''}
+      <div style="font-size:28px;font-weight:900;color:#fff;letter-spacing:-0.5px">${escapeHtml(sellerEN)}</div>
+      ${sellerAR ? `<div style="font-family:'Tajawal',sans-serif;font-size:18px;font-weight:700;color:rgba(255,255,255,0.7);margin-top:4px;direction:rtl">${escapeHtml(sellerAR)}</div>` : ''}
       <div style="margin-top:12px;font-size:12px;color:rgba(255,255,255,0.5);line-height:1.8">
-        ${sellerVAT ? `VAT: ${sellerVAT}<br/>` : ''}
-        ${sellerCR ? `CR: ${sellerCR}<br/>` : ''}
-        ${sellerAddr}
+        ${sellerVAT ? `VAT: ${escapeHtml(sellerVAT)}<br/>` : ''}
+        ${sellerCR ? `CR: ${escapeHtml(sellerCR)}<br/>` : ''}
+        ${escapeHtml(sellerAddr)}
       </div>
     </div>
     <div style="text-align:right">
       <div style="font-size:11px;font-weight:700;color:#3b82f6;text-transform:uppercase;letter-spacing:2px;margin-bottom:6px">Tax Invoice — فاتورة ضريبية</div>
-      <div style="font-size:32px;font-weight:900;color:#fff">${invNumber}</div>
+      <div style="font-size:32px;font-weight:900;color:#fff">${escapeHtml(invNumber)}</div>
       <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-top:4px">${new Date(invDate+'T00:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'})}</div>
     </div>
   </div>
@@ -13971,10 +13980,10 @@ function generateVATInvoice() {
   <div style="padding:28px 44px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid #f1f5f9">
     <div>
       <div style="font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px">Bill To — فاتورة إلى</div>
-      <div style="font-size:18px;font-weight:700;color:#0f172a">${buyerName}</div>
-      ${buyerVAT ? `<div style="font-size:12px;color:#64748b;margin-top:4px">VAT: ${buyerVAT}</div>` : ''}
+      <div style="font-size:18px;font-weight:700;color:#0f172a">${escapeHtml(buyerName)}</div>
+      ${buyerVAT ? `<div style="font-size:12px;color:#64748b;margin-top:4px">VAT: ${escapeHtml(buyerVAT)}</div>` : ''}
     </div>
-    <img src="${qrURL}" style="width:100px;height:100px;border-radius:8px;border:1px solid #e2e8f0" alt="QR Code"/>
+    <img src="${escapeHtml(qrURL)}" style="width:100px;height:100px;border-radius:8px;border:1px solid #e2e8f0" alt="QR Code"/>
   </div>
 
   <!-- ITEMS TABLE -->
@@ -13991,8 +14000,8 @@ function generateVATInvoice() {
       <tbody>
         ${itemRows.map((item,i) => `
         <tr style="border-bottom:1px solid #f1f5f9">
-          <td style="padding:14px 16px;font-size:14px;color:#1e293b;font-weight:500">${item.desc}</td>
-          <td style="padding:14px 16px;font-size:14px;color:#475569;text-align:center">${item.qty}</td>
+          <td style="padding:14px 16px;font-size:14px;color:#1e293b;font-weight:500">${escapeHtml(item.desc)}</td>
+          <td style="padding:14px 16px;font-size:14px;color:#475569;text-align:center">${escapeHtml(item.qty)}</td>
           <td style="padding:14px 16px;font-size:14px;color:#475569;text-align:right">SAR ${item.price.toFixed(2)}</td>
           <td style="padding:14px 16px;font-size:14px;font-weight:600;color:#1e293b;text-align:right">SAR ${item.lineTotal.toFixed(2)}</td>
         </tr>`).join('')}
@@ -14005,8 +14014,8 @@ function generateVATInvoice() {
     ${(bankName || bankIBAN) ? `
     <div style="background:#f8fafc;border-radius:12px;padding:20px">
       <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px">Bank Details — البنك</div>
-      ${bankName ? `<div style="font-size:13px;color:#475569;margin-bottom:4px"><span style="font-weight:600">Bank:</span> ${bankName}</div>` : ''}
-      ${bankIBAN ? `<div style="font-size:13px;color:#475569;font-family:monospace"><span style="font-weight:600">IBAN:</span> ${bankIBAN}</div>` : ''}
+      ${bankName ? `<div style="font-size:13px;color:#475569;margin-bottom:4px"><span style="font-weight:600">Bank:</span> ${escapeHtml(bankName)}</div>` : ''}
+      ${bankIBAN ? `<div style="font-size:13px;color:#475569;font-family:monospace"><span style="font-weight:600">IBAN:</span> ${escapeHtml(bankIBAN)}</div>` : ''}
     </div>` : '<div></div>'}
     <div style="background:#0f172a;border-radius:12px;padding:20px">
       <div style="display:flex;justify-content:space-between;margin-bottom:10px;font-size:13px;color:rgba(255,255,255,0.6)">
@@ -14086,7 +14095,7 @@ let _approveData = {};
 async function showApproveModal(id, name, email, company) {
   _approveData = { id, name, email, company };
   document.getElementById('approve-modal-info').innerHTML = 
-    '<strong>' + name + '</strong> (' + email + ')<br>Requested company: <strong>' + company + '</strong>';
+    '<strong>' + escapeHtml(name) + '</strong> (' + escapeHtml(email) + ')<br>Requested company: <strong>' + escapeHtml(company) + '</strong>';
   document.getElementById('approve-new-org').value = company;
   
   // Load orgs into dropdown
@@ -14096,7 +14105,7 @@ async function showApproveModal(id, name, email, company) {
     const r = await fetch(SUPABASE_URL + '/rest/v1/organizations?select=id,name&order=name.asc', { headers: HEADERS });
     const orgs = await r.json();
     (orgs || []).forEach(o => {
-      sel.innerHTML += '<option value="' + o.id + '">' + o.name + '</option>';
+      sel.innerHTML += '<option value="' + escapeHtml(o.id) + '">' + escapeHtml(o.name) + '</option>';
     });
   } catch(e) {}
   
@@ -14157,7 +14166,7 @@ let _assignData = {};
 
 async function showAssignUserModal(userId, email) {
   _assignData = { userId, email };
-  document.getElementById('assign-modal-info').innerHTML = 'Assigning <strong>' + email + '</strong> to an organization';
+  document.getElementById('assign-modal-info').innerHTML = 'Assigning <strong>' + escapeHtml(email) + '</strong> to an organization';
   
   const sel = document.getElementById('assign-org-select');
   sel.innerHTML = '<option value="">Select organization...</option>';
@@ -14165,7 +14174,7 @@ async function showAssignUserModal(userId, email) {
     const r = await fetch(SUPABASE_URL + '/rest/v1/organizations?select=id,name&order=name.asc', { headers: HEADERS });
     const orgs = await r.json();
     (orgs || []).forEach(o => {
-      sel.innerHTML += '<option value="' + o.id + '">' + o.name + '</option>';
+      sel.innerHTML += '<option value="' + escapeHtml(o.id) + '">' + escapeHtml(o.name) + '</option>';
     });
   } catch(e) {}
   
@@ -14242,7 +14251,7 @@ function patchHijriDates() {
     const txt = td.textContent.trim();
     if(txt && txt !== '—' && !td.querySelector('span span')) {
       const hijri = toHijriShort(txt);
-      if(hijri) td.innerHTML = `<span style="line-height:1.6;font-size:12px;color:var(--text2)">${txt}<br/><span style="font-size:10px;font-family:'Tajawal',sans-serif;direction:rtl;color:var(--accent)">${hijri}</span></span>`;
+      if(hijri) td.innerHTML = `<span style="line-height:1.6;font-size:12px;color:var(--text2)">${escapeHtml(txt)}<br/><span style="font-size:10px;font-family:'Tajawal',sans-serif;direction:rtl;color:var(--accent)">${hijri}</span></span>`;
     }
   });
 
@@ -14258,7 +14267,7 @@ function patchHijriDates() {
           if(!isNaN(d)) {
             const hijri = toHijriShort(d);
             if(hijri) {
-              dueLine.innerHTML = `Due: ${dateStr} <span style="font-size:10px;font-family:'Tajawal',sans-serif;direction:rtl;color:var(--accent)">· ${hijri}</span>`;
+              dueLine.innerHTML = `Due: ${escapeHtml(dateStr)} <span style="font-size:10px;font-family:'Tajawal',sans-serif;direction:rtl;color:var(--accent)">· ${hijri}</span>`;
               dueLine.dataset.hijriPatched = '1';
             }
           }
@@ -14428,7 +14437,7 @@ function renderResponseTime() {
       var label = getResponseLabel(waitMs);
       var pct = Math.min(100, (waitMs / (7 * 86400000)) * 100);
       html += '<div style="display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg3);border-radius:10px;margin-bottom:8px;border:1px solid ' + (waitMs > 86400000 ? 'rgba(239,68,68,0.2)' : 'var(--border)') + '">';
-      html += '<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700;color:var(--text)">' + (lead.name||'—') + '</div><div style="font-size:11px;color:var(--text2);margin-top:2px">' + (lead.source||'—') + ' · ' + (lead.phone||'—') + '</div><div style="height:4px;background:var(--bg2);border-radius:4px;margin-top:6px;overflow:hidden"><div style="width:' + pct + '%;height:100%;background:' + color + ';border-radius:4px"></div></div></div>';
+      html += '<div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700;color:var(--text)">' + escapeHtml(lead.name||'—') + '</div><div style="font-size:11px;color:var(--text2);margin-top:2px">' + escapeHtml(lead.source||'—') + ' · ' + escapeHtml(lead.phone||'—') + '</div><div style="height:4px;background:var(--bg2);border-radius:4px;margin-top:6px;overflow:hidden"><div style="width:' + pct + '%;height:100%;background:' + color + ';border-radius:4px"></div></div></div>';
       html += '<div style="text-align:right;flex-shrink:0"><div style="font-size:14px;font-weight:800;color:' + color + '">' + formatDuration(waitMs) + '</div><div style="font-size:10px;color:var(--text2);margin-top:2px">' + label + '</div></div>';
       html += '<a href="https://wa.me/' + waNumber(lead.phone) + '" target="_blank" style="background:rgba(37,211,102,0.15);border:1px solid rgba(37,211,102,0.3);border-radius:8px;padding:6px 10px;color:#25d366;font-size:11px;font-weight:700;text-decoration:none;white-space:nowrap">WhatsApp</a>';
       html += '</div>';
@@ -14903,7 +14912,7 @@ function renderAIReplyResult(text) {
   document.getElementById('ai-reply-content').innerHTML = `
     <div class="ai-reply-box" style="direction:${dir};text-align:${isArabic ? 'right' : 'left'}">${escapeHtml(text)}</div>
     <div style="display:flex;gap:8px">
-      <button class="ai-reply-copy-btn" onclick="copyAIReply(this, ${JSON.stringify(text).replace(/</g,'&lt;')})">
+      <button class="ai-reply-copy-btn" onclick="copyAIReply(this, ${jsArg(text)})">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         ${isArabic ? 'نسخ الرسالة' : 'Copy Message'}
       </button>
@@ -15044,14 +15053,14 @@ function renderInboxList(leads) {
     var preview = lastMsg ? lastMsg.message : (lead.notes || normalizeSrcName(lead.source) || 'No messages yet');
     var time = lastMsg ? new Date(lastMsg.created_at).toLocaleTimeString('en', {hour:'2-digit',minute:'2-digit'}) : (lead.date || '');
     var isActive = activeInboxLead && activeInboxLead.id === lead.id;
-    return '<div class="inbox-item' + (isActive ? ' active' : '') + '" onclick="openInboxChat(' + lead.id + ')">' +
-      '<div class="inbox-avatar">' + initials + '</div>' +
+    return '<div class="inbox-item' + (isActive ? ' active' : '') + '" onclick="openInboxChat(' + Number(lead.id) + ')">' +
+      '<div class="inbox-avatar">' + escapeHtml(initials) + '</div>' +
       '<div class="inbox-item-info">' +
-        '<div class="inbox-item-name">' + (lead.name||'—') + '</div>' +
-        '<div class="inbox-item-preview">' + preview + '</div>' +
+        '<div class="inbox-item-name">' + escapeHtml(lead.name||'—') + '</div>' +
+        '<div class="inbox-item-preview">' + escapeHtml(preview) + '</div>' +
       '</div>' +
       '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">' +
-        '<div class="inbox-item-time">' + time + '</div>' +
+        '<div class="inbox-item-time">' + escapeHtml(time) + '</div>' +
         (lastMsg && lastMsg.direction === 'in' ? '<div class="inbox-unread"></div>' : '') +
       '</div></div>';
   }).join('');
@@ -15087,14 +15096,14 @@ function renderInboxMessages(lead) {
     el.innerHTML = '<div style="text-align:center;padding:36px 20px 16px;color:var(--text2)">' +
         '<div style="font-size:15px;font-weight:600;color:var(--text);margin-bottom:6px">' + (_ar ? 'لا توجد رسائل مسجلة بعد' : 'No messages logged yet') + '</div>' +
         '<div style="font-size:13px;line-height:1.6">' + (_ar ? 'اكتب رسالتك بالأسفل — تنفتح في واتساب وتُحفظ هنا.' : 'Type below — it opens in WhatsApp and is saved here.') + '</div>' +
-        '<div style="font-size:12px;margin-top:10px">' + (lead.date || '') + (lead.source ? ' · ' + normalizeSrcName(lead.source) : '') + '</div>' +
+        '<div style="font-size:12px;margin-top:10px">' + escapeHtml(lead.date || '') + (lead.source ? ' · ' + escapeHtml(normalizeSrcName(lead.source)) : '') + '</div>' +
       '</div>' +
-      (lead.notes ? '<div class="msg-note">Note: ' + lead.notes + '</div>' : '');
+      (lead.notes ? '<div class="msg-note">Note: ' + escapeHtml(lead.notes) + '</div>' : '');
   } else {
     el.innerHTML = msgs.map(function(m) {
       var isOut = m.direction === 'out';
       var time = new Date(m.created_at).toLocaleTimeString('en', {hour:'2-digit',minute:'2-digit'});
-      return '<div class="msg-bubble ' + (isOut?'msg-out':'msg-in') + '"><div>' + m.message + '</div><div class="msg-time">' + time + '</div></div>';
+      return '<div class="msg-bubble ' + (isOut?'msg-out':'msg-in') + '"><div>' + escapeHtml(m.message) + '</div><div class="msg-time">' + time + '</div></div>';
     }).join('');
   }
   el.scrollTop = el.scrollHeight;
@@ -15465,22 +15474,22 @@ async function loadAccessRequests() {
       const date = new Date(req.created_at).toLocaleDateString('en-GB', {day:'numeric',month:'short',year:'numeric'});
       const isPending = req.status === 'pending';
 
-      return `<div class="request-card ${req.status}">
-        <div class="req-avatar">${initials}</div>
+      return `<div class="request-card ${escapeHtml(req.status)}">
+        <div class="req-avatar">${escapeHtml(initials)}</div>
         <div style="flex:1;min-width:0">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap">
-            <div style="font-weight:700;font-size:14px;color:var(--text)">${req.name}</div>
-            <span style="background:${req.status==='pending'?'rgba(245,158,11,0.15)':req.status==='approved'?'rgba(16,185,129,0.15)':'rgba(239,68,68,0.15)'};color:${req.status==='pending'?'var(--warning)':req.status==='approved'?'var(--success)':'var(--danger)'};padding:2px 8px;border-radius:100px;font-size:11px;font-weight:600">${req.status}</span>
+            <div style="font-weight:700;font-size:14px;color:var(--text)">${escapeHtml(req.name)}</div>
+            <span style="background:${req.status==='pending'?'rgba(245,158,11,0.15)':req.status==='approved'?'rgba(16,185,129,0.15)':'rgba(239,68,68,0.15)'};color:${req.status==='pending'?'var(--warning)':req.status==='approved'?'var(--success)':'var(--danger)'};padding:2px 8px;border-radius:100px;font-size:11px;font-weight:600">${escapeHtml(req.status)}</span>
             <span style="font-size:11px;color:var(--text2)">${date}</span>
           </div>
-          <div style="font-size:13px;color:var(--accent);margin-bottom:2px">${req.email}</div>
-          <div style="font-size:13px;color:var(--text2);margin-bottom:${req.message?'6px':'0'}">${req.company}</div>
-          ${req.message ? `<div style="font-size:12px;color:var(--text2);font-style:italic;background:var(--bg2);padding:6px 10px;border-radius:8px">"${req.message}"</div>` : ''}
+          <div style="font-size:13px;color:var(--accent);margin-bottom:2px">${escapeHtml(req.email)}</div>
+          <div style="font-size:13px;color:var(--text2);margin-bottom:${req.message?'6px':'0'}">${escapeHtml(req.company)}</div>
+          ${req.message ? `<div style="font-size:12px;color:var(--text2);font-style:italic;background:var(--bg2);padding:6px 10px;border-radius:8px">"${escapeHtml(req.message)}"</div>` : ''}
         </div>
         ${isPending ? `
         <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
-          <button onclick="showApproveModal('${req.id}','${req.name}','${req.email}','${req.company}')" style="background:rgba(16,185,129,0.15);color:var(--success);border:1px solid rgba(16,185,129,0.25);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;font-family:inherit;white-space:nowrap">✓ Approve</button>
-          <button onclick="rejectRequest('${req.id}')" style="background:rgba(239,68,68,0.1);color:var(--danger);border:1px solid rgba(239,68,68,0.2);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;font-family:inherit">✗ Reject</button>
+          <button onclick="showApproveModal(${jsArg(req.id)},${jsArg(req.name)},${jsArg(req.email)},${jsArg(req.company)})" style="background:rgba(16,185,129,0.15);color:var(--success);border:1px solid rgba(16,185,129,0.25);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;font-family:inherit;white-space:nowrap">✓ Approve</button>
+          <button onclick="rejectRequest(${jsArg(req.id)})" style="background:rgba(239,68,68,0.1);color:var(--danger);border:1px solid rgba(239,68,68,0.2);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;font-family:inherit">✗ Reject</button>
         </div>` : ''}
       </div>`;
     }).join('');
@@ -15710,9 +15719,9 @@ function openMoyasar(plan, amount) {
   if(summary) {
     summary.innerHTML =
       '<div style="display:flex;justify-content:space-between;align-items:center">' +
-        '<div><div style="font-weight:700;color:var(--text)">' + (planNames[plan]||plan) + '</div>' +
+        '<div><div style="font-weight:700;color:var(--text)">' + escapeHtml(planNames[plan]||plan) + '</div>' +
         '<div style="font-size:11px;color:var(--text2)">Monthly plan · one payment covers 30 days</div></div>' +
-        '<div style="font-size:20px;font-weight:800;color:var(--accent)">' + amount + ' SAR</div>' +
+        '<div style="font-size:20px;font-weight:800;color:var(--accent)">' + escapeHtml(amount) + ' SAR</div>' +
       '</div>';
   }
   // Clear form
@@ -15784,9 +15793,9 @@ async function submitMoyasar() {
       const hist = document.getElementById('payment-history');
       if(hist) {
         hist.innerHTML = '<div style="padding:12px;border:1px solid var(--border);border-radius:10px;display:flex;justify-content:space-between;align-items:center">' +
-          '<div><div style="font-size:13px;font-weight:700;color:var(--text)">' + _moyasarPlan + ' Plan</div>' +
-          '<div style="font-size:11px;color:var(--text2)">' + new Date().toLocaleDateString() + ' · ' + data.id + '</div></div>' +
-          '<div style="color:var(--success);font-weight:700">SAR ' + _moyasarAmount + ' ✓</div>' +
+          '<div><div style="font-size:13px;font-weight:700;color:var(--text)">' + escapeHtml(_moyasarPlan) + ' Plan</div>' +
+          '<div style="font-size:11px;color:var(--text2)">' + new Date().toLocaleDateString() + ' · ' + escapeHtml(data.id) + '</div></div>' +
+          '<div style="color:var(--success);font-weight:700">SAR ' + escapeHtml(_moyasarAmount) + ' ✓</div>' +
         '</div>';
       }
     } else if(data.status === 'initiated' && data.source?.transaction_url) {
@@ -15939,8 +15948,8 @@ function renderAddWidgetList() {
   list.innerHTML = hidden.map(w => {
     const def = DASH_WIDGET_DEFS[w.widget_id];
     const name = def ? def.name : w.widget_id;
-    return '<div class="aw-item"><span>' + name + '</span>' +
-      '<button class="aw-add-btn" onclick="showDashWidget(\'' + w.widget_id + '\')">+ Add</button></div>';
+    return '<div class="aw-item"><span>' + escapeHtml(name) + '</span>' +
+      '<button class="aw-add-btn" onclick="showDashWidget(' + jsArg(w.widget_id) + ')">+ Add</button></div>';
   }).join('');
 }
 
