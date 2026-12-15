@@ -2294,6 +2294,62 @@ html body .nav-item #inbox-badge { background:#25d366 !important; color:#fff !im
 /* pages that sit outside the padded content area (Call Logs, Settings) */
 html body #page-calls { padding:24px; }
 @media (max-width:900px) { html body #page-calls { padding:14px; } }
+
+/* ═══ 2026-12-15 pass: fixes ═══ */
+/* Arabic: the page is already right-to-left (dir on <html>), so the older "reverse the row" rules flipped things back to left-to-right. */
+html[dir="rtl"] body.rtl .card-header, html[dir="rtl"] body.rtl .modal-header, html[dir="rtl"] body.rtl .btn, html[dir="rtl"] body.rtl .logo,
+html[dir="rtl"] body.rtl .user-card, html[dir="rtl"] body.rtl .activity-item, html[dir="rtl"] body.rtl .legend-item, html[dir="rtl"] body.rtl .deal-meta,
+html[dir="rtl"] body.rtl .admin-tabs, html[dir="rtl"] body.rtl .team-card, html[dir="rtl"] body.rtl .team-actions, html[dir="rtl"] body.rtl .perf-row,
+html[dir="rtl"] body.rtl .search-bar { flex-direction:row; }
+html[dir="rtl"] body.rtl .perf-val { text-align:start; }
+html body .card-header { gap:12px; }
+/* Arabic: Lead Generator badges sat on top of the card icons */
+html[dir="rtl"] #mode-ai-card > div:first-child, html[dir="rtl"] #mode-real-card > div:first-child, html[dir="rtl"] #mode-scraper-card > div:first-child { right:auto !important; left:12px; }
+/* Arabic phone: round add button on the reading-end side so it does not cover the start of each line */
+@media (max-width:900px) { html[dir="rtl"] #mobile-fab-btn { right:auto !important; left:20px !important; } }
+/* Phone: windows opened above the bottom bar, which was covering their buttons (Add Lead could not get past step 1) */
+html body .modal-overlay { z-index:260; }
+/* Phone numbers always read left-to-right */
+.nx-ltr { direction:ltr; unicode-bidi:isolate; display:inline-block; }
+/* Call Logs sat lower than every other page */
+html body #page-calls { padding:0 24px 24px; margin-top:-20px; }
+@media (max-width:900px) { html body #page-calls { padding:0 12px 14px; margin-top:-8px; } }
+/* Phone: AI Campaign Ideas fields were squeezed three to a row and cut off */
+@media (max-width:640px) {
+  #page-campaigns .nx-ai-row3 { grid-template-columns:1fr !important; }
+  #page-campaigns .nx-ai-row2 { flex-wrap:wrap !important; }
+  #page-campaigns .nx-ai-row2 > * { flex:1 1 140px !important; min-width:0; }
+  #page-campaigns .nx-ai-row2 > *:last-child { flex-basis:100% !important; }
+  #page-campaigns .nx-ai-row2 > *:last-child button { width:100%; justify-content:center; }
+}
+/* Light mode: status and platform pills were pale-on-pale, chart centre number was white on white */
+body.light-mode .status-draft { color:#475569; }
+body.light-mode .status-approved { color:#0E2F96; }
+body.light-mode .status-scheduled { color:#92400e; }
+body.light-mode .status-posted { color:#047857; }
+body.light-mode .platform-tt { color:#334155; border-color:#cbd5e1; background:#eef2f6; }
+html body.light-mode .donut-inner span { color:var(--text) !important; }
+/* Phone "More" sheet: every page reachable, three to a row */
+#mobile-menu .nx-more-grid { grid-template-columns:repeat(3,1fr) !important; gap:8px !important; }
+#mobile-menu .nx-more-grid > button { padding:12px 6px !important; font-size:11.5px !important; font-family:var(--nx-font) !important; text-align:center; }
+
+/* ═══ 2026-12-15 pass: design proposals ═══ */
+/* 1 · Add Lead window: line icons instead of emoji, plain blue progress bar */
+#modal .src-pick { display:flex; flex-direction:column; align-items:center; gap:5px; }
+#modal .src-pick svg { width:17px; height:17px; flex:none; }
+/* 2 · Analytics: the five summary cards share one row instead of 4 + 1 left over */
+@media (min-width:1100px) { #page-analytics > .stats-grid { grid-template-columns:repeat(5,minmax(0,1fr)) !important; } #page-analytics > .stats-grid .stat-value { font-size:22px; } }
+@media (max-width:900px) { #page-analytics > .stats-grid > .stat-card:last-child:nth-child(odd) { grid-column:1 / -1; } }
+/* 3 · Pipeline on a phone: stage chips to jump straight to a stage */
+#nx-stage-jump { display:none; }
+@media (max-width:900px) {
+  #nx-stage-jump { display:flex; gap:6px; overflow-x:auto; padding:8px 0 10px; margin:0 0 4px; position:sticky; top:var(--nx-mh,56px); z-index:5; background:var(--card); scrollbar-width:none; }
+  #nx-stage-jump::-webkit-scrollbar { display:none; }
+  #nx-stage-jump button { flex:none; display:inline-flex; align-items:center; gap:6px; font:500 12.5px var(--nx-font); color:var(--text); background:var(--bg3); border:1px solid var(--border); border-radius:999px; padding:6px 11px; cursor:pointer; }
+  #nx-stage-jump button i { width:8px; height:8px; border-radius:2px; display:inline-block; }
+  #nx-stage-jump button b { font-weight:600; color:var(--text2); }
+  #pipeline-board .pipeline-col { scroll-margin-top:120px; }
+}
 </style>
 </head>
 <body>
@@ -2729,6 +2785,7 @@ html body #page-calls { padding:24px; }
             <span style="font-size:16px;font-weight:700;color:var(--success)" id="pipeline-total">SAR 0</span>
           </div>
         </div>
+        <div id="nx-stage-jump" aria-label="Jump to stage"></div>
         <div class="pipeline" id="pipeline-board">
           <div class="pipeline-col">
             <div class="pipeline-col-header"><i class="nx-s-new"></i><span data-en="New" data-ar="جديد">New</span><span class="count" id="pipe-count-new">0</span><span class="nx-col-sum" id="pipe-sum-new"></span></div>
@@ -3200,7 +3257,7 @@ html body #page-calls { padding:24px; }
           </div>
           <div style="background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);padding:5px 12px;border-radius:100px;font-size:11px;font-weight:700;color:#8b5cf6">Claude AI</div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px">
+        <div class="nx-ai-row3" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px">
           <div>
             <label style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px">Brand Name</label>
             <input class="form-input" id="ai-brand" placeholder="e.g. Your brand name"/>
@@ -3244,7 +3301,7 @@ html body #page-calls { padding:24px; }
           <!-- URL input -->
           <div id="ctx-url" style="display:none">
             <div style="display:flex;gap:8px">
-              <input class="form-input" id="ai-brand-url" placeholder="https://www.silah.com.sa" style="font-size:13px;flex:1" />
+              <input class="form-input" id="ai-brand-url" placeholder="https://www.yourcompany.com" style="font-size:13px;flex:1" />
               <button onclick="fetchBrandFromURL()" id="fetch-url-btn" style="background:var(--accent);color:#fff;border:none;padding:8px 16px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
                 Read Website
@@ -3254,7 +3311,7 @@ html body #page-calls { padding:24px; }
           </div>
         </div>
 
-        <div style="display:flex;gap:10px;margin-bottom:14px">
+        <div class="nx-ai-row2" style="display:flex;gap:10px;margin-bottom:14px">
           <div style="flex:1">
             <label style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:5px">Language</label>
             <select class="form-input" id="ai-lang">
@@ -3787,7 +3844,7 @@ html body #page-calls { padding:24px; }
           <div style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.2);padding:5px 14px;border-radius:100px;font-size:11px;font-weight:700;color:#6366f1">Claude AI</div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px">
-          <div><label style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:6px"><span data-en="Brand / Business Name" data-ar="اسم العلامة / النشاط التجاري">Brand / Business Name</span></label><input class="form-input" id="mi-brand" placeholder="e.g. Silah Shooting Range" /></div>
+          <div><label style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:6px"><span data-en="Brand / Business Name" data-ar="اسم العلامة / النشاط التجاري">Brand / Business Name</span></label><input class="form-input" id="mi-brand" placeholder="e.g. Your business name" /></div>
           <div><label style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:6px"><span data-en="Industry" data-ar="القطاع">Industry</span></label><select class="form-input" id="mi-industry"><option data-en="Furniture & Home Decor" data-ar="أثاث وديكور منزلي">Furniture & Home Decor</option><option data-en="Fashion Retail" data-ar="أزياء وملابس">Fashion Retail</option><option data-en="Car Dealership" data-ar="معرض سيارات">Car Dealership</option><option data-en="Real Estate" data-ar="عقارات">Real Estate</option><option data-en="Restaurant & Food" data-ar="مطاعم وأغذية">Restaurant & Food</option><option data-en="Cafe & Coffee Shop" data-ar="كافيه ومقاهي">Cafe & Coffee Shop</option><option data-en="Marketing Agency" data-ar="وكالة تسويق">Marketing Agency</option><option data-en="Gym / Fitness" data-ar="جيم ولياقة بدنية">Gym / Fitness</option><option data-en="Medical / Healthcare" data-ar="طبي / رعاية صحية">Medical / Healthcare</option><option data-en="Beauty & Skincare" data-ar="جمال وعناية بالبشرة">Beauty & Skincare</option><option data-en="Technology / SaaS" data-ar="تقنية / برمجيات">Technology / SaaS</option><option data-en="Education & Training" data-ar="تعليم وتدريب">Education & Training</option><option data-en="Other" data-ar="أخرى">Other</option></select></div>
           <div><label style="font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:6px"><span data-en="Target Market" data-ar="السوق المستهدف">Target Market</span></label><select class="form-input" id="mi-market"><option>Saudi Arabia</option><option>UAE</option><option>GCC Region</option><option>MENA Region</option><option>Global</option></select></div>
         </div>
@@ -4924,11 +4981,11 @@ html body #page-calls { padding:24px; }
   <div class="modal" style="max-width:460px">
     <!-- Step progress bar -->
     <div style="height:3px;background:var(--bg3);border-radius:3px 3px 0 0;overflow:hidden;margin:-1px -1px 0">
-      <div id="lead-step-bar" style="height:100%;background:linear-gradient(90deg,var(--accent),#8b5cf6);border-radius:3px;transition:width 0.4s ease;width:33%"></div>
+      <div id="lead-step-bar" style="height:100%;background:var(--accent);border-radius:3px;transition:width 0.4s ease;width:33%"></div>
     </div>
     <div class="modal-header" style="padding-bottom:8px">
       <div>
-        <div class="modal-title" id="lead-step-title">➕ Add Lead — Basic Info</div>
+        <div class="modal-title" id="lead-step-title">Add lead — basic info</div>
         <div style="font-size:11px;color:var(--text2);margin-top:2px" id="lead-step-sub">Step 1 of 3</div>
       </div>
       <div class="modal-close" onclick="closeModal()">✕</div>
@@ -4951,22 +5008,22 @@ html body #page-calls { padding:24px; }
         <input class="form-input" id="f-company" placeholder="Company name (optional)" />
       </div>
       <div class="form-group">
-        <label class="form-label">Source — Where did this lead come from?</label>
+        <label class="form-label"><span data-en="Source — where did this lead come from?" data-ar="المصدر — من أين جاء هذا العميل؟">Source — where did this lead come from?</span></label>
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px">
-          <button type="button" onclick="selectSource(this,'WhatsApp')" class="src-pick" style="padding:8px 4px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;font-size:11px;font-weight:600;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all 0.2s">💬<span>WhatsApp</span></button>
-          <button type="button" onclick="selectSource(this,'Instagram')" class="src-pick" style="padding:8px 4px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;font-size:11px;font-weight:600;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all 0.2s">📸<span>Instagram</span></button>
-          <button type="button" onclick="selectSource(this,'TikTok')" class="src-pick" style="padding:8px 4px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;font-size:11px;font-weight:600;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all 0.2s">🎵<span>TikTok</span></button>
-          <button type="button" onclick="selectSource(this,'Snapchat')" class="src-pick" style="padding:8px 4px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;font-size:11px;font-weight:600;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all 0.2s">👻<span>Snapchat</span></button>
-          <button type="button" onclick="selectSource(this,'Facebook')" class="src-pick" style="padding:8px 4px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;font-size:11px;font-weight:600;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all 0.2s">👍<span>Facebook</span></button>
-          <button type="button" onclick="selectSource(this,'Google Ads')" class="src-pick" style="padding:8px 4px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;font-size:11px;font-weight:600;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all 0.2s">🔍<span>Google</span></button>
-          <button type="button" onclick="selectSource(this,'Referral')" class="src-pick" style="padding:8px 4px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;font-size:11px;font-weight:600;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all 0.2s">🤝<span>Referral</span></button>
-          <button type="button" onclick="selectSource(this,'Direct')" class="src-pick" style="padding:8px 4px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;font-size:11px;font-weight:600;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all 0.2s">📞<span>Direct</span></button>
+          <button type="button" onclick="selectSource(this,'WhatsApp')" class="src-pick" style="padding:8px 4px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;font-size:11px;font-weight:600;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all 0.2s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>WhatsApp</span></button>
+          <button type="button" onclick="selectSource(this,'Instagram')" class="src-pick" style="padding:8px 4px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;font-size:11px;font-weight:600;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all 0.2s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg><span>Instagram</span></button>
+          <button type="button" onclick="selectSource(this,'TikTok')" class="src-pick" style="padding:8px 4px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;font-size:11px;font-weight:600;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all 0.2s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span>TikTok</span></button>
+          <button type="button" onclick="selectSource(this,'Snapchat')" class="src-pick" style="padding:8px 4px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;font-size:11px;font-weight:600;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all 0.2s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 10h.01"/><path d="M15 10h.01"/><path d="M12 2a8 8 0 0 0-8 8v12l3-3 2.5 2.5L12 19l2.5 2.5L17 19l3 3V10a8 8 0 0 0-8-8z"/></svg><span>Snapchat</span></button>
+          <button type="button" onclick="selectSource(this,'Facebook')" class="src-pick" style="padding:8px 4px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;font-size:11px;font-weight:600;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all 0.2s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><span>Facebook</span></button>
+          <button type="button" onclick="selectSource(this,'Google Ads')" class="src-pick" style="padding:8px 4px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;font-size:11px;font-weight:600;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all 0.2s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span>Google</span></button>
+          <button type="button" onclick="selectSource(this,'Referral')" class="src-pick" style="padding:8px 4px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;font-size:11px;font-weight:600;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all 0.2s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-en="Referral" data-ar="توصية">Referral</span></button>
+          <button type="button" onclick="selectSource(this,'Direct')" class="src-pick" style="padding:8px 4px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);cursor:pointer;font-size:11px;font-weight:600;color:var(--text2);display:flex;flex-direction:column;align-items:center;gap:4px;transition:all 0.2s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span data-en="Direct" data-ar="مباشر">Direct</span></button>
         </div>
         <input type="hidden" id="f-source" value="WhatsApp"/>
       </div>
       <div style="display:flex;gap:10px;margin-top:16px">
         <button class="btn btn-ghost" style="flex:1" onclick="closeModal()">Cancel</button>
-        <button class="btn btn-primary" style="flex:2" onclick="leadStep(2)">Next — Contact Info →</button>
+        <button class="btn btn-primary" style="flex:2" onclick="leadStep(2)"><span data-en="Next — contact info" data-ar="التالي — بيانات التواصل">Next — contact info</span></button>
       </div>
     </div>
 
@@ -5007,8 +5064,8 @@ html body #page-calls { padding:24px; }
         <input type="hidden" id="f-status" value="New"/>
       </div>
       <div style="display:flex;gap:10px;margin-top:16px">
-        <button class="btn btn-ghost" style="flex:1" onclick="leadStep(1)">← Back</button>
-        <button class="btn btn-primary" style="flex:2" onclick="leadStep(3)">Next — Deal Details →</button>
+        <button class="btn btn-ghost" style="flex:1" onclick="leadStep(1)"><span data-en="Back" data-ar="رجوع">Back</span></button>
+        <button class="btn btn-primary" style="flex:2" onclick="leadStep(3)"><span data-en="Next — deal details" data-ar="التالي — تفاصيل الصفقة">Next — deal details</span></button>
       </div>
     </div>
 
@@ -5035,8 +5092,8 @@ html body #page-calls { padding:24px; }
         </label>
       </div>
       <div style="display:flex;gap:10px;margin-top:16px">
-        <button class="btn btn-ghost" style="flex:1" onclick="leadStep(2)">← Back</button>
-        <button class="btn btn-primary" style="flex:2" onclick="addLead()">💾 Save Lead</button>
+        <button class="btn btn-ghost" style="flex:1" onclick="leadStep(2)"><span data-en="Back" data-ar="رجوع">Back</span></button>
+        <button class="btn btn-primary" style="flex:2" onclick="addLead()">Save lead</button>
       </div>
     </div>
   </div>
@@ -6179,13 +6236,13 @@ function updateLeadStats() {
 const titles = {
   dashboard:'Dashboard', leads:'Leads', pipeline:'Pipeline',
   leadgen:'Lead Generator', contacts:'Contacts', campaigns:'Campaigns', analytics:'Analytics', admin:'Admin Panel',
-  calendar:'Content Calendar', deliverables:'Deliverables', invoices:'Invoices', calls:'Call Logs', settings:'Settings'
+  calendar:'Content Calendar', deliverables:'Deliverables', invoices:'Invoices', calls:'Call Logs', settings:'Settings', inbox:'WhatsApp Inbox'
 };
 function nxPageTitle(page) {
   if (typeof currentLang === 'undefined' || currentLang !== 'ar') return titles[page];
   const it = document.querySelector('.sidebar .nav-item[onclick*="\'' + page + '\'"]');
   const sp = it && (it.querySelector('[data-en]') || it.querySelector('span:not(.icon):not(.badge):not(.nx-pill)'));
-  return (sp && sp.textContent.trim()) || titles[page];
+  return (sp && sp.textContent.trim()) || (page === 'settings' ? 'الإعدادات' : titles[page]);
 }
 function nav(page, el) {
   const pageEl = document.getElementById('page-'+page);
@@ -6197,7 +6254,7 @@ function nav(page, el) {
   if(el) el.classList.add('active');
   document.getElementById('page-title').textContent = nxPageTitle(page);
   document.getElementById('page-title').dataset.page = page;
-  if(page === 'dashboard') { loadDashboard(); setTimeout(renderHijriWidget, 200); }
+  if(page === 'dashboard') { loadDashboard(); setTimeout(function () { if (typeof renderHijriWidget === 'function') renderHijriWidget(); }, 200); }
   if(page === 'leads') loadLeads();
   if(page === 'pipeline') renderPipeline();
   if(page === 'analytics') loadAndRenderAnalytics();
@@ -6214,6 +6271,14 @@ function nav(page, el) {
   setTimeout(patchHijriDates, 300);
 }
 
+// Escape closes the window on top, using that window's own close button
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') return;
+  const open = [...document.querySelectorAll('.modal-overlay.open')].filter(function (m) { return getComputedStyle(m).display !== 'none'; });
+  const top = open[open.length - 1]; if (!top) return;
+  const x = top.querySelector('.modal-close');
+  if (x) x.click(); else top.classList.remove('open');
+});
 // ─── MODAL ─────────────────────────────────────────────────────
 function openModal() {
   populateAssignDropdown();
@@ -6233,6 +6298,15 @@ function openModal() {
   document.getElementById('modal').classList.add('open');
 }
 
+function nxLeadStepTitle(step) {
+  const ar = (typeof currentLang !== 'undefined' && currentLang === 'ar');
+  const titles = ar ? { 1:'إضافة عميل — المعلومات الأساسية', 2:'بيانات التواصل', 3:'تفاصيل الصفقة' } : { 1:'Add lead — basic info', 2:'Contact details', 3:'Deal details' };
+  const subs = ar ? { 1:'الخطوة 1 من 3', 2:'الخطوة 2 من 3', 3:'الخطوة 3 من 3' } : { 1:'Step 1 of 3', 2:'Step 2 of 3', 3:'Step 3 of 3' };
+  const titleEl = document.getElementById('lead-step-title');
+  const subEl = document.getElementById('lead-step-sub');
+  if(titleEl) titleEl.textContent = titles[step];
+  if(subEl) subEl.textContent = subs[step];
+}
 function leadStep(step) {
   // Hide all steps
   [1,2,3].forEach(s => {
@@ -6243,12 +6317,7 @@ function leadStep(step) {
   const bar = document.getElementById('lead-step-bar');
   if(bar) bar.style.width = (step * 33.3) + '%';
   // Update title
-  const titles = { 1:'➕ Add Lead — Basic Info', 2:'📞 Contact Details', 3:'💰 Deal Details' };
-  const subs = { 1:'Step 1 of 3', 2:'Step 2 of 3', 3:'Step 3 of 3 — almost done!' };
-  const titleEl = document.getElementById('lead-step-title');
-  const subEl = document.getElementById('lead-step-sub');
-  if(titleEl) titleEl.textContent = titles[step];
-  if(subEl) subEl.textContent = subs[step];
+  nxLeadStepTitle(step);
   // Validate step 1 before proceeding to step 2
   if(step === 2) {
     const fname = document.getElementById('f-fname').value.trim();
@@ -6917,35 +6986,12 @@ document.addEventListener('click', (e) => {
 
 // ─── MOBILE NAV ────────────────────────────────────────────────
 function mobileNav(page, el) {
-  // Update pages
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.getElementById('page-'+page).classList.add('active');
-
-  // Update desktop nav too
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(n => {
-    if((n.getAttribute('onclick')||'').includes("'"+page+"'")) n.classList.add('active');
-  });
-
-  // Update mobile nav buttons
+  // Same path as the desktop sidebar, so every page loads its data and gets its proper title on a phone too.
+  if (!document.getElementById('page-' + page)) return;
   document.querySelectorAll('.mobile-nav-btn').forEach(b => b.classList.remove('active'));
-  if(el) el.classList.add('active');
-  syncMobileNav(page);
-
-  // Update page title
-  const titles = {
-    dashboard:'Dashboard', leads:'Leads', pipeline:'Pipeline',
-    leadgen:'Lead Generator', contacts:'Contacts', campaigns:'Campaigns', analytics:'Analytics', admin:'Admin Panel'
-  };
-  document.getElementById('page-title') && (document.getElementById('page-title').textContent = titles[page] || page);
-
-  // Load data
-  if(page === 'dashboard') loadDashboard();
-  if(page === 'leads') loadLeads();
-  if(page === 'pipeline') renderPipeline();
-  if(page === 'analytics') loadAndRenderAnalytics();
-  if(page === 'contacts') loadContacts();
-  if(page === 'admin') loadTeam();
+  if (el) el.classList.add('active');
+  nav(page, document.querySelector('.sidebar .nav-item[onclick*="\'' + page + '\'"]') || document.getElementById(page + '-nav-item'));
+  window.scrollTo(0, 0);
 }
 
 function toggleMobileMenu() {
@@ -6982,8 +7028,8 @@ const t = {
     signInSub: 'Sign in to access your CRM',
     signIn: 'Sign In', createAccount: 'Create Account',
     orText: 'or', googleBtn: 'Continue with Google',
-    totalLeads: 'TOTAL LEADS', revenue: 'REVENUE',
-    convRate: 'CONVERSION RATE', adSpend: 'AD SPEND',
+    totalLeads: 'Total Leads', revenue: 'Pipeline Value',
+    convRate: 'Conversion Rate', adSpend: 'AD SPEND',
     monthlyPerf: 'Monthly Performance', leadVsConv: 'Leads vs Conversions',
     thisYear: 'This Year', leadSources: 'Lead Sources',
     recentActivity: 'Recent Activity', salesPerf: 'Sales Team Performance',
@@ -6994,7 +7040,7 @@ const t = {
     addNewLead: 'Add New Lead', firstName: 'FIRST NAME', lastName: 'LAST NAME',
     companyLabel: 'COMPANY', sourceLabel: 'SOURCE', statusLabel: 'STATUS',
     dealValue: 'DEAL VALUE ($)', assignLabel: 'ASSIGNED TO',
-    cancel: 'Cancel', saveLead: '💾 Save Lead',
+    cancel: 'Cancel', saveLead: 'Save lead',
     langBtn: '🇸🇦 عربي',
   },
   ar: {
@@ -7008,7 +7054,7 @@ const t = {
     signInSub: 'سجل دخولك للوصول إلى نظام CRM',
     signIn: 'تسجيل الدخول', createAccount: 'إنشاء حساب',
     orText: 'أو', googleBtn: 'الدخول عبر جوجل',
-    totalLeads: 'إجمالي العملاء', revenue: 'الإيرادات',
+    totalLeads: 'إجمالي العملاء', revenue: 'قيمة الصفقات',
     convRate: 'معدل التحويل', adSpend: 'الإنفاق الإعلاني',
     monthlyPerf: 'الأداء الشهري', leadVsConv: 'العملاء مقابل التحويلات',
     thisYear: 'هذا العام', leadSources: 'مصادر العملاء',
@@ -7020,7 +7066,7 @@ const t = {
     addNewLead: 'إضافة عميل جديد', firstName: 'الاسم الأول', lastName: 'اسم العائلة',
     companyLabel: 'الشركة', sourceLabel: 'المصدر', statusLabel: 'الحالة',
     dealValue: 'قيمة الصفقة ($)', assignLabel: 'مسؤول المبيعات',
-    cancel: 'إلغاء', saveLead: '💾 حفظ العميل',
+    cancel: 'إلغاء', saveLead: 'حفظ العميل',
     langBtn: '🇬🇧 English',
   }
 };
@@ -7264,8 +7310,13 @@ function applyTranslations() {
     else if(txt === 'Assigned To' || txt === 'مسؤول المبيعات') el.textContent = lang.assignLabel;
   });
   document.querySelector('#modal .btn-ghost').textContent = lang.cancel;
-  const saveBtn = document.querySelector('#modal .btn-primary');
-  if(saveBtn && !saveBtn.disabled) saveBtn.textContent = lang.saveLead;
+  const saveBtn = document.querySelector('#lead-step-3 .btn-primary');
+  if(saveBtn && !saveBtn.disabled && !/updateLead/.test(String(saveBtn.onclick || ''))) saveBtn.textContent = lang.saveLead;
+  try { const _open = [1,2,3].find(n => { const e = document.getElementById('lead-step-' + n); return e && e.style.display !== 'none'; }); if (_open && !document.getElementById('modal').classList.contains('open')) leadStep(1); else if (_open) nxLeadStepTitle(_open); } catch (e) {}
+  // Sign-in screen
+  const _sb = document.getElementById('auth-submit-btn'); if (_sb && !_sb.disabled && /^(Sign In|تسجيل الدخول)$/.test(_sb.textContent.trim())) _sb.textContent = lang.signIn;
+  const _ae = document.getElementById('auth-email'); if (_ae) _ae.placeholder = isAr ? 'البريد الإلكتروني' : 'Email address';
+  const _ap = document.getElementById('auth-password'); if (_ap) _ap.placeholder = isAr ? 'كلمة المرور' : 'Password';
 
   // Sign out button
   const signOutBtn = document.querySelector('.user-logout');
@@ -7464,7 +7515,7 @@ async function loadSettings() {
   if (!currentUser) return;
   // Load saved profile from localStorage
   const profile = JSON.parse(localStorage.getItem('nexcrm_profile_' + currentUser.id) || '{}');
-  const name = profile.name || currentUser.email.split('@')[0];
+  const name = profile.name || ((currentUser.user_metadata && currentUser.user_metadata.full_name) || '').trim() || currentUser.email.split('@')[0];
   const email = currentUser.email || '';
   const phone = profile.phone || '';
   const title = profile.title || '';
@@ -7712,7 +7763,7 @@ function renderCallLogs(calls) {
           ${intentBadge}
         </div>
         <div style="font-size:12px;color:var(--text2);display:flex;gap:12px;flex-wrap:wrap">
-          <span>${call.phone_number || '—'}</span>
+          <span class="nx-ltr">${call.phone_number || '—'}</span>
           <span>${dur}</span>
           <span>${date}</span>
         </div>
@@ -8373,7 +8424,7 @@ function editLead(id) {
   assignEl.title = canAssignLeads ? '' : 'Only managers/admins can assign leads';
   // Change save button to update
   const btn = document.querySelector('#modal .btn-primary');
-  btn.textContent = '💾 Update Lead';
+  btn.textContent = (typeof currentLang !== 'undefined' && currentLang === 'ar') ? 'حفظ التعديلات' : 'Update lead';
   btn.onclick = () => updateLead(id);
   openModal();
 }
@@ -8527,7 +8578,7 @@ function renderContacts() {
       <div class="contact-avatar">${(c.name||'?')[0].toUpperCase()}</div>
       <div class="contact-name">${c.name||'—'}</div>
       <div class="contact-company">${c.company||'—'}</div>
-      ${c.phone ? `<div style="font-size:11px;color:var(--text2);margin:4px 0">${c.phone}</div>` : ''}
+      ${c.phone ? `<div style="font-size:11px;color:var(--text2);margin:4px 0"><span class="nx-ltr">${c.phone}</span></div>` : ''}
       <div class="contact-tags"><span class="status-pill ${statusClass[c.status]||'pill-new'}">${c.status||'New'}</span></div>
     </div>
   `).join('');
@@ -10707,6 +10758,17 @@ function renderPipeline() {
       ? '<button type="button" class="nx-col-more" onclick="nxPipeMore(\'' + st.id + '\')">' + (ar ? 'عرض 25 أخرى' : 'Show 25 more') + ' · ' + (items.length - limit).toLocaleString() + (ar ? ' متبقٍ' : ' left') + '</button>'
       : '');
   });
+  try { nxStageJump(cols); } catch (e) {}
+}
+// Phone: a row of stage chips above the board; tapping one scrolls to that stage
+function nxStageJump(cols) {
+  const box = document.getElementById('nx-stage-jump'); if (!box) return;
+  box.innerHTML = NX_STAGES.map(st => '<button type="button" onclick="nxJumpStage(\'' + st.id + '\')"><i class="' + st.cls + '"></i><span data-en="' + st.key + '" data-ar="' + st.ar + '">' + nxStageLabel(st) + '</span><b>' + (cols[st.id] || []).length.toLocaleString() + '</b></button>').join('');
+  const mh = document.getElementById('mobile-header'); if (mh && mh.offsetHeight) box.style.setProperty('--nx-mh', mh.offsetHeight + 'px');
+}
+function nxJumpStage(id) {
+  const col = document.getElementById('pipe-col-' + id); if (!col) return;
+  (col.closest('.pipeline-col') || col).scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // ─── QUICK STATUS CHANGE ───────────────────────────────────────
@@ -10770,7 +10832,7 @@ function renderAnalytics() {
   if(el('an-conv')) el('an-conv').textContent = convRate + '%';
   if(el('an-conv-sub')) el('an-conv-sub').textContent = won + ' ' + __t('won out of') + ' ' + total;
   if(el('an-value')) el('an-value').textContent = 'SAR ' + totalVal.toLocaleString();
-  if(el('an-total')) el('an-total').textContent = total;
+  if(el('an-total')) el('an-total').textContent = Number(total).toLocaleString();
   if(el('an-won')) el('an-won').textContent = won;
 
   // Sources breakdown
@@ -10919,10 +10981,10 @@ function renderDonut(data) {
       <button class="auth-btn auth-btn-primary" id="auth-submit-btn" onclick="handleAuth()">Sign In</button>
     </div>
     <div style="text-align:center;margin-top:12px">
-      <button id="auth-forgot-btn" onclick="nxForgotPassword()" style="background:none;border:none;color:var(--text2);cursor:pointer;font-size:12px;text-decoration:underline;font-family:inherit">Forgot password?</button>
+      <button id="auth-forgot-btn" onclick="nxForgotPassword()" data-en="Forgot password?" data-ar="نسيت كلمة المرور؟" style="background:none;border:none;color:var(--text2);cursor:pointer;font-size:12px;text-decoration:underline;font-family:inherit">Forgot password?</button>
     </div>
     <div style="text-align:center;margin-top:10px;font-size:12px;color:var(--text2)">
-      Want to try NexCRM? <button onclick="openSignupModal()" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:12px;font-weight:600;text-decoration:underline;font-family:inherit">Start Free Trial →</button>
+      <span data-en="Want to try NexCRM?" data-ar="تريد تجربة NexCRM؟">Want to try NexCRM?</span> <button onclick="openSignupModal()" data-en="Start free trial" data-ar="ابدأ التجربة المجانية" style="background:none;border:none;color:var(--accent);cursor:pointer;font-size:12px;font-weight:600;text-decoration:underline;font-family:inherit">Start free trial</button>
     </div>
   </div>
 </div>
@@ -11415,23 +11477,23 @@ function renderDonut(data) {
   <div style="display:flex;justify-content:space-around;align-items:center;">
     <button onclick="mobileNav('dashboard',this)" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;cursor:pointer;background:none;border:none;color:var(--accent);font-family:'IBM Plex Sans',sans-serif;font-size:10px;font-weight:600;min-width:52px" id="mnav-dashboard">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-      <span>Home</span>
+      <span data-en="Home" data-ar="الرئيسية">Home</span>
     </button>
     <button onclick="mobileNav('leads',this)" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;cursor:pointer;background:none;border:none;color:var(--text2);font-family:'IBM Plex Sans',sans-serif;font-size:10px;font-weight:600;min-width:52px" id="mnav-leads">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-      <span>Leads</span>
+      <span data-en="Leads" data-ar="العملاء">Leads</span>
     </button>
     <button onclick="mobileNav('pipeline',this)" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;cursor:pointer;background:none;border:none;color:var(--text2);font-family:'IBM Plex Sans',sans-serif;font-size:10px;font-weight:600;min-width:52px" id="mnav-pipeline">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-      <span>Pipeline</span>
+      <span data-en="Pipeline" data-ar="خط المبيعات">Pipeline</span>
     </button>
     <button onclick="mobileNav('contacts',this)" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;cursor:pointer;background:none;border:none;color:var(--text2);font-family:'IBM Plex Sans',sans-serif;font-size:10px;font-weight:600;min-width:52px" id="mnav-contacts">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <span>Contacts</span>
+      <span data-en="Contacts" data-ar="جهات الاتصال">Contacts</span>
     </button>
     <button id="mnav-more" onclick="toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 10px;border-radius:10px;cursor:pointer;background:none;border:none;color:var(--text2);font-family:'IBM Plex Sans',sans-serif;font-size:10px;font-weight:600;min-width:52px">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      <span>More</span>
+      <span data-en="More" data-ar="المزيد">More</span>
     </button>
   </div>
 </div>
@@ -11440,30 +11502,54 @@ function renderDonut(data) {
 <div id="mobile-menu" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);z-index:300;" onclick="toggleMobileMenu()">
   <div style="position:absolute;bottom:0;left:0;right:0;background:var(--bg2);border-radius:24px 24px 0 0;padding:20px 20px env(safe-area-inset-bottom,20px);" onclick="event.stopPropagation()">
     <div style="width:36px;height:4px;background:var(--border);border-radius:2px;margin:0 auto 20px"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+    <div class="nx-more-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
       <button onclick="mobileNav('analytics',null);toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        <span>Analytics</span>
+        <span data-en="Analytics" data-ar="التحليلات">Analytics</span>
       </button>
       <button onclick="mobileNav('campaigns',null);toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-        <span>Campaigns</span>
+        <span data-en="Campaigns" data-ar="الحملات">Campaigns</span>
       </button>
       <button onclick="mobileNav('invoices',null);toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-        <span>Invoices</span>
+        <span data-en="Invoices" data-ar="الفواتير">Invoices</span>
       </button>
       <button onclick="mobileNav('calendar',null);toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span>Calendar</span>
+        <span data-en="Calendar" data-ar="تقويم المحتوى">Calendar</span>
+      </button>
+      <button onclick="mobileNav('calls',null);toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-size:12px;font-weight:600;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span data-en="Call Logs" data-ar="سجل المكالمات">Call Logs</span>
+      </button>
+      <button onclick="mobileNav('inbox',null);toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-size:12px;font-weight:600;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span data-en="Inbox" data-ar="صندوق واتساب">Inbox</span>
+      </button>
+      <button onclick="mobileNav('leadgen',null);toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-size:12px;font-weight:600;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        <span data-en="Lead Generator" data-ar="مولد العملاء">Lead Generator</span>
+      </button>
+      <button onclick="mobileNav('deliverables',null);toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-size:12px;font-weight:600;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span data-en="Deliverables" data-ar="التسليمات">Deliverables</span>
+      </button>
+      <button onclick="mobileNav('settings',null);toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-size:12px;font-weight:600;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        <span data-en="Settings" data-ar="الإعدادات">Settings</span>
+      </button>
+      <button onclick="toggleLang();toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:var(--bg3);border:1px solid var(--border);color:var(--text2);font-size:12px;font-weight:600;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span data-en="عربي" data-ar="English">عربي</span>
       </button>
       <button id="mobile-admin-btn" onclick="mobileNav('admin',null);toggleMobileMenu()" style="display:none;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);color:var(--accent);font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M19.07 19.07l-1.41-1.41M4.93 19.07l1.41-1.41M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
-        <span>Admin</span>
+        <span data-en="Admin" data-ar="الإدارة">Admin</span>
       </button>
       <button onclick="logout();toggleMobileMenu()" style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:14px;cursor:pointer;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:#f87171;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:600;">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        <span>Sign Out</span>
+        <span data-en="Sign Out" data-ar="تسجيل الخروج">Sign Out</span>
       </button>
     </div>
   </div>
