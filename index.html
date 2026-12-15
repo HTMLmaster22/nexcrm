@@ -6268,7 +6268,7 @@ function nav(page, el) {
   if(page === 'settings') { loadSettings(); }
   if(page === 'inbox') setTimeout(loadInbox, 150);
   if(page === 'leadgen') { /* Lead Gen loaded on demand */ }
-  setTimeout(patchHijriDates, 300);
+  setTimeout(function () { if (typeof patchHijriDates === 'function') patchHijriDates(); }, 300);
 }
 
 // Escape closes the window on top, using that window's own close button
