@@ -2333,6 +2333,23 @@ html body.light-mode .donut-inner span { color:var(--text) !important; }
 #mobile-menu .nx-more-grid { grid-template-columns:repeat(3,1fr) !important; gap:8px !important; }
 #mobile-menu .nx-more-grid > button { padding:12px 6px !important; font-size:11.5px !important; font-family:var(--nx-font) !important; text-align:center; }
 
+/* ═══ Admin Panel: line icons, one-line tabs, tidier billing ═══ */
+.nx-ic { width:15px; height:15px; flex:none; vertical-align:-2px; }
+html body .admin-tabs { flex-wrap:wrap !important; gap:6px; }
+html body .admin-tab { display:inline-flex; align-items:center; gap:7px; white-space:nowrap; flex:none; }
+html body .admin-tab svg { width:15px; height:15px; flex:none; }
+.nx-plan-ic { width:40px; height:40px; border-radius:10px; background:var(--nx-accent-soft); color:var(--accent); display:flex; align-items:center; justify-content:center; margin:0 0 12px; }
+.nx-plan-ic .nx-ic { width:20px; height:20px; }
+.nx-plan-ic.sm { width:34px; height:34px; margin:0; border-radius:9px; }
+.nx-plan-ic.sm .nx-ic { width:17px; height:17px; }
+.nx-billing .card > div:nth-of-type(2) > div { text-align:start !important; border-radius:12px !important; display:flex; flex-direction:column; }
+.nx-billing .card > div:nth-of-type(2) > div > .btn { margin-top:auto; justify-content:center; }
+.nx-plan-list { list-style:none; margin:10px 0 18px; padding:0; display:grid; gap:7px; font-size:12.5px; color:var(--text2); }
+.nx-plan-list li { display:flex; align-items:center; gap:8px; }
+.nx-plan-list .nx-ic { width:14px; height:14px; color:var(--accent); }
+@media (max-width:900px) { .nx-billing .card > div:nth-of-type(2) { grid-template-columns:1fr !important; } }
+#admin-leads-tbody .action-btn .nx-ic { width:15px; height:15px; }
+
 /* ═══ 2026-12-15 pass: design proposals ═══ */
 /* 1 · Add Lead window: line icons instead of emoji, plain blue progress bar */
 #modal .src-pick { display:flex; flex-direction:column; align-items:center; gap:5px; }
@@ -3869,11 +3886,11 @@ html body.light-mode .donut-inner span { color:var(--text) !important; }
         <button class="admin-tab active" onclick="adminTab('team',this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Team Members</button>
         <button class="admin-tab" onclick="adminTab('allleads',this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> All Leads</button>
         <button class="admin-tab" onclick="adminTab('performance',this)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Performance</button>
-        <button class="admin-tab" onclick="adminTab('clients',this)">🏢 Client Management</button>
-        <button class="admin-tab" onclick="adminTab('branding',this)">🎨 Branding</button>
-        <button class="admin-tab" onclick="adminTab('billing',this)">💳 Billing</button>
-        <button class="admin-tab" onclick="adminTab('integrations',this)">🔗 Integrations</button>
-        <button class="admin-tab" onclick="adminTab('users',this)">👥 All Users</button>
+        <button class="admin-tab" onclick="adminTab('clients',this)"><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4"/><path d="M8 7h.01M12 7h.01M16 7h.01M8 11h.01M12 11h.01M16 11h.01"/></svg> Client Management</button>
+        <button class="admin-tab" onclick="adminTab('branding',this)"><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a10 10 0 1 1 10-10c0 2.2-1.8 3.5-4 3.5h-1.8a1.8 1.8 0 0 0-1.3 3c.6.7.2 3.5-2.9 3.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg> Branding</button>
+        <button class="admin-tab" onclick="adminTab('billing',this)"><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg> Billing</button>
+        <button class="admin-tab" onclick="adminTab('integrations',this)"><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg> Integrations</button>
+        <button class="admin-tab" onclick="adminTab('users',this)"><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> All Users</button>
         <button class="admin-tab" onclick="adminTab('requests',this)" id="requests-tab">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
           Access Requests <span id="requests-badge" style="background:#ef4444;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;margin-left:4px;display:none">0</span>
@@ -3888,8 +3905,8 @@ html body.light-mode .donut-inner span { color:var(--text) !important; }
       <div id="admin-audit" style="display:none">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">🔒 Audit Log</div>
-            <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px" onclick="loadAuditLog()">🔄 Refresh</button>
+            <div class="card-title">Audit Log</div>
+            <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px" onclick="loadAuditLog()">Refresh</button>
           </div>
           <div style="font-size:12px;color:var(--text2);padding:0 0 12px">Every lead, invoice, contact, and team change — who did what, and when.</div>
           <div id="audit-log-list" style="display:flex;flex-direction:column;gap:0"></div>
@@ -3901,7 +3918,7 @@ html body.light-mode .donut-inner span { color:var(--text) !important; }
         <div class="card">
           <div class="card-header">
             <div class="card-title">Access Requests</div>
-            <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px" onclick="loadAccessRequests()">🔄 Refresh</button>
+            <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px" onclick="loadAccessRequests()">Refresh</button>
           </div>
           <div id="requests-list" style="display:flex;flex-direction:column;gap:12px;padding-top:8px">
             <div style="text-align:center;padding:30px;color:var(--text2)">Loading requests...</div>
@@ -3927,8 +3944,8 @@ html body.light-mode .donut-inner span { color:var(--text) !important; }
       <div id="admin-users" style="display:none">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">👥 All Registered Users</div>
-            <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px" onclick="loadAllUsers()">🔄 Refresh</button>
+            <div class="card-title">All Registered Users</div>
+            <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px" onclick="loadAllUsers()">Refresh</button>
           </div>
           <!-- Summary stats -->
           <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px" id="users-stats">
@@ -3938,7 +3955,7 @@ html body.light-mode .donut-inner span { color:var(--text) !important; }
             </div>
             <div style="background:var(--bg3);border-radius:12px;padding:14px;text-align:center">
               <div style="font-size:22px;font-weight:900;color:#c4b5fd" id="stat-admins">—</div>
-              <div style="font-size:11px;color:var(--text2);margin-top:3px">Admins 👑</div>
+              <div style="font-size:11px;color:var(--text2);margin-top:3px">Admins </div>
             </div>
             <div style="background:var(--bg3);border-radius:12px;padding:14px;text-align:center">
               <div style="font-size:22px;font-weight:900;color:var(--success)" id="stat-active-users">—</div>
@@ -3951,7 +3968,7 @@ html body.light-mode .donut-inner span { color:var(--text) !important; }
           </div>
           <!-- Search -->
           <div style="margin-bottom:16px">
-            <input class="form-input" id="users-search" placeholder="🔍 Search by name, email or role..." oninput="filterUsers(this.value)" style="width:100%" />
+            <input class="form-input" id="users-search" placeholder="Search by name, email or role..." oninput="filterUsers(this.value)" style="width:100%" />
           </div>
           <!-- Users list -->
           <div id="all-users-list">
@@ -3962,7 +3979,7 @@ html body.light-mode .donut-inner span { color:var(--text) !important; }
         <!-- OTHER REGISTERED USERS — no hidden accounts anywhere in the system -->
         <div class="card" style="margin-top:16px">
           <div class="card-header">
-            <div class="card-title">🌐 Other Users in the System</div>
+            <div class="card-title">Other Users in the System</div>
           </div>
           <div style="font-size:12px;color:var(--text2);padding:0 0 12px">Everyone registered project-wide who isn't a member of this workspace — either in another workspace, or with no workspace at all.</div>
           <div id="other-users-list"></div>
@@ -3977,8 +3994,8 @@ html body.light-mode .donut-inner span { color:var(--text) !important; }
               <div class="card-subtitle">All workspaces — click one to see its members</div>
             </div>
             <div style="display:flex;gap:8px">
-              <button class="btn btn-ghost" style="font-size:12px;padding:6px 14px" onclick="openNewOrgModal()">🏢 New Workspace</button>
-              <button class="btn btn-primary" style="font-size:12px;padding:6px 14px" onclick="openInviteModal()">✉️ Invite Member</button>
+              <button class="btn btn-ghost" style="font-size:12px;padding:6px 14px" onclick="openNewOrgModal()">New Workspace</button>
+              <button class="btn btn-primary" style="font-size:12px;padding:6px 14px" onclick="openInviteModal()">Invite Member</button>
             </div>
           </div>
           <!-- Orgs list -->
@@ -4002,8 +4019,8 @@ html body.light-mode .donut-inner span { color:var(--text) !important; }
           <div class="card-header">
             <div class="card-title">All Leads — All Users</div>
             <div style="display:flex;gap:8px">
-              <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px" onclick="exportAllLeadsCSV()">⬇️ Export CSV</button>
-              <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px" onclick="loadAllLeads()">🔄 Refresh</button>
+              <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px" onclick="exportAllLeadsCSV()">Export CSV</button>
+              <button class="btn btn-ghost" style="font-size:12px;padding:6px 12px" onclick="loadAllLeads()">Refresh</button>
             </div>
           </div>
           <div class="table-wrap">
@@ -4059,7 +4076,7 @@ html body.light-mode .donut-inner span { color:var(--text) !important; }
     <div class="modal-overlay" id="invite-modal">
       <div class="modal" style="max-width:480px">
         <div class="modal-header">
-          <div class="modal-title">➕ Add Team Member</div>
+          <div class="modal-title">Add team member</div>
           <div class="modal-close" onclick="closeInviteModal()">✕</div>
         </div>
 
@@ -4069,17 +4086,17 @@ html body.light-mode .donut-inner span { color:var(--text) !important; }
           <label class="form-label" style="margin-bottom:10px;display:block">Select Role</label>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px" id="role-cards">
             <div class="role-card" id="rc-admin" onclick="selectRole('admin')" style="border:2px solid var(--border);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;transition:all 0.2s;background:var(--bg2)">
-              <div style="font-size:24px;margin-bottom:6px">👑</div>
+              <div class="nx-plan-ic" style="margin:0 auto 8px"><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
               <div style="font-size:12px;font-weight:700;color:var(--text)">Admin</div>
               <div style="font-size:10px;color:var(--text2);margin-top:3px">Full access</div>
             </div>
             <div class="role-card" id="rc-manager" onclick="selectRole('manager')" style="border:2px solid var(--border);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;transition:all 0.2s;background:var(--bg2)">
-              <div style="font-size:24px;margin-bottom:6px">🧑‍💼</div>
+              <div class="nx-plan-ic" style="margin:0 auto 8px"><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="2" y1="13" x2="22" y2="13"/></svg></div>
               <div style="font-size:12px;font-weight:700;color:var(--text)">Manager</div>
               <div style="font-size:10px;color:var(--text2);margin-top:3px">Team leads</div>
             </div>
             <div class="role-card" id="rc-sales" onclick="selectRole('sales')" style="border:2px solid var(--border);border-radius:14px;padding:14px 10px;text-align:center;cursor:pointer;transition:all 0.2s;background:var(--bg2)">
-              <div style="font-size:24px;margin-bottom:6px">🎯</div>
+              <div class="nx-plan-ic" style="margin:0 auto 8px"><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
               <div style="font-size:12px;font-weight:700;color:var(--text)">Sales Rep</div>
               <div style="font-size:10px;color:var(--text2);margin-top:3px">Own leads only</div>
             </div>
@@ -4105,15 +4122,15 @@ html body.light-mode .donut-inner span { color:var(--text) !important; }
 
         <!-- Permission summary -->
         <div id="perm-summary" style="display:none;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:16px">
-          <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:8px">🔐 Permissions for this role:</div>
+          <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:8px">Permissions for this role:</div>
           <div id="perm-list" style="display:flex;flex-direction:column;gap:5px;font-size:12px"></div>
         </div>
 
-        <div style="font-size:12px;color:var(--text2);margin-bottom:12px">✉️ They'll get an email with a secure link to set their own password and sign in.</div>
+        <div style="font-size:12px;color:var(--text2);margin-bottom:12px">They'll get an email with a secure link to set their own password and sign in.</div>
 
         <div style="display:flex;gap:10px;margin-bottom:10px">
           <button class="btn btn-ghost" style="flex:1" onclick="closeInviteModal()">Cancel</button>
-          <button class="btn btn-primary" style="flex:2" onclick="createMemberAccount('email')">✉️ Send Invite</button>
+          <button class="btn btn-primary" style="flex:2" onclick="createMemberAccount('email')">Send Invite</button>
         </div>
         <div style="text-align:center">
           <button onclick="createMemberAccount('link')" style="background:none;border:none;color:var(--text2);cursor:pointer;font-size:12px;text-decoration:underline;font-family:inherit">Or generate a link to send yourself (WhatsApp, etc.)</button>
@@ -4123,7 +4140,7 @@ html body.light-mode .donut-inner span { color:var(--text) !important; }
         <!-- LINK READY VIEW -->
         <div id="invite-link-view" style="display:none">
           <div style="text-align:center;padding:6px 0 18px">
-            <div style="font-size:38px;margin-bottom:8px">✅</div>
+            <div style="font-size:38px;margin-bottom:8px"></div>
             <div style="font-size:15px;font-weight:700;color:var(--text)" id="il-title">Invite link ready</div>
             <div style="font-size:12px;color:var(--text2);margin-top:4px" id="il-sub">Send this to them — it lets them set a password and join.</div>
           </div>
@@ -4131,8 +4148,8 @@ html body.light-mode .donut-inner span { color:var(--text) !important; }
             <input class="form-input" id="il-link" readonly style="font-size:11px;direction:ltr;text-align:left" />
           </div>
           <div style="display:flex;gap:10px;margin-bottom:10px">
-            <button class="btn btn-ghost" style="flex:1" onclick="copyInviteLink()">📋 Copy Link</button>
-            <a id="il-wa-btn" href="#" target="_blank" class="btn btn-primary" style="flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center">💬 Send via WhatsApp</a>
+            <button class="btn btn-ghost" style="flex:1" onclick="copyInviteLink()">Copy Link</button>
+            <a id="il-wa-btn" href="#" target="_blank" class="btn btn-primary" style="flex:1;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center">Send via WhatsApp</a>
           </div>
           <button class="btn btn-ghost" style="width:100%" onclick="closeInviteModal()">Done</button>
         </div>
@@ -4144,7 +4161,7 @@ html body.light-mode .donut-inner span { color:var(--text) !important; }
       <div class="card" style="margin-bottom:16px">
         <div class="card-header">
           <div>
-            <div class="card-title">🎨 White-Label Branding</div>
+            <div class="card-title">White-Label Branding</div>
             <div class="card-subtitle">Customize how each client sees their CRM</div>
           </div>
         </div>
@@ -4191,9 +4208,9 @@ html body.light-mode .donut-inner span { color:var(--text) !important; }
           </div>
 
           <div style="display:flex;gap:10px">
-            <button onclick="saveBranding()" class="btn btn-primary" style="padding:10px 24px">💾 Save Branding</button>
-            <button onclick="applyBrandingNow()" class="btn btn-ghost" style="padding:10px 24px">👁 Preview Now</button>
-            <button onclick="resetBranding()" class="btn btn-ghost" style="padding:10px 24px;color:var(--danger)">↩ Reset to Default</button>
+            <button onclick="saveBranding()" class="btn btn-primary" style="padding:10px 24px">Save Branding</button>
+            <button onclick="applyBrandingNow()" class="btn btn-ghost" style="padding:10px 24px">Preview Now</button>
+            <button onclick="resetBranding()" class="btn btn-ghost" style="padding:10px 24px;color:var(--danger)">Reset to Default</button>
           </div>
         </div>
       </div>
@@ -9903,7 +9920,7 @@ let _allUsersCache = [];
 async function loadAllUsers() {
   const list = document.getElementById('all-users-list');
   if(!list) return;
-  list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text2)">⏳ Loading users...</div>';
+  list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text2)">Loading users…</div>';
 
   try {
     // ALL org_members project-wide — this is what lets us show who's a member
@@ -10036,9 +10053,9 @@ function renderUsersList(users) {
   }
 
   const roleInfo = {
-    admin:   { icon:'👑', color:document.body.classList.contains('light-mode')?'#6d28d9':'#c4b5fd', bg:'rgba(139,92,246,0.15)', label:'Admin' },
-    manager: { icon:'🧑‍💼', color:document.body.classList.contains('light-mode')?'#1d4ed8':'#93c5fd', bg:'rgba(59,130,246,0.15)', label:'Manager' },
-    sales:   { icon:'🎯', color:document.body.classList.contains('light-mode')?'#047857':'#6ee7b7', bg:'rgba(16,185,129,0.15)', label:'Sales Rep' },
+    admin:   { icon:'', color:document.body.classList.contains('light-mode')?'#6d28d9':'#c4b5fd', bg:'rgba(139,92,246,0.15)', label:'Admin' },
+    manager: { icon:'', color:document.body.classList.contains('light-mode')?'#1d4ed8':'#93c5fd', bg:'rgba(59,130,246,0.15)', label:'Manager' },
+    sales:   { icon:'', color:document.body.classList.contains('light-mode')?'#047857':'#6ee7b7', bg:'rgba(16,185,129,0.15)', label:'Sales Rep' },
   };
 
   list.innerHTML = users.map(u => {
@@ -10066,9 +10083,9 @@ function renderUsersList(users) {
       <!-- Actions -->
       ${!isMe ? ('<div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">' +
         '<select onchange="changeUserRole(\'' + u.id + '\',\'' + (u.user_id||u.id) + '\', this.value)" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:5px 8px;font-size:11px;cursor:pointer;font-family:inherit">' +
-          '<option value="admin" ' + (u.role==='admin'?'selected':'') + '>👑 Admin</option>' +
-          '<option value="manager" ' + (u.role==='manager'?'selected':'') + '>🧑‍💼 Manager</option>' +
-          '<option value="sales" ' + (u.role==='sales'?'selected':'') + '>🎯 Sales</option>' +
+          '<option value="admin" ' + (u.role==='admin'?'selected':'') + '>Admin</option>' +
+          '<option value="manager" ' + (u.role==='manager'?'selected':'') + '>Manager</option>' +
+          '<option value="sales" ' + (u.role==='sales'?'selected':'') + '>Sales</option>' +
         '</select>' +
         '<button onclick="removeUserAccess(\'' + u.id + '\',\'' + (u.user_id||u.id) + '\',\'' + u.name + '\')" ' +
           'style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.25);color:var(--danger);border-radius:8px;padding:5px 10px;font-size:11px;cursor:pointer;font-family:inherit;font-weight:600">' +
@@ -10122,7 +10139,7 @@ async function restoreUserAccess(memberId, userId) {
 
 async function changeUserRole(memberId, userId, newRole) {
   try {
-    const roleLabels = { admin:'Admin 👑', manager:'Manager 🧑‍💼', sales:'Sales Rep 🎯' };
+    const roleLabels = { admin:'Admin', manager:'Manager', sales:'Sales Rep' };
     // Update org_members — the only real source of truth for role
     await fetch(SUPABASE_URL + '/rest/v1/org_members?user_id=eq.' + userId, {
       method:'PATCH', headers:{ ...HEADERS, 'Prefer':'return=minimal' },
@@ -10176,9 +10193,9 @@ async function loadTeam() {
     teamMembers = data;
     const validRoles = ['admin','manager','sales'];
     const roleColors = {
-      admin: { bg:'rgba(139,92,246,0.15)', color:document.body.classList.contains('light-mode')?'#6d28d9':'#c4b5fd', icon:'👑' },
-      manager: { bg:'rgba(59,130,246,0.15)', color:document.body.classList.contains('light-mode')?'#1d4ed8':'#93c5fd', icon:'🧑‍💼' },
-      sales: { bg:'rgba(16,185,129,0.15)', color:document.body.classList.contains('light-mode')?'#047857':'#6ee7b7', icon:'🎯' },
+      admin: { bg:'rgba(139,92,246,0.15)', color:document.body.classList.contains('light-mode')?'#6d28d9':'#c4b5fd', icon:'' },
+      manager: { bg:'rgba(59,130,246,0.15)', color:document.body.classList.contains('light-mode')?'#1d4ed8':'#93c5fd', icon:'' },
+      sales: { bg:'rgba(16,185,129,0.15)', color:document.body.classList.contains('light-mode')?'#047857':'#6ee7b7', icon:'' },
     };
     list.innerHTML = data.map(m => {
       const p = profileMap[m.user_id];
@@ -10194,7 +10211,7 @@ async function loadTeam() {
       const hasSignedIn = status && (status.confirmed_at || status.last_sign_in_at);
       const statusBadge = hasSignedIn
         ? '<span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(16,185,129,0.15);color:var(--success)">✅ Active</span>'
-        : '<span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(245,158,11,0.15);color:#f59e0b">⏳ Pending invite</span>';
+        : '<span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:rgba(245,158,11,0.15);color:#f59e0b">Pending invite</span>';
       return `<div class="team-card" style="display:flex;align-items:center;gap:14px;padding:16px;background:var(--bg3);border:1px solid var(--border);border-radius:14px;margin-bottom:10px">
         <div style="width:46px;height:46px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,var(--accent),var(--accent3));display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff">${initials}</div>
         <div style="flex:1;min-width:0">
@@ -10211,11 +10228,11 @@ async function loadTeam() {
           <div style="display:flex;flex-direction:column;gap:6px;flex-shrink:0">
           ${(!isMe && isSuperAdmin) ?
           '<select onchange="changeTeamMemberRole(\'' + m.user_id + '\', this.value)" style="background:var(--bg2);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:5px 8px;font-size:11px;cursor:pointer;font-family:inherit">' +
-          '<option value=\"admin\" ' + (role==='admin'?'selected':'') + '>👑 Admin</option>' +
-          '<option value=\"manager\" ' + (role==='manager'?'selected':'') + '>🧑‍💼 Manager</option>' +
-          '<option value=\"sales\" ' + (role==='sales'?'selected':'') + '>🎯 Sales</option>' +
+          '<option value=\"admin\" ' + (role==='admin'?'selected':'') + '>Admin</option>' +
+          '<option value=\"manager\" ' + (role==='manager'?'selected':'') + '>Manager</option>' +
+          '<option value=\"sales\" ' + (role==='sales'?'selected':'') + '>Sales</option>' +
           '</select>' +
-          '<button onclick="removeTeamMember(\'' + m.user_id + '\',\'' + safeName + '\')" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:var(--danger);border-radius:8px;padding:5px 8px;font-size:11px;cursor:pointer;font-family:inherit">🚫 Remove</button>'
+          '<button onclick="removeTeamMember(\'' + m.user_id + '\',\'' + safeName + '\')" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2);color:var(--danger);border-radius:8px;padding:5px 8px;font-size:11px;cursor:pointer;font-family:inherit">Remove</button>'
           : '<div style="font-size:11px;color:var(--text2);padding:4px">' + (isMe ? 'Your account' : '') + '</div>'}
         </div>
       </div>`; }).join('');
@@ -10347,13 +10364,21 @@ async function changeTeamMemberRole(userId, newRole) {
     });
     const changed = r.ok ? await r.json().catch(() => []) : [];
     if(!r.ok || !changed.length) { showToast('❌ Only the NexCRM owner can change roles'); loadTeam(); return; }
-    const roleLabels = { admin:'Admin 👑', manager:'Manager 🧑‍💼', sales:'Sales Rep 🎯' };
+    const roleLabels = { admin:'Admin', manager:'Manager', sales:'Sales Rep' };
     showToast('✅ Role changed to ' + (roleLabels[newRole]||newRole));
     loadTeam();
   } catch(e) { showToast('❌ Error changing role'); }
 }
 
 // ─── ALL LEADS (ADMIN VIEW) ────────────────────────────────────
+let nxAllLeadsShown = 200;
+function nxRenderAllLeads() {
+  const tbody = document.getElementById('admin-leads-tbody'); if (!tbody || !window._nxAllLeadRow) return;
+  const ar = (typeof currentLang !== 'undefined' && currentLang === 'ar');
+  const left = allLeads.length - nxAllLeadsShown;
+  tbody.innerHTML = allLeads.slice(0, nxAllLeadsShown).map(window._nxAllLeadRow).join('') +
+    (left > 0 ? '<tr><td colspan="9" style="padding:10px"><button type="button" class="nx-col-more" onclick="nxAllLeadsShown += 200; nxRenderAllLeads()">' + (ar ? 'عرض 200 أخرى · ' + left.toLocaleString() + ' متبقٍ' : 'Show 200 more · ' + left.toLocaleString() + ' left') + '</button></td></tr>' : '');
+}
 async function loadAllLeads() {
   const tbody = document.getElementById('admin-leads-tbody');
   tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--text2)">Loading...</td></tr>';
@@ -10372,7 +10397,7 @@ async function loadAllLeads() {
       tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--text2)">No leads found</td></tr>';
       return;
     }
-    tbody.innerHTML = allLeads.map(l => `
+    window._nxAllLeadRow = l => `
       <tr>
         <td><div style="font-weight:600">${l.name||'—'}</div></td>
         <td><div style="color:var(--text2)">${l.company||'—'}</div></td>
@@ -10391,10 +10416,11 @@ async function loadAllLeads() {
         </td>
         <td><div style="color:var(--text2);font-size:11px">${l.user_id ? l.user_id.substring(0,8)+'...' : 'unknown'}</div></td>
         <td>
-          <button class="action-btn btn-delete" onclick="adminDeleteLead(${l.id})" title="Delete">🗑️</button>
+          <button class="action-btn btn-delete" onclick="adminDeleteLead(${l.id})" title="Delete"><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
         </td>
       </tr>
-    `).join('');
+    `;
+    nxAllLeadsShown = 200; nxRenderAllLeads();
   } catch(e) { console.error(e); tbody.innerHTML = '<tr><td colspan="8" style="color:var(--danger);padding:20px">Error loading leads</td></tr>'; }
 }
 
@@ -10420,7 +10446,7 @@ function exportAllLeadsCSV() {
 async function loadAuditLog() {
   const list = document.getElementById('audit-log-list');
   if(!list) return;
-  list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text2)">⏳ Loading...</div>';
+  list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text2)">Loading…</div>';
   try {
     const __reqOrg = currentOrg ? currentOrg.id : null;
     const orgFilter = currentOrg ? '&org_id=eq.' + currentOrg.id : '';
@@ -11031,33 +11057,33 @@ function renderDonut(data) {
 
 
     <!-- BILLING PANEL -->
-      <div id="admin-billing" style="display:none">
+      <div id="admin-billing" class="nx-billing" style="display:none">
         <div class="card" style="margin-bottom:16px">
           <div class="card-header">
-            <div class="card-title">💳 Subscription & Billing</div>
+            <div class="card-title">Subscription &amp; billing</div>
             <div style="font-size:12px;color:var(--text2)">Powered by Moyasar</div>
           </div>
           <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px">
             <div style="border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center;background:var(--bg2)">
-              <div style="font-size:22px;margin-bottom:8px">⭐</div>
+              <div class="nx-plan-ic"><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
               <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px">Starter</div>
               <div style="font-size:24px;font-weight:800;color:var(--text);margin-bottom:4px">349 <span style="font-size:13px;font-weight:400;color:var(--text2)">SAR/mo</span></div>
-              <div style="font-size:11px;color:var(--text2);margin-bottom:16px;line-height:1.7">3 users • Unlimited leads<br/>1 workspace</div>
+              <ul class="nx-plan-list"><li><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>3 users</span></li><li><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Unlimited leads</span></li><li><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>1 workspace</span></li></ul>
               <button onclick="openMoyasar('starter',349)" class="btn btn-ghost" style="width:100%;font-size:12px">Subscribe</button>
             </div>
             <div style="border:2px solid var(--accent);border-radius:16px;padding:20px;text-align:center;background:rgba(59,130,246,0.04);position:relative">
               <div style="position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:3px 12px;border-radius:20px">Most Popular</div>
-              <div style="font-size:22px;margin-bottom:8px">🚀</div>
+              <div class="nx-plan-ic"><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
               <div style="font-size:14px;font-weight:700;color:var(--accent);margin-bottom:4px">Pro</div>
               <div style="font-size:24px;font-weight:800;color:var(--text);margin-bottom:4px">699 <span style="font-size:13px;font-weight:400;color:var(--text2)">SAR/mo</span></div>
-              <div style="font-size:11px;color:var(--text2);margin-bottom:16px;line-height:1.7">10 users • AI scoring<br/>AI WhatsApp replies</div>
+              <ul class="nx-plan-list"><li><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>10 users</span></li><li><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>AI lead scoring</span></li><li><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>AI WhatsApp replies</span></li></ul>
               <button onclick="openMoyasar('pro',699)" class="btn btn-primary" style="width:100%;font-size:12px">Subscribe</button>
             </div>
             <div style="border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center;background:var(--bg2)">
-              <div style="font-size:22px;margin-bottom:8px">🏢</div>
+              <div class="nx-plan-ic"><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 21v-4h6v4"/><path d="M8 7h.01M12 7h.01M16 7h.01M8 11h.01M12 11h.01M16 11h.01"/></svg></div>
               <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px">Agency</div>
               <div style="font-size:24px;font-weight:800;color:var(--text);margin-bottom:4px">1,199 <span style="font-size:13px;font-weight:400;color:var(--text2)">SAR/mo</span></div>
-              <div style="font-size:11px;color:var(--text2);margin-bottom:16px;line-height:1.7">Unlimited • Multi-workspace<br/>White label</div>
+              <ul class="nx-plan-list"><li><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Unlimited users</span></li><li><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Multiple workspaces</span></li><li><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>White label</span></li></ul>
               <button onclick="openMoyasar('agency',1199)" class="btn btn-ghost" style="width:100%;font-size:12px">Subscribe</button>
             </div>
           </div>
@@ -11065,12 +11091,12 @@ function renderDonut(data) {
             <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:12px">Add-ons</div>
             <div style="display:flex;gap:12px;flex-wrap:wrap">
               <div style="border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;flex:1;min-width:180px;background:var(--bg2)">
-                <div style="font-size:20px">🤖</div>
+                <div class="nx-plan-ic sm"><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></div>
                 <div style="flex:1"><div style="font-size:12px;font-weight:700;color:var(--text)">Lead Generator AI</div><div style="font-size:11px;color:var(--text2)">SAR 200/mo</div></div>
                 <button onclick="openMoyasar('lead-gen',200)" class="btn btn-ghost" style="font-size:11px;padding:5px 12px">Add</button>
               </div>
               <div style="border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;flex:1;min-width:180px;background:var(--bg2)">
-                <div style="font-size:20px">📱</div>
+                <div class="nx-plan-ic sm"><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg></div>
                 <div style="flex:1"><div style="font-size:12px;font-weight:700;color:var(--text)">All Social Bundle</div><div style="font-size:11px;color:var(--text2)">SAR 350/mo</div></div>
                 <button onclick="openMoyasar('social',350)" class="btn btn-ghost" style="font-size:11px;padding:5px 12px">Add</button>
               </div>
@@ -11087,7 +11113,7 @@ function renderDonut(data) {
       <div id="admin-integrations" style="display:none">
         <div class="card" style="margin-bottom:16px">
           <div class="card-header">
-            <div class="card-title">🔗 Outgoing Webhook</div>
+            <div class="card-title">Outgoing Webhook</div>
             <div style="font-size:12px;color:var(--text2)">Send new lead events to Zapier, Make.com, or any URL</div>
           </div>
           <div style="font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.7">
@@ -11098,12 +11124,12 @@ function renderDonut(data) {
           <label style="font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:6px">Webhook URL</label>
           <input id="outgoing-webhook-input" type="url" placeholder="https://hooks.zapier.com/hooks/catch/..." style="width:100%;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-size:13px;outline:none;font-family:inherit;margin-bottom:12px"/>
           <button onclick="saveOutgoingWebhook()" class="btn btn-primary" style="font-size:13px">Save Webhook URL</button>
-          <span id="webhook-save-status" style="font-size:12px;color:var(--success);margin-left:10px;display:none">✅ Saved</span>
+          <span id="webhook-save-status" style="font-size:12px;color:var(--success);margin-left:10px;display:none">Saved</span>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📥 Incoming Webhook (Add Leads From Anywhere)</div>
+            <div class="card-title">Incoming Webhook (Add Leads From Anywhere)</div>
             <div style="font-size:12px;color:var(--text2)">Let Zapier, Google Forms, or any tool create leads here</div>
           </div>
           <div style="font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.7">
@@ -11113,20 +11139,20 @@ function renderDonut(data) {
           <label style="font-size:12px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:6px">Your Incoming Webhook URL</label>
           <div style="display:flex;gap:8px;margin-bottom:14px">
             <input id="incoming-webhook-display" type="text" readonly style="flex:1;padding:10px 14px;border-radius:10px;border:1px solid var(--border);background:var(--bg3);color:var(--text2);font-size:12px;outline:none;font-family:monospace"/>
-            <button onclick="copyIncomingWebhook()" class="btn btn-ghost" style="font-size:12px;white-space:nowrap">📋 Copy</button>
-            <button onclick="sendTestLead()" class="btn btn-primary" style="font-size:12px;white-space:nowrap">🧪 Send Test Lead</button>
+            <button onclick="copyIncomingWebhook()" class="btn btn-ghost" style="font-size:12px;white-space:nowrap">Copy</button>
+            <button onclick="sendTestLead()" class="btn btn-primary" style="font-size:12px;white-space:nowrap">Send Test Lead</button>
           </div>
           <div style="background:var(--bg3);border-radius:10px;padding:14px;font-size:12px;color:var(--text2);line-height:1.7">
             <strong style="color:var(--text)">Expected JSON body:</strong><br/>
             <code style="font-size:11px">{"name": "...", "phone": "...", "email": "...", "company": "...", "source": "Zapier", "value": 5000, "notes": "..."}</code><br/><br/>
             Only <code>name</code>, <code>phone</code>, or <code>email</code> is required — send whichever you have.
           </div>
-          <button onclick="regenerateWebhookSecret()" class="btn btn-ghost" style="font-size:12px;margin-top:14px;color:var(--danger)">🔄 Regenerate Secret (invalidates old URL)</button>
+          <button onclick="regenerateWebhookSecret()" class="btn btn-ghost" style="font-size:12px;margin-top:14px;color:var(--danger)">Regenerate Secret (invalidates old URL)</button>
         </div>
 
         <div class="card" style="margin-top:16px">
           <div class="card-header">
-            <div class="card-title">📲 Capture Leads from Social Ads (TikTok, Instagram, Snapchat)</div>
+            <div class="card-title">Capture Leads from Social Ads (TikTok, Instagram, Snapchat)</div>
             <div style="font-size:12px;color:var(--text2)">How real ad-form submissions reach this CRM, platform by platform</div>
           </div>
           <div style="font-size:13px;color:var(--text2);margin-bottom:16px;line-height:1.7">
@@ -11229,7 +11255,7 @@ function renderDonut(data) {
     <div class="modal-overlay" id="moyasar-modal">
       <div class="modal" style="max-width:460px">
         <div class="modal-header">
-          <div class="modal-title">💳 Complete Payment</div>
+          <div class="modal-title">Complete Payment</div>
           <div class="modal-close" onclick="closeMoyasar()">✕</div>
         </div>
         <div id="moyasar-summary" style="background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:16px;font-size:13px;line-height:1.8"></div>
@@ -11252,7 +11278,7 @@ function renderDonut(data) {
           <input class="form-input" id="pay-name" placeholder="Name as on card"/>
         </div>
         <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;font-size:11px;color:var(--text2)">
-          🔒 Secured by Moyasar · PCI DSS Compliant · MADA · Visa · Mastercard · Apple Pay
+          Secured by Moyasar · PCI DSS Compliant · MADA · Visa · Mastercard · Apple Pay
         </div>
         <button class="btn btn-primary" style="width:100%" id="pay-submit-btn" onclick="submitMoyasar()">Pay Now</button>
       </div>
@@ -11297,7 +11323,7 @@ function renderDonut(data) {
           <input type="file" id="file-input" accept=".csv,.xlsx,.xls,.tsv,.txt" style="display:none" onchange="handleFileSelect(event)" />
 
           <div style="background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.15);border-radius:10px;padding:12px 14px;font-size:12px;color:var(--text2)">
-            💡 Your file should have columns: <b style="color:var(--accent)">name, company, source, status, value, email, phone</b> — any order, extra columns are ignored
+            Your file should have columns: <b style="color:var(--accent)">name, company, source, status, value, email, phone</b> — any order, extra columns are ignored
           </div>
         </div>
 
