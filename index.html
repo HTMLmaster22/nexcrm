@@ -11122,7 +11122,7 @@ function renderDonut(data) {
               </div>
               <div style="border:1px solid var(--border);border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;flex:1;min-width:180px;background:var(--bg2)">
                 <div class="nx-plan-ic sm"><svg class="nx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/></svg></div>
-                <div style="flex:1"><div style="font-size:12px;font-weight:700;color:var(--text)" data-en="AI pack, 500 actions" data-ar="باقة الذكاء الاصطناعي، 500 عملية">AI pack, 500 actions</div><div style="font-size:11px;color:var(--text2)">SAR 79/mo</div></div>
+                <div style="flex:1"><div style="font-size:12px;font-weight:700;color:var(--text)" data-en="AI pack, 300 actions" data-ar="باقة الذكاء الاصطناعي، 300 عملية">AI pack, 300 actions</div><div style="font-size:11px;color:var(--text2)">SAR 79/mo</div></div>
                 <button onclick="openMoyasar('ai-pack',79)" class="btn btn-ghost" style="font-size:11px;padding:5px 12px">Add</button>
               </div>
             </div>
@@ -15827,13 +15827,13 @@ let _moyasarAmount = 0;
 
 function openMoyasar(plan, amount) {
   if (!PAYMENTS_LIVE) {
-    const names = { starter:'Starter', pro:'Pro', agency:'Agency', 'lead-gen':'Lead Generator add-on', social:'All Social Bundle add-on', 'ai-pack':'AI pack (500 actions)' };
+    const names = { starter:'Starter', pro:'Pro', agency:'Agency', 'lead-gen':'Lead Generator add-on', social:'All Social Bundle add-on', 'ai-pack':'AI pack (300 actions)' };
     contactForUpgrade((names[plan] || plan) + ' (SAR ' + Number(amount).toLocaleString() + '/month)');
     return;
   }
   _moyasarPlan = plan;
   _moyasarAmount = amount;
-  const planNames = {'starter':'Starter Plan','pro':'Pro Plan','agency':'Agency Plan','lead-gen':'Lead Generator AI Add-on','social':'All Social Bundle Add-on','ai-pack':'AI pack (500 actions)'};
+  const planNames = {'starter':'Starter Plan','pro':'Pro Plan','agency':'Agency Plan','lead-gen':'Lead Generator AI Add-on','social':'All Social Bundle Add-on','ai-pack':'AI pack (300 actions)'};
   const summary = document.getElementById('moyasar-summary');
   if(summary) {
     summary.innerHTML =
