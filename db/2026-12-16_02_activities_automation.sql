@@ -109,7 +109,7 @@ create policy sequence_enrollments_access on public.sequence_enrollments for all
 
 -- ── Engine ────────────────────────────────────────────────────────────────
 create or replace function public.nx_fill(p_text text, p_name text, p_company text)
-returns text language sql immutable as $$
+returns text language sql immutable set search_path to 'public' as $$
   select replace(replace(coalesce(p_text, ''), '{name}', coalesce(p_name, '')), '{company}', coalesce(p_company, ''))
 $$;
 
@@ -181,13 +181,15 @@ declare
 begin
   for r in select * from automation_rules where enabled and (p_org is null or org_id = p_org) order by id loop
     begin
+      v_cap := least(greatest(coalesce((r.config->>'max_open')::int, case when r.trigger = 'no_activity' then 50 else 100 end), 1), 500);
+      select count(*) into v_open from activities where rule_id = r.id and done_at is null and due_at is not null;
       if r.trigger = 'lead_created' then
         for rec in
           select l.id from leads l
            where l.org_id = r.org_id and l.created_at > r.created_at
              and (coalesce(r.config->>'source', '') = '' or l.source = r.config->>'source')
              and not exists (select 1 from automation_log g where g.rule_id = r.id and g.lead_id = l.id and g.step = 'created')
-           order by l.id limit 200
+           order by l.id limit least(200, greatest(v_cap - v_open, 0))
         loop
           v_total := v_total + nx_apply_actions(r.id, rec.id, r.actions, 'created');
         end loop;
@@ -206,11 +208,9 @@ begin
 
       elsif r.trigger = 'no_activity' then
         v_days := least(greatest(coalesce((r.config->>'days')::int, 7), 1), 365);
-        v_cap  := least(greatest(coalesce((r.config->>'max_open')::int, 50), 1), 500);
         select coalesce(array_agg(x), array['New','In Progress']) into v_statuses
           from jsonb_array_elements_text(coalesce(r.config->'statuses', '[]'::jsonb)) x;
         if array_length(v_statuses, 1) is null then v_statuses := array['New','In Progress']; end if;
-        select count(*) into v_open from activities where rule_id = r.id and done_at is null and due_at is not null;
         for rec in
           select l.id, t.last_touch
             from leads l
@@ -250,12 +250,13 @@ begin
                           and coalesce(a.done_at, a.created_at) > e.started_at);
 
         for st in select * from jsonb_array_elements(coalesce(r.config->'steps', '[]'::jsonb)) loop
+          select count(*) into v_open from activities where rule_id = r.id and done_at is null and due_at is not null;
           for rec in
             select e.lead_id from sequence_enrollments e join leads l on l.id = e.lead_id and l.org_id = r.org_id
              where e.rule_id = r.id and e.stopped_at is null
                and e.started_at + make_interval(days => least(greatest(coalesce((st->>'day')::int, 1), 0), 365)) <= now()
                and not exists (select 1 from automation_log g where g.rule_id = r.id and g.lead_id = e.lead_id and g.step = 'seq:' || (st->>'day'))
-             order by e.id limit 200
+             order by e.id limit least(200, greatest(v_cap - v_open, 0))
           loop
             v_total := v_total + nx_apply_actions(r.id, rec.lead_id,
               jsonb_build_array(jsonb_build_object('do', 'task', 'type', coalesce(st->>'type', 'call'),

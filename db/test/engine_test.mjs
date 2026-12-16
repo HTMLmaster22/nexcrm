@@ -142,6 +142,14 @@ r = await cq('99999999-9999-4999-8999-999999999999', 'ai_text'); ok('a user with
 const u = await q(`select * from nx_usage($1)`, [A]); ok('usage is not visible without membership', u.length === 0, u.length);
 x = await asUser(U1, `select kind, used, allowance, addon from nx_usage($1) where kind in ('ai_text','ai_video') order by kind`, [A]);
 ok('usage meter adds up', x.rows && x.rows[0].used === 50 && x.rows[0].allowance === 50 && x.rows[1].used === 3 && x.rows[1].addon === 3, x);
+
+console.log('\n7. Bulk add does not flood');
+const r7 = await rule(A, 'Bulk', 'lead_created', { max_open: 5 }, [{ do: 'task', type: 'call', title: 'Call {name}', due_days: 0 }]);
+for (let i = 0; i < 12; i++) await lead(A, 'Bulk ' + i);
+await tick(); await tick();
+ok('only 5 open tasks after 12 leads arrive at once', (await q(`select count(*)::int n from activities where rule_id=$1 and done_at is null`, [r7]))[0].n === 5);
+await q(`update activities set done_at = now() where rule_id=$1`, [r7]); await tick();
+ok('the next 5 come once the first are done', (await q(`select count(*)::int n from activities where rule_id=$1`, [r7]))[0].n === 10);
 const errs = await q(`select id, last_error from automation_rules where last_error is not null`); ok('no rule recorded an error', errs.length === 0, errs);
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
