@@ -29,7 +29,8 @@ grant select, insert, update, delete on public.activities to authenticated;
 drop policy if exists activities_access on public.activities;
 create policy activities_access on public.activities for all
   using      (is_super_admin() or org_id in (select get_user_org_ids()) or (org_id is null and created_by = auth.uid()))
-  with check (is_super_admin() or org_id in (select get_user_org_ids()) or (org_id is null and created_by = auth.uid()));
+  with check ((is_super_admin() or org_id in (select get_user_org_ids()) or (org_id is null and created_by = auth.uid()))
+              and (lead_id is null or exists (select 1 from public.leads l where l.id = activities.lead_id and l.org_id is not distinct from activities.org_id)));
 
 create or replace function public.nx_can_manage(p_org uuid)
 returns boolean language sql stable security definer set search_path to 'public' as $$
@@ -102,7 +103,9 @@ grant select, insert, update, delete on public.sequence_enrollments to authentic
 drop policy if exists sequence_enrollments_access on public.sequence_enrollments;
 create policy sequence_enrollments_access on public.sequence_enrollments for all
   using      (is_super_admin() or org_id in (select get_user_org_ids()))
-  with check (is_super_admin() or org_id in (select get_user_org_ids()));
+  with check ((is_super_admin() or org_id in (select get_user_org_ids()))
+              and exists (select 1 from public.leads l where l.id = sequence_enrollments.lead_id and l.org_id = sequence_enrollments.org_id)
+              and exists (select 1 from public.automation_rules r where r.id = sequence_enrollments.rule_id and r.org_id = sequence_enrollments.org_id and r.trigger = 'sequence'));
 
 -- ── Engine ────────────────────────────────────────────────────────────────
 create or replace function public.nx_fill(p_text text, p_name text, p_company text)
@@ -138,6 +141,8 @@ begin
         select p.id, coalesce(p.full_name, p.email) into v_uid, v_uname from profiles p where p.id = r.created_by;
       end if;
       v_type := case when a->>'type' in ('call','meeting','whatsapp','email','task') then a->>'type' else 'task' end;
+      if v_type in ('call','whatsapp') and coalesce(btrim(l.phone), '') in ('', '-', '—') then continue; end if;
+      if v_type = 'email' and coalesce(btrim(l.email), '') = '' then continue; end if;
       insert into activities (org_id, lead_id, type, title, due_at, assigned_to, assigned_name, created_by, created_name, source, rule_id)
       values (r.org_id, l.id, v_type, nullif(nx_fill(a->>'title', l.name, l.company), ''),
               now() + make_interval(days => least(greatest(coalesce((a->>'due_days')::int, 0), 0), 365)),
@@ -192,7 +197,7 @@ begin
           select a.id as act_id, a.lead_id from activities a join leads l on l.id = a.lead_id
            where a.org_id = r.org_id and a.type = 'status' and a.source <> 'automation' and a.created_at > r.created_at
              and (coalesce(r.config->>'to', '') = '' or a.meta->>'to' = r.config->>'to')
-             and l.status = a.meta->>'to'
+             and l.status = a.meta->>'to' and l.org_id = r.org_id
              and not exists (select 1 from automation_log g where g.rule_id = r.id and g.lead_id = a.lead_id and g.step = 'status:' || a.id)
            order by a.id limit 200
         loop
@@ -210,11 +215,13 @@ begin
           select l.id, t.last_touch
             from leads l
             cross join lateral (
-              select greatest(l.created_at, coalesce((select max(a.created_at) from activities a
-                                                       where a.lead_id = l.id and a.source = 'user'), l.created_at)) as last_touch) t
+              select greatest(l.created_at,
+                              coalesce((select max(a.created_at) from activities a where a.lead_id = l.id and a.source = 'user'), l.created_at),
+                              coalesce((select max(a.done_at) from activities a where a.lead_id = l.id), l.created_at)) as last_touch) t
            where l.org_id = r.org_id and l.status = any (v_statuses)
              and t.last_touch < now() - make_interval(days => v_days)
              and not exists (select 1 from activities a where a.lead_id = l.id and a.done_at is null and a.due_at is not null)
+             and not exists (select 1 from automation_log g where g.rule_id = r.id and g.lead_id = l.id and g.step = 'idle:' || to_char(t.last_touch, 'YYYYMMDD'))
            order by t.last_touch desc
            limit greatest(v_cap - v_open, 0)
         loop
@@ -239,12 +246,12 @@ begin
         update sequence_enrollments e set stopped_at = now(), stop_reason = 'answered'
          where e.rule_id = r.id and e.stopped_at is null
            and exists (select 1 from activities a
-                        where a.lead_id = e.lead_id and a.source = 'user' and a.created_at > e.started_at
-                          and a.outcome in ('reached','replied','booked'));
+                        where a.lead_id = e.lead_id and a.outcome in ('reached','replied','booked')
+                          and coalesce(a.done_at, a.created_at) > e.started_at);
 
         for st in select * from jsonb_array_elements(coalesce(r.config->'steps', '[]'::jsonb)) loop
           for rec in
-            select e.lead_id from sequence_enrollments e
+            select e.lead_id from sequence_enrollments e join leads l on l.id = e.lead_id and l.org_id = r.org_id
              where e.rule_id = r.id and e.stopped_at is null
                and e.started_at + make_interval(days => least(greatest(coalesce((st->>'day')::int, 1), 0), 365)) <= now()
                and not exists (select 1 from automation_log g where g.rule_id = r.id and g.lead_id = e.lead_id and g.step = 'seq:' || (st->>'day'))

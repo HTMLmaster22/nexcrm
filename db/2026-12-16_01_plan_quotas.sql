@@ -141,6 +141,10 @@ begin
                             'remaining', greatest(v_cap - v_month - v_units, 0));
 end $function$;
 
+-- Only the server-side functions may count usage.
+revoke all on function public.consume_quota(uuid, text, integer) from public, anon, authenticated;
+grant execute on function public.consume_quota(uuid, text, integer) to service_role;
+
 -- What a workspace has used and what it is allowed, for the billing screen.
 create or replace function public.nx_usage(p_org uuid)
 returns table (kind text, used integer, allowance integer, addon integer)
@@ -169,4 +173,5 @@ grant execute on function public.nx_usage(uuid) to authenticated;
 insert into public.org_addons (org_id, kind, units, expires_at, note)
 select 'b51c9408-8bd2-4d16-bc85-887e64a891d9', k.kind, k.units, '2027-12-31', 'Carried over from the earlier per-user limits'
   from (values ('verified_leads', 600), ('phone_reveals', 100)) k(kind, units)
- where not exists (select 1 from public.org_addons a where a.org_id = 'b51c9408-8bd2-4d16-bc85-887e64a891d9' and a.kind = k.kind);
+ where exists (select 1 from public.organizations o where o.id = 'b51c9408-8bd2-4d16-bc85-887e64a891d9')
+   and not exists (select 1 from public.org_addons a where a.org_id = 'b51c9408-8bd2-4d16-bc85-887e64a891d9' and a.kind = k.kind);

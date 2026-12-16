@@ -73,7 +73,8 @@ async function api(path, opt) {
   });
   if (!r.ok) {
     let e = {}; try { e = await r.json(); } catch (_) {}
-    if (r.status === 404 || e.code === 'PGRST205' || e.code === 'PGRST202' || e.code === '42P01') S.ready = false;
+    const missing = r.status === 404 || e.code === 'PGRST205' || e.code === 'PGRST202' || e.code === '42P01';
+    if (missing && /^(activities|automation_rules|automation_log|sequence_enrollments|rpc\/nx_automation_run)\b/.test(path)) S.ready = false;
     const err = new Error(e.message || ('HTTP ' + r.status)); err.status = r.status; err.code = e.code; throw err;
   }
   const txt = await r.text();
@@ -543,6 +544,12 @@ const RECIPES = [
     when: ['When a lead moves to Converted', 'عند انتقال العميل إلى تم التحويل'], then: ['Create a task to send the invoice the same day', 'أنشئ مهمة لإرسال الفاتورة في نفس اليوم'],
     rule: { trigger: 'status_changed', config: { to: 'Converted' }, actions: [{ do: 'task', type: 'task', title: 'Send the invoice to {name}', due_days: 0, assign: 'owner' }] } },
 ];
+const TITLE_AR = {
+  'Call {name}': 'اتصل بـ {name}', 'Follow up with {name}': 'تابع مع {name}', 'Send {name} a WhatsApp': 'أرسل واتساب إلى {name}',
+  'Last follow-up call to {name}': 'اتصال المتابعة الأخير بـ {name}', 'Check in with {name}': 'اطمئن على {name}',
+  'Book a meeting with {name}': 'احجز اجتماعاً مع {name}', 'Send the invoice to {name}': 'أرسل الفاتورة إلى {name}',
+};
+const defTitle = (en) => (ar() && TITLE_AR[en]) || en;
 async function loadRulesData() {
   S.rulesOrg = org(); S.rules = [];
   if (!org()) return;
@@ -596,7 +603,12 @@ const ruleFail = (e) => toast(!S.ready ? L('Automation is not switched on yet', 
 W.addRecipe = async (key) => {
   const x = RECIPES.find((r) => r.key === key); if (!x) return;
   if (!org()) { toast(L('Pick a workspace first', 'اختر مساحة عمل أولاً')); return; }
-  try { await api('automation_rules', { method: 'POST', body: Object.assign({ org_id: org(), name: L(x.en, x.ar), enabled: true }, x.rule) }); toast(L('Rule added and switched on', 'أضيفت القاعدة وتم تشغيلها')); }
+  const rule = JSON.parse(JSON.stringify(x.rule));
+  if (ar()) {
+    (rule.actions || []).forEach((a) => { if (a.title && TITLE_AR[a.title]) a.title = TITLE_AR[a.title]; });
+    ((rule.config || {}).steps || []).forEach((st) => { if (st.title && TITLE_AR[st.title]) st.title = TITLE_AR[st.title]; });
+  }
+  try { await api('automation_rules', { method: 'POST', body: Object.assign({ org_id: org(), name: L(x.en, x.ar), enabled: true }, rule) }); toast(L('Rule added and switched on', 'أضيفت القاعدة وتم تشغيلها')); }
   catch (e) { ruleFail(e); }
   renderRules(true);
 };
@@ -618,7 +630,7 @@ W.editRule = async (id) => {
   await loadTeam();
   const r = id ? S.rules.find((x) => Number(x.id) === Number(id)) : null;
   S.draft = r ? JSON.parse(JSON.stringify({ id: r.id, name: r.name, trigger: r.trigger, config: r.config || {}, actions: r.actions || [] }))
-    : { id: 0, name: '', trigger: 'lead_created', config: {}, actions: [{ do: 'task', type: 'call', title: 'Call {name}', due_days: 0, assign: 'owner' }] };
+    : { id: 0, name: '', trigger: 'lead_created', config: {}, actions: [{ do: 'task', type: 'call', title: defTitle('Call {name}'), due_days: 0, assign: 'owner' }] };
   modal(r ? L('Edit rule', 'تعديل القاعدة') : L('New rule', 'قاعدة جديدة'), editorBody(),
     '<button class="w-btn" onclick="NXW.close()">' + L('Cancel', 'إلغاء') + '</button><button class="w-btn primary" onclick="NXW.saveRule()">' + L('Save rule', 'حفظ القاعدة') + '</button>', true);
 };
@@ -671,15 +683,15 @@ W.d = (el) => {
   }
   if (k === 'do') {
     const kind = o.do; Object.keys(o).forEach((x) => delete o[x]); o.do = kind;
-    if (kind === 'task') Object.assign(o, { type: 'call', title: 'Follow up with {name}', due_days: 0, assign: 'owner' });
+    if (kind === 'task') Object.assign(o, { type: 'call', title: defTitle('Follow up with {name}'), due_days: 0, assign: 'owner' });
     if (kind === 'status') o.to = 'In Progress';
     if (kind === 'assign') o.to = '';
     if (kind === 'note') o.text = '';
   }
   if (el.getAttribute('data-r')) redraw();
 };
-W.dStep = (i) => { const c = S.draft.config; c.steps = c.steps || []; if (i < 0) { const last = c.steps[c.steps.length - 1]; c.steps.push({ day: last ? Number(last.day) + 3 : 1, type: 'call', title: 'Follow up with {name}' }); } else c.steps.splice(i, 1); redraw(); };
-W.dAct = (i) => { const d = S.draft; d.actions = d.actions || []; if (i < 0) d.actions.push({ do: 'task', type: 'call', title: 'Follow up with {name}', due_days: 0, assign: 'owner' }); else d.actions.splice(i, 1); redraw(); };
+W.dStep = (i) => { const c = S.draft.config; c.steps = c.steps || []; if (i < 0) { const last = c.steps[c.steps.length - 1]; c.steps.push({ day: last ? Number(last.day) + 3 : 1, type: 'call', title: defTitle('Follow up with {name}') }); } else c.steps.splice(i, 1); redraw(); };
+W.dAct = (i) => { const d = S.draft; d.actions = d.actions || []; if (i < 0) d.actions.push({ do: 'task', type: 'call', title: defTitle('Follow up with {name}'), due_days: 0, assign: 'owner' }); else d.actions.splice(i, 1); redraw(); };
 W.saveRule = async () => {
   const d = S.draft; d.name = String(d.name || '').trim();
   if (!org()) { toast(L('Pick a workspace first', 'اختر مساحة عمل أولاً')); return; }
@@ -734,6 +746,15 @@ function mount() {
   const home = $('mnav-dashboard');
   if (home) { home.setAttribute('onclick', "mobileNav('today',this)"); const sp = home.querySelector('span'); if (sp) { sp.setAttribute('data-en', 'My day'); sp.setAttribute('data-ar', 'يومي'); sp.textContent = L('My day', 'يومي'); } }
 
+  const more = document.querySelector('#mobile-menu .nx-more-grid'), sample = more && more.querySelector('button');
+  if (more && sample) {
+    [['automation', IC.bolt, 'Automation', 'الأتمتة'], ['dashboard', IC.grid, 'Dashboard', 'لوحة التحكم']].forEach((m) => {
+      const b = document.createElement('button'); b.setAttribute('style', sample.getAttribute('style'));
+      b.setAttribute('onclick', "mobileNav('" + m[0] + "',null);toggleMobileMenu()");
+      b.innerHTML = m[1].replace('<svg ', '<svg width="22" height="22" ') + '<span data-en="' + m[2] + '" data-ar="' + m[3] + '">' + L(m[2], m[3]) + '</span>';
+      more.insertBefore(b, more.firstChild);
+    });
+  }
   const _nav = window.nav;
   window.nav = function (page, el) {
     _nav(page, el);
